@@ -69,7 +69,7 @@ Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows:
 
 **Läuft es auf meinem Gerät?** Siehe [getestete Geräte](HARDWARE.md).
 
-**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Es gibt sie auch [als PDF zum Ausdrucken](Serafino-Installationsanleitung.pdf).
+**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Es gibt sie auch [als PDF zum Ausdrucken](Serafino-Installationsanleitung.pdf). Läuft auf dem Computer Windows mit BitLocker? Dann steht in Abschnitt 1 der Anleitung, was zu tun ist.
 
 Kurzfassung:
 
@@ -163,7 +163,6 @@ Fertig und per Update schon auf allen Beta-2-Rechnern:
 - ✅ Fragen-Bereich für Eltern ([Diskussionen](../../discussions))
 
 Noch offen:
-- WLAN schon im Installer verbinden
 - Festplattenverschlüsselung und BitLocker-Hinweis prüfen und testen
 - Nvidia- und Broadcom-Treiber auf echter Hardware testen
 - Neue ISO
