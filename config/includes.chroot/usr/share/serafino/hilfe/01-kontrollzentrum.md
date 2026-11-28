@@ -41,6 +41,8 @@ Für die Kleinen (2 bis 6 Jahre) könnt ihr **Anmelden ohne Passwort** einschalt
 
 **WLAN für alle:** Verbindet ihr euch in eurem Eltern-Konto mit einem WLAN, gilt es automatisch auch für alle Kinderkonten. Die Kinder müssen das WLAN-Passwort nicht kennen und können es auch nicht anzeigen oder das WLAN löschen, dafür braucht es das Eltern-Passwort. Das gilt auch für WLANs, die schon gespeichert sind (beim nächsten Anmelden der Eltern). Ausgenommen sind Firmen- oder Schul-WLANs mit eigenem Benutzernamen.
 
+**Vor der Installation:** Der Installer hat keine WLAN-Auswahl. Ist der Rechner nicht im Netz, zeigt er nur einen Hinweis. Verbindet euch dann vorher über das Netzwerk-Symbol im Panel, und startet die Installation danach neu.
+
 **Konto löschen:** Ist das Kind noch angemeldet, wird es dabei abgemeldet. Gelöscht werden das Konto, sein Ordner mit allen Dateien und alles, was Serafino über das Kind gespeichert hat (Alter, Bildschirmzeit, Nutzung, Ausnahmen, Kacheln). Wichtige Bilder vorher auf einen Stick sichern.
 
 > **Tipp:** Legt für beide Eltern ein eigenes Konto mit Eltern-Rechten an. Dann kann einer das Passwort des anderen zurücksetzen, falls es vergessen wurde.

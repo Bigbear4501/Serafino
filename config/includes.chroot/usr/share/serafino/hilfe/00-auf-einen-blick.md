@@ -27,5 +27,7 @@ Willkommen bei Serafino! Diese Seite ist für den Anfang. Alles Weitere steht in
 ## Was ihr wissen solltet
 
 - **Das Eltern-Passwort ist der Schlüssel zu allem.** Wählt eines, das die Kinder nicht kennen und nicht erraten.
+- **Abmelden und Herunterfahren** geben jedem Programm 10 Sekunden zum Schließen. Hängt eins, wird es dann beendet – ungespeicherte Arbeit kann dabei verloren gehen. Speichert also vorher.
+- **Pingulinux heißt jetzt Serafino.** Wer schon die Beta 2 hat, bekommt die Umstellung per Update (`sudo apt update && sudo apt upgrade`), ohne Neuinstallation. Eure Kinderkonten und Einstellungen bleiben.
 - **Nichts ist perfekt.** Serafino macht vieles schwer, aber kein Kinderschutz ersetzt, dass ihr ab und zu dabei seid.
 - **Fragen?** Kontrollzentrum → Hilfe → „Fragen und Ideen (Forum für Eltern)“.
