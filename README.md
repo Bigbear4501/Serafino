@@ -114,6 +114,8 @@ Wer eine Verbindung findet, die hier fehlt: bitte als [Issue](../../issues) meld
 - **`about:config`** ist in Firefox für alle Konten gesperrt, auch für Eltern. Normale Einstellungen gehen weiter über die Firefox-Einstellungen.
 - **Firefox-Erweiterungen und Entwicklerwerkzeuge (F12)** sind ab Beta 3 für alle Konten gesperrt, auch für Eltern – sonst könnten Kinder den Kinderschutz mit einer Erweiterung umgehen. Erlaubt sind nur uBlock Origin und der Fino-Wächter.
 - **Flatpaks** lassen sich nur im installierten System installieren, nicht im Live-Modus.
+- **WLAN im Installer:** Der Installer hat keine eigene WLAN-Auswahl. Ist der Rechner nicht im Netz, zeigt er nur einen Hinweis. Vorher das WLAN über das Netzwerk-Symbol unten rechts im Panel verbinden.
+- **Nvidia- und Broadcom-Treiber** sind experimentell und nur auf den Test-Geräten geprüft.
 
 ## Fragen und Ideen
 
