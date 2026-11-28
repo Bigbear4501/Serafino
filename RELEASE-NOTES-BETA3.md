@@ -35,7 +35,7 @@ Das ist eine **Beta**: zum Ausprobieren und Rückmelden gedacht, noch nicht für
 ## Bekannte Einschränkungen
 
 - **BitLocker-Warnung** ist noch nicht auf echter Hardware mit BitLocker-Partition getestet. Sie blockiert die Installation nicht.
-- **Netzwerk im Installer:** Calamares hat keine eigene WLAN-Auswahl. Verbindest du dich nicht vorher, zeigt der Installer nur einen Hinweis. Das WLAN-Symbol oben rechts im Panel bleibt der Weg.
+- **Netzwerk im Installer:** Calamares hat keine eigene WLAN-Auswahl. Verbindest du dich nicht vorher, zeigt der Installer nur einen Hinweis. Das WLAN-Symbol unten rechts im Panel bleibt der Weg.
 - **Startbild:** Der Hintergrund ist noch nicht auf allen Geräten geprüft.
 - **Nvidia- und Broadcom-Treiber** sind experimentell und nur auf den Test-Geräten geprüft.
 
