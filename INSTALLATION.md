@@ -2,7 +2,7 @@
 
 Diese Anleitung führt dich vom Herunterladen bis zum ersten Anmelden. Du brauchst keine Linux-Kenntnisse. Plane etwa **eine Stunde** ein, davon wartest du die meiste Zeit.
 
-> ⚠️ **Serafino ist noch eine Beta (Testversion).** Probiere es am besten auf einem Zweitgerät aus, zum Beispiel einem älteren Laptop. Bei der Installation wird die Festplatte des Computers **komplett gelöscht** – Windows und alle Dateien darauf sind danach weg.
+> ⚠️ **Serafino 1.0 RC1 ist ein Release-Kandidat (Testversion).** Probiere es am besten auf einem Zweitgerät aus, zum Beispiel einem älteren Laptop. Bei der Installation wird die Festplatte des Computers **komplett gelöscht** – Windows und alle Dateien darauf sind danach weg.
 
 ---
 
@@ -27,7 +27,7 @@ Diese Anleitung führt dich vom Herunterladen bis zum ersten Anmelden. Du brauch
 
 ## 2. Serafino herunterladen
 
-1. Öffne die Download-Seite: **[Serafino auf SourceForge](https://sourceforge.net/projects/pingulinux/files/)** und wähle die neueste Version (zum Beispiel `Beta-2` → `serafino-beta2-amd64.iso`).
+1. Öffne die Download-Seite: **[Serafino auf SourceForge](https://sourceforge.net/projects/serafino/files/)** und wähle die neueste Version (zum Beispiel `1.0-RC1` → `serafino-1.0-rc1-amd64.hybrid.iso`).
 2. Der Download startet von selbst. Die Datei ist rund **2,7 GB** groß – das kann je nach Internet eine Weile dauern.
 
 Die Datei endet auf **`.iso`**. Das ist ein „Abbild“ des ganzen Systems – du kannst sie nicht einfach doppelklicken, sondern schreibst sie gleich auf den USB-Stick.
@@ -37,10 +37,10 @@ Die Datei endet auf **`.iso`**. Das ist ein „Abbild“ des ganzen Systems – 
 Im README steht bei jeder Version eine **Prüfsumme** – eine lange Zeichenkette aus Zahlen und Buchstaben. Ist die Datei beim Herunterladen beschädigt worden, stimmt sie nicht.
 
 - **Windows:** Im Ordner „Downloads“ mit der rechten Maustaste auf eine freie Stelle → „Im Terminal öffnen“, dann eingeben:
-  `certutil -hashfile serafino-beta2-amd64.iso SHA256`
+  `certutil -hashfile serafino-1.0-rc1-amd64.hybrid.iso SHA256`
 - **Mac:** Programm „Terminal“ öffnen und eingeben:
-  `shasum -a 256 ~/Downloads/serafino-beta2-amd64.iso`
-- **Linux:** `sha256sum ~/Downloads/serafino-beta2-amd64.iso`
+  `shasum -a 256 ~/Downloads/serafino-1.0-rc1-amd64.hybrid.iso`
+- **Linux:** `sha256sum ~/Downloads/serafino-1.0-rc1-amd64.hybrid.iso`
 
 Vergleiche die angezeigte Zeichenkette mit der im README. Stimmt sie überein, ist alles gut. Weicht sie ab: Datei löschen und noch einmal herunterladen.
 

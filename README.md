@@ -3,7 +3,7 @@
 Ein kinderfreundliches Linux-System für Kinder von 2 bis 14 Jahren, basierend auf **Debian 13 („trixie“)** und **KDE Plasma**.
 Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 
-> ⚠️ **Status: Beta 2 – Testversion.** Bitte zum Ausprobieren nutzen, zum Beispiel in einer virtuellen Maschine oder auf einem Zweitgerät, **noch nicht als Alltags-PC für Kinder.**
+> ⚠️ **Status: 1.0 RC1 – Release-Kandidat.** Bitte zum Ausprobieren nutzen, zum Beispiel in einer virtuellen Maschine oder auf einem Zweitgerät, **noch nicht als Alltags-PC für Kinder.**
 
 ## Was ist drin?
 
@@ -63,7 +63,7 @@ sha256sum serafino-1.0-rc1-amd64.hybrid.iso
 
 Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows: `certutil -hashfile serafino-1.0-rc1-amd64.hybrid.iso SHA256`.
 
-Ältere Versionen findest du auf [SourceForge](https://sourceforge.net/projects/pingulinux/files/).
+Ältere Versionen findest du auf [SourceForge](https://sourceforge.net/projects/serafino/files/).
 
 ## Ausprobieren
 
@@ -149,7 +149,7 @@ Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft Gi
 ### ✅ Beta 1
 Nur noch KDE, neue Eltern-Fenster, Sicherung, automatische Updates, kleinere ISO.
 
-### ✅ Beta 2 (aktuell)
+### ✅ Beta 2
 Siehe „Neu in Beta 2“ oben und die [Release Notes](RELEASE-NOTES-BETA2.md).
 - Noch offen: **Test mit echten Familien**
 
