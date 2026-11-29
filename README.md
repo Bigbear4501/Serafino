@@ -48,20 +48,20 @@ Alle Neuerungen stehen in den [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md).
 
 > Die ISO ist rund 2,7 GB groß und liegt deshalb auf **SourceForge**, nicht in diesem Repository.
 
-- **ISO-Download (Beta 2):** [serafino-beta2-amd64.iso](https://sourceforge.net/projects/pingulinux/files/Beta-2/serafino-beta2-amd64.iso/download) (SourceForge)
+- **ISO-Download (1.0 RC1):** [serafino-1.0-rc1-amd64.hybrid.iso](https://sourceforge.net/projects/serafino/files/1.0-RC1/serafino-1.0-rc1-amd64.hybrid.iso/download) (SourceForge)
 - **SHA256-Prüfsumme:**
 
 ```
-70022e456853402219797d667a4824e24cb992521be8b4de2fcc934836a18040
+73c8b7ed3d47cd9518a309b3ce462bbdc5b5420131711790ec6cd54a86a3b769
 ```
 
 Prüfsumme nach dem Download prüfen (im Ordner mit der ISO):
 
 ```bash
-sha256sum serafino-beta2-amd64.iso
+sha256sum serafino-1.0-rc1-amd64.hybrid.iso
 ```
 
-Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows: `certutil -hashfile serafino-beta2-amd64.iso SHA256`.
+Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows: `certutil -hashfile serafino-1.0-rc1-amd64.hybrid.iso SHA256`.
 
 Ältere Versionen findest du auf [SourceForge](https://sourceforge.net/projects/pingulinux/files/).
 
