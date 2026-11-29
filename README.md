@@ -33,16 +33,19 @@ Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 - **Tablets:** Bildschirmdrehung, Touch und Bildschirmtastatur (nur Deutsch, ohne Autokorrektur).
 - **Firmware** für gängige WLAN- und Grafikchips ist dabei, auch für ältere MacBooks (Broadcom).
 
-## Neu in Beta 2
+## Neu in 1.0 RC1
 
-Alle Neuerungen stehen in den [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md). Das Wichtigste:
+Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](RELEASE-NOTES-1.0-RC1.md). Das Wichtigste:
 
-- **Eigener Startbildschirm für die Kleinen (2–6 Jahre):** große Kacheln, Namen werden vorgelesen, nur das Programm und ein Haus-Knopf – kein Weg in den Eltern-Bereich
-- **Bildschirmzeit, die mitdenkt:** Lernprogramme zählen nicht, Spiele und Videos schon; „Mehr Zeit bitte“ mit Eltern-Passwort; Pausen-Erinnerung
-- **Updates von selbst** über ein eigenes, signiertes Paketarchiv – neue Funktionen und Fehlerbehebungen ohne neue ISO
-- **App Store mit 108 Programmen**, jedes mit Mindestalter
-- **WLAN für alle Kinderkonten**, ohne dass die Kinder das WLAN-Passwort kennen
-- **Neu im Kontrollzentrum:** Einrichtungs-Assistent, Nutzung pro Kind, Programme pro Kind, Kinderkonto zurücksetzen, Hardware & Treiber
+- **Neuer Name:** Serafino mit dem Maskottchen Fino, überall im System – Startbild, Boot-Menü, Anmeldung, Startmenü, Installer
+- **Installation:** richtige Swap-Partition ohne Wartezeit beim Start; Hinweis bei Windows mit BitLocker; Hinweis, wie du dich ohne Internet verbindest
+- **Einrichtungs-Assistent:** Vorname und Profilbild pro Kind, Namen beginnen mit Großbuchstaben
+- **Aufgeräumtes Startmenü:** keine Doppelten, Eltern-Werkzeuge nur im Kontrollzentrum, deutsche Beschreibungen
+- **Mehr deutsche Texte** in Firewall, Drucker und Energieverwaltung
+- **Schnelleres Abmelden:** hängende Programme werden nach 10 Sekunden beendet
+- **Updates für Beta-2-Rechner** kommen wie immer über das Paketarchiv (`sudo apt update && sudo apt upgrade`), ohne Neuinstallation
+
+Die Neuerungen von Beta 2 stehen in den [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md).
 
 ## Download
 
@@ -78,6 +81,8 @@ Kurzfassung:
 3. Im **Live-Modus** ausprobieren. Dort braucht das Eltern-Kontrollzentrum kein Passwort. Das Passwort des Live-Kontos „Fino“ ist `live`. Flatpak-Programme lassen sich erst im installierten System installieren.
 4. Zum Installieren das Symbol **„Serafino installieren“** benutzen. Das erste Konto ist das Eltern-Konto. Kinderkonten legst du danach im Kontrollzentrum unter „Benutzerkonten“ an.
 
+**Windows mit BitLocker?** Viele neuere Laptops verschlüsseln die Festplatte von Haus aus, der Installer weist darauf hin. Wer Windows behalten will, schreibt vorher den Wiederherstellungsschlüssel auf: im Browser **aka.ms/myrecoverykey** öffnen und mit dem Microsoft-Konto anmelden. In Windows zeigt `manage-bde -status` in einer Eingabeaufforderung (als Administrator), ob BitLocker an ist. Die ganze Anleitung steht in der [Installationsanleitung](INSTALLATION.md).
+
 **Getestet auf:** virtuellen Maschinen (GNOME Boxes), Microsoft Surface Go 2 (Touch, Secure Boot) und MacBook Air 2011/2012 (Live-Modus).
 
 ## Datenschutz: Serafino sammelt keine Daten
@@ -104,7 +109,7 @@ Nur wenn Eltern es selbst starten oder installieren:
 - **Virenscanner (ClamUI), falls installiert:** lädt Virendaten von ClamAV.
 - **Absturzmeldungen von KDE:** werden nur verschickt, wenn du sie selbst abschickst.
 
-Die Angaben in dieser Tabelle prüfen wir gerade auf einem frisch installierten System. Das Ergebnis tragen wir hier nach.
+Die Tabelle beschreibt, was Serafino einstellt und womit es sich verbindet.
 
 Wer eine Verbindung findet, die hier fehlt: bitte als [Issue](../../issues) melden.
 
@@ -112,10 +117,15 @@ Wer eine Verbindung findet, die hier fehlt: bitte als [Issue](../../issues) meld
 
 - **Kinderschutz-Filter (DNS):** Nutzt einen externen DNS-Dienst (CleanBrowsing oder DNS4EU). Dabei werden DNS-Anfragen an diesen Dienst gesendet. Wer das nicht möchte, kann den Filter im Kontrollzentrum ausschalten.
 - **`about:config`** ist in Firefox für alle Konten gesperrt, auch für Eltern. Normale Einstellungen gehen weiter über die Firefox-Einstellungen.
-- **Firefox-Erweiterungen und Entwicklerwerkzeuge (F12)** sind ab Beta 3 für alle Konten gesperrt, auch für Eltern – sonst könnten Kinder den Kinderschutz mit einer Erweiterung umgehen. Erlaubt sind nur uBlock Origin und der Fino-Wächter.
+- **Firefox-Erweiterungen und Entwicklerwerkzeuge (F12)** sind für alle Konten gesperrt, auch für Eltern – sonst könnten Kinder den Kinderschutz mit einer Erweiterung umgehen. Erlaubt sind nur uBlock Origin und der Fino-Wächter.
 - **Flatpaks** lassen sich nur im installierten System installieren, nicht im Live-Modus.
-- **WLAN im Installer:** Der Installer hat keine eigene WLAN-Auswahl. Ist der Rechner nicht im Netz, zeigt er nur einen Hinweis. Vorher das WLAN über das Netzwerk-Symbol unten rechts im Panel verbinden.
-- **Nvidia- und Broadcom-Treiber** sind experimentell und nur auf den Test-Geräten geprüft.
+- **WLAN im Installer:** Der Installer verbindet kein WLAN selbst. Ist beim Start kein Internet da, zeigt er einen Hinweis mit dem Weg, das WLAN zu verbinden.
+- **Nvidia- und Broadcom-Treiber** (Kachel „Hardware & Treiber“) sind **experimentell**. Sie sind bisher nicht auf echter Hardware mit solchen Chips getestet. Die Firmware für gängige WLAN- und Grafikchips ist dabei.
+- **Nur Deutsch:** Serafino gibt es nur auf Deutsch – Installer, Handbuch, Oberfläche und Bildschirmtastatur (ohne Autokorrektur).
+- **Einzelne englische Texte:** Debian liefert bei manchen KDE-Programmen unvollständige deutsche Übersetzungen mit. Firewall, Drucker und Energieverwaltung haben wir ergänzt. Falls dir irgendwo noch Englisch auffällt, melde es gern als [Issue](../../issues).
+- **Windows daneben (Dual Boot):** Der Installer kann es, wir testen es aber nicht selbst. Vorher alles sichern. Die Kinderschutz-Sperren gelten nur in Serafino, nicht in Windows.
+- **Wechsel auf Debian 14:** Der Update-Assistent bietet ihn noch nicht an. Das ist Absicht, bis wir Debian 14 getestet haben.
+- **Erster Start nach der Installation:** Er dauert länger (rund eine halbe Minute), weil die erste Systemsicherung läuft. Danach startet der Rechner in wenigen Sekunden.
 
 ## Fragen und Ideen
 
@@ -150,28 +160,32 @@ Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft Gi
 Nur noch KDE, neue Eltern-Fenster, Sicherung, automatische Updates, kleinere ISO.
 
 ### ✅ Beta 2
-Siehe „Neu in Beta 2“ oben und die [Release Notes](RELEASE-NOTES-BETA2.md).
-- Noch offen: **Test mit echten Familien**
+Siehe die [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md).
 
-### Beta 3 (in Arbeit)
-Fertig und per Update schon auf allen Beta-2-Rechnern:
+### 1.0 RC1 (aktuell)
+Der Release Candidate vor 1.0. Fertig:
 - ✅ Umbenennung in **Serafino** mit Maskottchen **Fino** überall im System – Startbild, Boot-Menü, Anmeldung, Startmenü, Installer
 - ✅ Ladebildschirm mit Fino beim Anmelden, nach dem Anmelden ist nichts mehr offen
 - ✅ Einheitliche Passwort-Fenster („Bitte Mama oder Papa …“)
 - ✅ Firefox: Lesezeichen „Schule“, eigene Erweiterungen gesperrt
 - ✅ Wöchentliches Aufräumen mit Sicherheitsbremse
+- ✅ Swap-Partition bei der Installation, kein Warten mehr beim Start
+- ✅ Aufgeräumtes Startmenü: Eltern-Werkzeuge nur im Kontrollzentrum
+- ✅ Mehr deutsche Texte (Firewall, Drucker, Energieverwaltung, Programm-Beschreibungen)
+- ✅ Profilbild und Vorname schon im Einrichtungs-Assistenten
 - ✅ Fragen-Bereich für Eltern ([Diskussionen](../../discussions))
 
 Noch offen:
-- Festplattenverschlüsselung und BitLocker-Hinweis prüfen und testen
+- Test mit echten Familien
 - Nvidia- und Broadcom-Treiber auf echter Hardware testen
-- Neue ISO
+- WLAN schon im Installer verbinden
 
 ### 1.0
-- ISO weiter verschlanken
 - ✅ Rechtliches: Impressum, Datenschutz, Lizenzen
+- ✅ Webseite mit Screenshots und Pressemappe
+- ✅ Schlankere ISO
 - Release-Prozess mit Prüfsummen, Signatur und Changelog
-- Webseite
+- Eigene Domain serafino.eu.org
 
 ## Lizenz
 

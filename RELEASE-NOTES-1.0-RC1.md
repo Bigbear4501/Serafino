@@ -6,7 +6,7 @@ Serafino ist ein kostenloses Linux für Kinder von 2 bis 14 Jahren, auf Basis vo
 
 - Webseite: https://bigbear4501.github.io/Serafino/
 - Quellcode: https://github.com/Bigbear4501/Serafino
-- Download: https://sourceforge.net/projects/serafino/
+- Download: https://sourceforge.net/projects/serafino/files/1.0-RC1/
 - Kontakt: bigbear17@gmx.de
 
 ## Neu seit Beta 2
@@ -93,14 +93,14 @@ Danach einmal neu starten. Die Kinderkonten und alle Einstellungen bleiben erhal
 
 | | |
 |---|---|
-| Datei | `DATEINAME.iso` |
-| Größe | ca. X GB |
-| SHA256 | `PRÜFSUMME` |
+| Datei | `serafino-1.0-rc1-amd64.hybrid.iso` |
+| Größe | ca. 2,7 GB |
+| SHA256 | `73c8b7ed3d47cd9518a309b3ce462bbdc5b5420131711790ec6cd54a86a3b769` |
 
 Die Prüfsumme prüfst du mit:
 
 ```
-sha256sum DATEINAME.iso
+sha256sum serafino-1.0-rc1-amd64.hybrid.iso
 ```
 
 Die signierte Prüfsummen-Datei (`SHA256SUMS.asc`) liegt neben der ISO.
