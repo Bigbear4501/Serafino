@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Tue, 01 Dec 2026 02:16:13 +0000
+Date: Tue, 01 Dec 2026 04:21:42 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- ef49e774ab049448e5a210143877d0a5             1832 Packages
- c3618eccfbc8bcb494f38fa0ea7ab486             1069 Packages.gz
+ aff2f1c616201b63f056ec46e8e8df04             1832 Packages
+ 2c9066050d6366ee44c49fc9e84fe2d9             1074 Packages.gz
 SHA1:
- 703d35732cc45b636f1208a4757237f22989db48             1832 Packages
- 5b3ad23ef214bf356dca7f1bfa1f04a21ee63d83             1069 Packages.gz
+ add22de175192a73a1e804f8e0a7e2bc2e693493             1832 Packages
+ 55ca65904429a95d03817e65399dadfb5201e236             1074 Packages.gz
 SHA256:
- 832f70b70996bcb2564509025728746fda02a9d871099027b644a2d81bc8fbed             1832 Packages
- 29d69abefd58e892b2f977cae8d8967ea2a117a57501c47e20cd10bf22396891             1069 Packages.gz
+ 9c1836c61fb51dd8c92d969eb519e4b0be42c5765b9a3bea5a901a30ec8da6ae             1832 Packages
+ 544a53c0aacce11a7c92a275fa246ed1351451f4c22b8d97536081da3f4f0d47             1074 Packages.gz
 SHA512:
- f015b918bc3aff40785987ffa4d87181fcc402f5fd714e6e216b9c685293d1a6d087ccda9cfa489f498a7b267aa9da67f78ba2eed3f15ed6d5cb005612678bd5             1832 Packages
- eef9319b5efb10cf0b5551b766f73adec9ab8a44becefa238952a18b1e5d587683339b9b3f7ed4576b067b0b926df51e97b9806c8d9dda16630ad2c787792e6e             1069 Packages.gz
+ 19b0bcb0ed2aa02971a472ef3152609f1e1ac2f15865a89f04197b6e91931822004451ad6e26e307d2ed6dbad2649a1db804b1fdb59960f7406329e28b6ea485             1832 Packages
+ 3c1dd6444d83a56471fc5cdb178fe73ceeed9ce1c23c47ec316765f8c43c787af7aefb87917930dd616005a209b971957be624412d60bdbfb01eb3ac62698c80             1074 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaw4t7QAKCRATyIM5NWnL
-KRdSAQCIUbGr43gLU+MSwsYx+N3BiNjHoOGjLGOly5TxuH7+gwEA7E6KIIO/l81C
-rg8jepMNG0t/ykanzWuuzusiCF1tEAE=
-=zo1v
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaw5LVgAKCRATyIM5NWnL
+KQzCAQDqJhmcxIgJ8A6nYHkFiwphnBly70SVrEJu3SQx2eLIcgEA8yfxoBBqw6lD
+5Ch4ZPUW/+47ocGPZTI/Yfv3aCaK3wc=
+=ETEa
 -----END PGP SIGNATURE-----
