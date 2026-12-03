@@ -53,7 +53,7 @@ fi
 if [ "$KE" = bpo ] && ! grep -rqs --include='*.list' --include='*.sources' -e 'trixie-backports' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null \
    && ! grep -qs 'trixie-backports' /etc/apt/sources.list; then
     schritt "Backports-Quelle eintragen …"
-    printf 'deb http://deb.debian.org/debian trixie-backports main contrib non-free-firmware\n' \
+    printf 'deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware\n' \
         > /etc/apt/sources.list.d/serafino-backports.list
 fi
 schritt "Paketlisten aktualisieren …"

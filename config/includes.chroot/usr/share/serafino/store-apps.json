@@ -1252,6 +1252,36 @@
   "min_age": 18
  },
  {
+  "category": "Spiele",
+  "name": "OpenTyrian",
+  "summary": "Klassisches Weltraum-Ballerspiel (für Eltern)",
+  "icon": "opentyrian",
+  "apt": "opentyrian",
+  "flatpak": null,
+  "cmd": "opentyrian",
+  "min_age": 16
+ },
+ {
+  "category": "Spiele",
+  "name": "Sauerbraten",
+  "summary": "Arena-Shooter mit Level-Editor (für Eltern)",
+  "icon": "sauerbraten",
+  "apt": "sauerbraten",
+  "flatpak": null,
+  "cmd": "sauerbraten",
+  "min_age": 16
+ },
+ {
+  "category": "Spiele",
+  "name": "AssaultCube",
+  "summary": "Realistischer Online-Shooter (für Eltern)",
+  "icon": "assaultcube",
+  "apt": "assaultcube",
+  "flatpak": null,
+  "cmd": "assaultcube",
+  "min_age": 18
+ },
+ {
   "category": "Bildung",
   "name": "pySioGame",
   "summary": "Über 40 Lernspiele: Zahlen, Buchstaben, Uhr, Logik",

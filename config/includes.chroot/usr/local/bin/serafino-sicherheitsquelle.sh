@@ -22,7 +22,7 @@ cat > "$F" <<SRC
 Types: deb
 URIs: http://security.debian.org/debian-security
 Suites: ${CODENAME}-security
-Components: main contrib non-free-firmware
+Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 SRC
 echo "Sicherheitsquelle ergänzt: $F"

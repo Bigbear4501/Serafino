@@ -189,4 +189,4 @@ Noch offen:
 
 ## Lizenz
 
-Siehe die Datei `LICENSE`. Enthaltene Programme stehen unter ihren jeweiligen Lizenzen. Die Firmware-Pakete (`non-free-firmware`) sind nicht frei im Sinne der Debian-Richtlinien. Die mitgelieferte deutsche Übersetzung von Timekpr-nExT stammt aus dem Timekpr-nExT-Projekt (GPL-3).
+Siehe die Datei `LICENSE`. Enthaltene Programme stehen unter ihren jeweiligen Lizenzen. Serafino nutzt alle vier Debian-Bereiche: `main`, `contrib`, `non-free` und `non-free-firmware`. Die Firmware-Pakete (`non-free-firmware`) und Programme aus `non-free` (z. B. Nvidia- und Broadcom-Treiber oder einzelne Spiele im App Store) sind nicht frei im Sinne der Debian-Richtlinien; vorinstalliert ist aus `non-free` nichts, sie kommen nur auf Wunsch der Eltern dazu. Die mitgelieferte deutsche Übersetzung von Timekpr-nExT stammt aus dem Timekpr-nExT-Projekt (GPL-3).

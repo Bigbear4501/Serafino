@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""Ergänzt „contrib non-free“ bei den Debian-Quellen (nötig für Nvidia- und
-Broadcom-Treiber). Versteht sources.list (eine Zeile pro Quelle) und das
-neue Format (*.sources, „Components:“). Ändert nur Debian-Quellen.
+"""Sorgt dafür, dass die Debian-Quellen alle vier Bereiche haben:
+main, contrib, non-free, non-free-firmware (seit RC2 Standard bei Serafino –
+z. B. für Sauerbraten, Nvidia- und Broadcom-Treiber).
+Versteht sources.list (eine Zeile pro Quelle) und das neue Format
+(*.sources, „Components:“). Ändert nur Debian-Quellen. Läuft bei jedem
+serafino-tools-Update und in „Hardware & Treiber“; ändert nur, was fehlt.
+Sicherung der alten Datei in /var/backups/serafino-quellen/ (nicht in
+sources.list.d – sonst meldet apt „ungültige Dateinamen-Endung“).
 Gibt aus, welche Dateien geändert wurden."""
-import glob, re, shutil
+import glob, os, re, shutil, time
+
+SICHERUNG = "/var/backups/serafino-quellen"
+
+def sichern(f):
+    os.makedirs(SICHERUNG, exist_ok=True)
+    shutil.copy2(f, os.path.join(SICHERUNG, os.path.basename(f) + ".vor-nonfree." + time.strftime("%Y%m%d%H%M")))
 
 NEU = ["main", "contrib", "non-free", "non-free-firmware"]
 geaendert = []
 
 def ergaenzen(teile):
-    vorher = list(teile)
-    for c in NEU:
-        if c not in teile:
-            teile.append(c)
-    return teile, teile != vorher
+    if all(c in teile for c in NEU):
+        return teile, False
+    return NEU + [t for t in teile if t not in NEU], True
 
 for f in ["/etc/apt/sources.list"] + glob.glob("/etc/apt/sources.list.d/*.list"):
     try:
@@ -30,7 +39,7 @@ for f in ["/etc/apt/sources.list"] + glob.glob("/etc/apt/sources.list.d/*.list")
                 anders = True
         neu.append(z)
     if anders:
-        shutil.copy2(f, f + ".vor-treiber")
+        sichern(f)
         open(f, "w", encoding="utf-8").write("\n".join(neu) + "\n")
         geaendert.append(f)
 
@@ -50,7 +59,7 @@ for f in glob.glob("/etc/apt/sources.list.d/*.sources"):
                 bloecke[i] = b[:m.start()] + "Components: " + " ".join(komp) + b[m.end():]
                 anders = True
     if anders:
-        shutil.copy2(f, f + ".vor-treiber")
+        sichern(f)
         open(f, "w", encoding="utf-8").write("\n\n".join(bloecke))
         geaendert.append(f)
 

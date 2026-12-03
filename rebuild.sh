@@ -2,7 +2,7 @@
 set -e
 cd ~/kids-distro
 lb config --distribution trixie \
-  --archive-areas "main contrib non-free-firmware" \
+  --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer none \
   --iso-volume "Serafino 1.0 RC1" \
   --iso-application "Serafino" \
