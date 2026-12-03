@@ -146,6 +146,14 @@ class Viewer(QMainWindow):
         os.makedirs(data, exist_ok=True)
         profile = QWebEngineProfile("serafino-youtube-kids", QApplication.instance())
         profile.setPersistentStoragePath(os.path.join(data, "storage"))
+        # Auch Cookies ohne Ablaufdatum (Sitzungs-Cookies) auf die Platte
+        # schreiben, sonst vergisst YouTube Kids seine Einstellungen beim Schließen.
+        try:
+            profile.setPersistentCookiesPolicy(
+                QWebEngineProfile.PersistentCookiesPolicy.ForcePersistentCookies)
+        except AttributeError:
+            pass
+        self.profile = profile
         profile.setCachePath(os.path.join(data, "cache"))
         profile.setHttpAcceptLanguage("de-DE,de;q=0.9")
         profile.downloadRequested.connect(lambda item: item.cancel())   # keine Downloads
@@ -203,6 +211,16 @@ class Viewer(QMainWindow):
             QShortcut(QKeySequence(key), self, activated=lambda k=key: self.on_key(k))
 
         self.view.setUrl(QUrl(START))
+
+    def closeEvent(self, ev):
+        # Seite vor dem Profil abbauen, damit Qt Cookies und Einstellungen
+        # sauber auf die Platte schreibt.
+        try:
+            self.view.setPage(None)
+            self.page.deleteLater()
+        except Exception:
+            pass
+        super().closeEvent(ev)
 
     def toggle_fullscreen(self):
         if self.isFullScreen():
@@ -286,6 +304,11 @@ if __name__ == "__main__":
     EINMAL = "serafino-youtube-kids-%d" % os.getuid()
     if schon_offen(EINMAL):
         sys.exit(0)
+    # Beim Abmelden/Beenden (SIGTERM) sauber schließen statt abgeschossen werden
+    import signal
+    signal.signal(signal.SIGTERM, lambda *_: app.quit())
+    signal.signal(signal.SIGINT, lambda *_: app.quit())
+    _tick = QTimer(); _tick.start(500); _tick.timeout.connect(lambda: None)
     win = Viewer()
     _srv = wache(EINMAL, win)
     win.show()

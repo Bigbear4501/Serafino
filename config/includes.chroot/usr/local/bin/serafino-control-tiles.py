@@ -9,6 +9,10 @@ import os
 import subprocess
 import sys
 
+try:
+    import serafino_status as sstatus
+except ImportError:      # Paket halb aktualisiert: Kontrollzentrum startet trotzdem
+    sstatus = None
 from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QIcon, QPixmap, QPainter, QFont
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
@@ -33,6 +37,7 @@ TILES = [
     ("plasmadiscover", "App Store", "Programme holen", [BIN + "serafino-store.py"]),
     ("document-save", "Sicherung", "Sichern und wiederherstellen", [ADMIN, "sicherung"]),
     ("system-software-update", "Update-Assistent", "Aktualisieren", [BIN + "serafino-upgrade-assistant.sh"]),
+    ("view-history", "Update-Verlauf", "Wann und ob es geklappt hat", [BIN + "serafino-update-verlauf.py"]),
     ("edit-clear-all", "Systembereinigung", "Platz schaffen", [BIN + "serafino-cleanup.sh"]),
     ("printer", "Drucker und Scanner", "Einrichten", ["kcmshell6", "kcm_printer_manager"]),
     ("hwinfo", "Hardware & Treiber", "Nvidia, WLAN, neuer Kernel", [BIN + "serafino-treiber.py"]),
@@ -51,7 +56,7 @@ def start(cmd):
 # Ersatz-Symbole, falls ein Name im KDE-Symbolthema fehlt
 ERSATZ = {"firewall-config": "security-high", "plasmadiscover": "system-software-install",
           "hwinfo": "cpu", "applications-games": "preferences-desktop-user",
-          "office-chart-bar": "view-statistics", "applications-multimedia": "media-playback-start"}
+          "office-chart-bar": "view-statistics", "view-history": "document-open-recent", "applications-multimedia": "media-playback-start"}
 
 
 def kde_icon(name):
@@ -98,6 +103,31 @@ class Tile(QToolButton):
 
 
 class Window(QMainWindow):
+    @staticmethod
+    def status_zeilen():
+        """(Symbol, Text, Farbe, Befehl) für Update-Stand und Warnungen; nie ein Fehler, höchstens leer."""
+        zeilen = []
+        if sstatus is None:
+            return zeilen
+        try:
+            ok, text = sstatus.letztes_update()
+            if ok is None:
+                zeilen.append(("system-software-update", text, "", None))
+            elif ok:
+                zeilen.append(("dialog-ok-apply", text, "", [BIN + "serafino-update-verlauf.py"]))
+            else:
+                zeilen.append(("dialog-warning", text, "#c2412d", [BIN + "serafino-update-verlauf.py"]))
+            neu, grund = sstatus.neustart_noetig()
+            if neu:
+                zeilen.append(("system-reboot", "Bitte den Rechner neu starten: %s Erst danach ist alles auf dem neuesten Stand. "
+                               "Das geht im Startmenü unter „Neu starten“." % grund, "#b36b00", None))
+            stufe, warn = sstatus.speicher_warnung()
+            if stufe:
+                zeilen.append(("drive-harddisk", warn, "#c2412d" if stufe == 2 else "#b36b00", None))
+        except Exception:
+            pass
+        return zeilen
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Eltern-Kontrollzentrum")
@@ -136,6 +166,21 @@ class Window(QMainWindow):
         undo.clicked.connect(lambda: start([BIN + "serafino-wiederherstellen.py"]))
         info.addWidget(undo)
         v.addLayout(info)
+
+        # RC2: Update-Stand, Neustart-Hinweis, Speicherplatz
+        for ikon, text, farbe, klick in self.status_zeilen():
+            zeile = QHBoxLayout()
+            ik = QLabel(); ik.setPixmap(kde_icon(ikon).pixmap(22, 22))
+            zeile.addWidget(ik)
+            lab = QLabel(text); lab.setWordWrap(True)
+            if farbe:
+                lab.setStyleSheet("color: %s;" % farbe)
+            zeile.addWidget(lab, 1)
+            if klick:
+                knopf = QPushButton("Verlauf ansehen")
+                knopf.clicked.connect(lambda _=False, c=klick: start(c))
+                zeile.addWidget(knopf)
+            v.addLayout(zeile)
 
         grid_w = QWidget()
         grid = QGridLayout(grid_w)
