@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Thu, 03 Dec 2026 07:42:59 +0000
+Date: Thu, 03 Dec 2026 07:44:37 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
  8811090dc4a27639084d3e1b37260e73             1832 Packages
- 99a4cafaead5b33ca5e48584b3f2e2a6             1072 Packages.gz
+ 29b8e5bf49b7fce086243abfc70e5ec4             1072 Packages.gz
 SHA1:
  a5e14ba51971275bd72e86907b9b9081eedc35b4             1832 Packages
- 3370b1d7239eb4954b4aafe051c76b568b676c21             1072 Packages.gz
+ bbcfa110907204d6d7028e595ee34da6be4dfd83             1072 Packages.gz
 SHA256:
  2ecf15c8d5b4e846b11daf3739922dac99b3f17d772c3a3f98c00248312aba6d             1832 Packages
- 13df9d2d16d17c2e09545fc9ab9a215f38188f33189d1645a3dc2fc3a02eb45b             1072 Packages.gz
+ 5810473c93de990544b3742d2cd45be49894dff86d26cd3193e5bed9c82f6267             1072 Packages.gz
 SHA512:
  c9639e6a318061215aec677d02372d5186656f7f5766fe0dd7ffb1840c529c889c3e80dbd94512959be9c2e7b219697880ba8ba6c5120e036482f0f4e0d20ceb             1832 Packages
- c8b171c7fd8d3aeda55b987ca2f3cef69381d6fa22a71933193c171e87e670af822f8d394a01a0779eee501b089675de6f1ccd4e696c5144d63394c062e509e8             1072 Packages.gz
+ 2eacbce2b95ea3fc971a2d4abdef144ff2df3048d790d93cf27930cbb8ad13f801c85ea8abdebc3e107d0e117542d7678dfd26aeb6c85c7cb46097288f257219             1072 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxEdgwAKCRATyIM5NWnL
-KUq8AQCgZH8bUlYKcjS4ORKeidYDn/yZ1QPgdY7k8DlAx0awgQEA1U7MJBCIW/xU
-NenRMzLNEZaEr7NUQY6++Qbxx8zZYQA=
-=WZoU
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxEd5QAKCRATyIM5NWnL
+KQSuAQCjYqm6MR4BQpxYcCdUIih/YR0bBBWImqTM1h+TaLjoCQD/WJt89h0wNEXK
+X3ZzDCYhKgEMHx3uJrtOoDfbAdnW4QU=
+=YNki
 -----END PGP SIGNATURE-----
