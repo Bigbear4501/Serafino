@@ -1,0 +1,4 @@
+#!/bin/sh
+# Serafino: Firewall-Passwort-Fenster mit „Bitte Mama oder Papa …“
+python3 /usr/local/lib/serafino/serafino-polkit-texte.py || true
+exit 0

@@ -1,0 +1,3 @@
+// Serafino: nach jedem Update die Passwort-Texte fremder Programme (Firewall) wieder auf
+// „Bitte Mama oder Papa …“ stellen, falls ein Update sie zurückgesetzt hat.
+DPkg::Post-Invoke { "[ -x /usr/local/lib/serafino/serafino-polkit-texte.py ] && /usr/local/lib/serafino/serafino-polkit-texte.py >/dev/null 2>&1 || true"; };

@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""serafino-spielzeit.py - Lernprogramme zählen nicht zur Bildschirmzeit (bz7).
+"""serafino-spielzeit.py - zwei Zeiten: Bildschirmzeit und Spielzeit (RC2).
 
-Nutzt „PlayTime“ von Timekpr-nExT im Modus „Override“: Die Bildschirmzeit
-läuft nur, solange ein Spiel, YouTube Kids oder Firefox offen ist. Lernen,
-Malen, Schreiben und alles andere zählt nicht (Uhrzeiten gelten trotzdem).
-
-Ab Werk für jedes Kinderkonto an. Ausschalten pro Kind im Fenster
-„Bildschirmzeit“: dann liegt /var/lib/serafino/alles-zaehlt/KIND und es
-zählt wie früher jede Minute.
+Timekpr-nExT zählt die BILDSCHIRMZEIT – jede Minute am Computer, auch
+Lernen, Malen und Schreiben. Dazu kommt die SPIELZEIT („PlayTime“ von
+Timekpr, normaler Modus ohne „Override“): Sie läuft nur, solange ein Spiel,
+YouTube Kids oder Firefox offen ist, und ist kleiner als die Bildschirmzeit.
+Ist die Spielzeit um, schließt Timekpr Spiele, Videos und Firefox; Lernen und
+Malen gehen weiter, bis die Bildschirmzeit um ist.
 
   serafino-spielzeit.py --alle          alle Kinderkonten anwenden (root)
-  serafino-spielzeit.py KIND an|aus     ein Kind umstellen (root)
+  serafino-spielzeit.py KIND [an]       ein Kind anwenden (root)
   serafino-spielzeit.py --liste         zeigen, was als Spiel zählt
 
 Was zählt, wird aus dem Startmenü gelesen (Kategorie „Game“ ohne „Education“)
 und nach jeder Installation neu angewendet (APT-Hook, App Store).
+
+Umstellung von früher (einmal pro Kind, Merker in /var/lib/serafino/zwei-zeiten/): Bisher
+lief die eingestellte Zeit nur bei Spielen ab („Lernprogramme zählen nicht“).
+Der bisherige Wert wird darum zur Spielzeit, die Bildschirmzeit kommt aus der
+Alters-Tabelle und ist nie kleiner als die Spielzeit. Hatten Eltern „alles
+zählt“ eingestellt, bleibt ihr Wert die Bildschirmzeit und die Spielzeit
+bekommt denselben Wert.
 """
 import configparser
 import glob
@@ -24,7 +30,8 @@ import subprocess
 import sys
 
 PROFDIR = "/var/lib/serafino/profiles"
-AUS_DIR = "/var/lib/serafino/alles-zaehlt"
+AUS_DIR = "/var/lib/serafino/alles-zaehlt"      # alt (bis RC1): „alles zählt“ – nur noch für die Umstellung
+MERKER = "/var/lib/serafino/zwei-zeiten"           # Ordner: KIND = umgestellt, .fertig = alle
 TK_CONF = "/etc/timekpr/timekpr.conf"
 APPDIRS = ["/usr/share/applications", "/usr/local/share/applications"]
 FLATPAK_APPS = "/var/lib/flatpak/exports/share/applications"
@@ -85,6 +92,39 @@ def spiele():
     return out
 
 
+# Alter -> (Bildschirm Mo-Fr, Sa-So, Spiele Mo-Fr, Sa-So) in Minuten – wie serafino-apply-age-profile.sh
+def tabelle(alter):
+    if alter <= 6:
+        return 60, 90, 45, 60
+    if alter <= 9:
+        return 90, 120, 60, 90
+    if alter <= 12:
+        return 120, 180, 90, 120
+    if alter <= 14:
+        return 180, 240, 120, 180
+    return 240, 300, 180, 240
+
+
+def alter_von(kind):
+    try:
+        return int(open(os.path.join(PROFDIR, kind)).read().split()[0])
+    except (OSError, ValueError, IndexError):
+        return 8
+
+
+def info(kind):
+    werte = {}
+    for z in tk("--userinfo", kind).stdout.splitlines():
+        m = re.match(r"\s*([A-Z_0-9]+)\s*[:=]\s*(.*)$", z)
+        if m:
+            werte[m.group(1)] = m.group(2).strip()
+    return werte
+
+
+def zahlen(text):
+    return [int(x) for x in (text or "").split(";") if x.strip().isdigit()]
+
+
 def kinder():
     try:
         return sorted(os.listdir(PROFDIR))
@@ -117,24 +157,58 @@ def global_an():
     return True
 
 
-def anwenden(kind, liste):
+def setze(kind, *args):
+    r = tk(*args)
+    if r.returncode != 0:
+        raise RuntimeError("%s: %s" % (args[0], (r.stderr or r.stdout).strip()[:200]))
+
+
+def umstellen(kind, werte):
+    """Einmalig: alte Zeit (nur Spiele zählten) -> Spielzeit, Bildschirmzeit aus der Tabelle."""
+    bwd, bwe, swd, swe = tabelle(alter_von(kind))
+    alt = zahlen(werte.get("LIMITS_PER_WEEKDAYS"))
+    if len(alt) >= 7:
+        awd, awe = alt[0] // 60, alt[5] // 60
+        if os.path.exists(os.path.join(AUS_DIR, kind)):      # Eltern hatten „alles zählt“
+            bwd, bwe, swd, swe = awd, awe, awd, awe
+        else:
+            swd, swe = awd, awe
+            bwd, bwe = max(bwd, swd), max(bwe, swe)
+    setze(kind, "--setalloweddays", kind, "1;2;3;4;5;6;7")
+    setze(kind, "--settimelimits", kind, ";".join([str(bwd * 60)] * 5 + [str(bwe * 60)] * 2))
+    setze(kind, "--setplaytimealloweddays", kind, "1;2;3;4;5;6;7")
+    setze(kind, "--setplaytimelimits", kind, ";".join([str(swd * 60)] * 5 + [str(swe * 60)] * 2))
+    return "umgestellt: Bildschirm %d/%d, Spiele %d/%d Min." % (bwd, bwe, swd, swe)
+
+
+def anwenden(kind, liste, umstellung=False):
     if not os.path.isfile(os.path.join(PROFDIR, kind)):
         return "kein Kinderkonto"
-    if os.path.exists(os.path.join(AUS_DIR, kind)):
-        tk("--setplaytimelimitoverride", kind, "false")
-        tk("--setplaytimeenabled", kind, "false")
-        return "alles zählt"
-    akt = ";".join("%s[%s]" % (m, b) for m, b in liste)
-    for args in (("--setplaytimeactivities", kind, akt),
-                 ("--setplaytimealloweddays", kind, "1;2;3;4;5;6;7"),
-                 ("--setplaytimelimits", kind, ";".join(["86400"] * 7)),   # im Override-Modus ohne Wirkung
-                 ("--setplaytimeunaccountedintervalsflag", kind, "true"),
-                 ("--setplaytimeenabled", kind, "true"),
-                 ("--setplaytimelimitoverride", kind, "true")):
-        r = tk(*args)
-        if r.returncode != 0:
-            return "Fehler bei %s: %s" % (args[0], (r.stderr or r.stdout).strip()[:200])
-    return "nur Spiele, Videos und Internet zählen (%d Einträge)" % len(liste)
+    werte = info(kind)
+    try:
+        text = ""
+        if umstellung:
+            text = umstellen(kind, werte) + " · "
+        else:
+            spiel = zahlen(werte.get("PLAYTIME_LIMITS_PER_WEEKDAYS"))
+            if len(spiel) < 7:                                 # noch nie gesetzt -> aus der Tabelle
+                bwd, bwe, swd, swe = tabelle(alter_von(kind))
+                setze(kind, "--setplaytimealloweddays", kind, "1;2;3;4;5;6;7")
+                setze(kind, "--setplaytimelimits", kind, ";".join([str(swd * 60)] * 5 + [str(swe * 60)] * 2))
+        akt = ";".join("%s[%s]" % (m, b) for m, b in liste)
+        for args in (("--setplaytimeactivities", kind, akt),
+                     ("--setplaytimeunaccountedintervalsflag", kind, "true"),
+                     ("--setplaytimelimitoverride", kind, "false"),
+                     ("--setplaytimeenabled", kind, "true")):
+            setze(kind, *args)
+    except RuntimeError as e:
+        return "Fehler bei %s" % e
+    return text + "Spielzeit für %d Einträge" % len(liste)
+
+
+def merken(name):
+    os.makedirs(MERKER, exist_ok=True)
+    open(os.path.join(MERKER, name), "w").close()
 
 
 def main():
@@ -148,22 +222,27 @@ def main():
     if not global_an():
         print("Timekpr ist nicht installiert – nichts zu tun.")
         return 0
-    if len(a) == 2 and a[1] in ("an", "aus"):
-        kind = a[0]
+    if a and a[0] != "--alle":
+        kind = a[0]                       # „KIND an|aus“ von früher: beides heißt jetzt „anwenden“
         if not re.fullmatch(r"[a-z_][a-z0-9_-]*", kind) or not os.path.isfile(os.path.join(PROFDIR, kind)):
             sys.exit("Kein Kinderkonto: %s" % kind)
-        os.makedirs(AUS_DIR, exist_ok=True)
-        merker = os.path.join(AUS_DIR, kind)
-        if a[1] == "aus":
-            open(merker, "w").close()
-        elif os.path.exists(merker):
-            os.remove(merker)
         print("%s: %s" % (kind, anwenden(kind, spiele())))
+        merken(kind)                      # neues Konto: hat schon beide Zeiten, nie umstellen
         return 0
     if a[:1] == ["--alle"]:
         liste = spiele()
+        fertig = os.path.exists(os.path.join(MERKER, ".fertig"))
+        alle_ok = True
         for k in kinder():
-            print("%s: %s" % (k, anwenden(k, liste)))
+            umstellung = not fertig and not os.path.exists(os.path.join(MERKER, k))
+            ergebnis = anwenden(k, liste, umstellung)
+            print("%s: %s" % (k, ergebnis))
+            if ergebnis.startswith("Fehler"):
+                alle_ok = False
+            elif umstellung:
+                merken(k)
+        if not fertig and alle_ok:
+            merken(".fertig")
         return 0
     print(__doc__)
     return 2

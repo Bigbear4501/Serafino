@@ -5,11 +5,13 @@ eigenes Qt-Fenster statt der Timekpr-Oberfläche. Timekpr-nExT
 bleibt der Unterbau (es zählt die Zeit und sperrt), ist im Startmenü aber
 ausgeblendet.
 
-Pro Kind:
-  • heute schon genutzt / heute noch übrig
-  • Tageszeit Montag–Freitag und Samstag–Sonntag (in Minuten)
-  • erlaubte Uhrzeit (von – bis)
-  • „+15 Min. heute“, „+30 Min. heute“ (Extrazeit nur für heute)
+Pro Kind zwei Zeiten (RC2):
+  • Bildschirmzeit – alles am Computer, auch Lernen, Malen, Schreiben
+  • Spielzeit – nur Spiele, YouTube Kids und Firefox (ein Teil der Bildschirmzeit)
+Dazu:
+  • heute schon genutzt / heute noch übrig (beide Zeiten)
+  • Montag–Freitag und Samstag–Sonntag (in Minuten), erlaubte Uhrzeit (von – bis)
+  • „+15/+30/+60 Min. heute“ für Bildschirmzeit, Spielzeit oder beides
 
 Läuft als angemeldeter Erwachsener; Timekpr-Befehle gehen über
 pkexec serafino-root-helper (Passwort einmal, dann ein paar Minuten gemerkt).
@@ -25,7 +27,7 @@ try:
     from PyQt6.QtGui import QIcon
     from PyQt6.QtWidgets import (QApplication, QCheckBox, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                                  QGridLayout, QLabel, QPushButton, QListWidget, QListWidgetItem,
-                                 QSpinBox, QGroupBox, QMessageBox, QSplitter)
+                                 QSpinBox, QGroupBox, QMessageBox, QSplitter, QComboBox)
 except ImportError:
     os.execvp("/usr/local/bin/serafino-admin-tool.sh",
               ["serafino-admin-tool.sh", "bildschirmzeit-timekpr"])
@@ -153,44 +155,61 @@ class Window(QMainWindow):
 
         today = QGroupBox("Heute")
         tg = QGridLayout(today)
-        tg.addWidget(QLabel("Schon genutzt:"), 0, 0)
-        self.spent = QLabel("–"); tg.addWidget(self.spent, 0, 1)
-        tg.addWidget(QLabel("Noch übrig:"), 1, 0)
+        for c, t in enumerate(("", "Schon genutzt", "Noch übrig"), start=0):
+            if t:
+                lb = QLabel("<b>%s</b>" % t); tg.addWidget(lb, 0, c)
+        tg.addWidget(QLabel("Bildschirmzeit:"), 1, 0)
+        self.spent = QLabel("–"); tg.addWidget(self.spent, 1, 1)
         self.left = QLabel("–")
         f = self.left.font(); f.setBold(True); self.left.setFont(f)
-        tg.addWidget(self.left, 1, 1)
+        tg.addWidget(self.left, 1, 2)
+        tg.addWidget(QLabel("Spielzeit:"), 2, 0)
+        self.s_spent = QLabel("–"); tg.addWidget(self.s_spent, 2, 1)
+        self.s_left = QLabel("–"); self.s_left.setFont(f)
+        tg.addWidget(self.s_left, 2, 2)
         extra = QHBoxLayout()
+        self.fuer = QComboBox()
+        self.fuer.addItem("Bildschirm- und Spielzeit", "beides")
+        self.fuer.addItem("nur Bildschirmzeit", "bildschirm")
+        self.fuer.addItem("nur Spielzeit", "spiel")
+        extra.addWidget(self.fuer)
         for mins in (15, 30, 60):
-            b = QPushButton(QIcon.fromTheme("list-add"), "+%d Min. heute" % mins)
+            b = QPushButton(QIcon.fromTheme("list-add"), "+%d Min." % mins)
             b.clicked.connect(lambda _=False, m=mins: self.add_today(m))
             extra.addWidget(b)
-        tg.addLayout(extra, 2, 0, 1, 2)
+        extra.addStretch(1)
+        tg.addLayout(extra, 3, 0, 1, 3)
         rv.addWidget(today)
 
         rules = QGroupBox("Regeln")
         rg = QGridLayout(rules)
-        rg.addWidget(QLabel("Montag bis Freitag:"), 0, 0)
-        self.wd = QSpinBox(); self.wd.setRange(0, 1440); self.wd.setSingleStep(15); self.wd.setSuffix(" Min. am Tag")
-        rg.addWidget(self.wd, 0, 1)
-        rg.addWidget(QLabel("Samstag und Sonntag:"), 1, 0)
-        self.we = QSpinBox(); self.we.setRange(0, 1440); self.we.setSingleStep(15); self.we.setSuffix(" Min. am Tag")
-        rg.addWidget(self.we, 1, 1)
-        rg.addWidget(QLabel("Erlaubt von:"), 2, 0)
+        rg.addWidget(QLabel("<b>Bildschirmzeit</b>"), 0, 1)
+        rg.addWidget(QLabel("<b>davon Spielzeit</b>"), 0, 2)
+        rg.addWidget(QLabel("Montag bis Freitag:"), 1, 0)
+        rg.addWidget(QLabel("Samstag und Sonntag:"), 2, 0)
+        def feld():
+            sb = QSpinBox(); sb.setRange(0, 1440); sb.setSingleStep(15); sb.setSuffix(" Min.")
+            return sb
+        self.wd, self.we, self.swd, self.swe = feld(), feld(), feld(), feld()
+        rg.addWidget(self.wd, 1, 1); rg.addWidget(self.we, 2, 1)
+        rg.addWidget(self.swd, 1, 2); rg.addWidget(self.swe, 2, 2)
+        erkl = QLabel("Bildschirmzeit: alles am Computer, auch Lernen, Malen und Schreiben. "
+                      "Spielzeit: nur Spiele, YouTube Kids und Firefox – ist sie um, schließen sich diese, "
+                      "Lernen und Malen gehen weiter.")
+        erkl.setWordWrap(True); erkl.setStyleSheet("color:palette(placeholder-text)")
+        rg.addWidget(erkl, 3, 0, 1, 3)
+        rg.addWidget(QLabel("Erlaubt von:"), 4, 0)
         hrow = QHBoxLayout()
         self.h_from = QSpinBox(); self.h_from.setRange(0, 23); self.h_from.setSuffix(" Uhr")
         self.h_to = QSpinBox(); self.h_to.setRange(1, 24); self.h_to.setSuffix(" Uhr")
         hrow.addWidget(self.h_from); hrow.addWidget(QLabel("bis")); hrow.addWidget(self.h_to); hrow.addStretch(1)
-        rg.addLayout(hrow, 2, 1)
-        # bz7: nur Spiele, Videos und Internet zählen · be16: Pausen-Erinnerung
-        self.lernen = QCheckBox("Lernprogramme zählen nicht – nur Spiele, YouTube Kids und Firefox")
-        self.lernen.setToolTip("Malen, Schreiben, Lernspiele wie GCompris und alles andere läuft nicht "
-                               "von der Bildschirmzeit ab. Die erlaubten Uhrzeiten gelten trotzdem.")
-        rg.addWidget(self.lernen, 3, 0, 1, 2)
+        rg.addLayout(hrow, 4, 1, 1, 2)
+        # be16: Pausen-Erinnerung
         self.pausen = QCheckBox("Fino erinnert an Pausen (alle 30–45 Minuten aufstehen)")
-        rg.addWidget(self.pausen, 4, 0, 1, 2)
+        rg.addWidget(self.pausen, 5, 0, 1, 3)
         self.save = QPushButton(QIcon.fromTheme("document-save"), "Regeln speichern")
         self.save.clicked.connect(self.save_rules)
-        rg.addWidget(self.save, 5, 1, alignment=Qt.AlignmentFlag.AlignRight)
+        rg.addWidget(self.save, 6, 2, alignment=Qt.AlignmentFlag.AlignRight)
         rv.addWidget(rules)
         rv.addStretch(1)
 
@@ -241,12 +260,20 @@ class Window(QMainWindow):
         if len(lim) >= 7:
             self.wd.setValue(int(lim[0]) // 60)
             self.we.setValue(int(lim[5]) // 60)
+        slim = [x for x in info.get("PLAYTIME_LIMITS_PER_WEEKDAYS", "").split(";") if x.strip().isdigit()]
+        if len(slim) >= 7:
+            self.swd.setValue(min(int(slim[0]) // 60, 1440))
+            self.swe.setValue(min(int(slim[5]) // 60, 1440))
+        if info.get("PLAYTIME_ENABLED") == "True":
+            self.s_spent.setText(fmt(first_int(info, "PLAYTIME_SPENT_DAY")))
+            self.s_left.setText(fmt(first_int(info, "ACTUAL_PLAYTIME_LEFT_DAY", "PLAYTIME_LEFT_DAY")))
+        else:
+            self.s_spent.setText("–"); self.s_left.setText("–")
         hours = [int(m.group(1)) for h in info.get("ALLOWED_HOURS_1", "").split(";")
                  for m in [re.match(r"\s*(\d+)", h)] if m]
         if hours:
             self.h_from.setValue(min(hours))
             self.h_to.setValue(max(hours) + 1)
-        self.lernen.setChecked(not os.path.exists(os.path.join("/var/lib/serafino/alles-zaehlt", self.user)))
         self.pausen.setChecked(not os.path.exists(os.path.join("/var/lib/serafino/keine-pausen", self.user)))
         self.status.setText("" if r.returncode == 0 else "Timekpr hat keine Daten geliefert.",
                             None if r.returncode == 0 else "data-warning")
@@ -258,11 +285,17 @@ class Window(QMainWindow):
         if b <= a:
             QMessageBox.warning(self, "Bildschirmzeit", "„bis“ muss später sein als „von“.")
             return
+        if self.swd.value() > self.wd.value() or self.swe.value() > self.we.value():
+            QMessageBox.warning(self, "Bildschirmzeit",
+                                "Die Spielzeit ist ein Teil der Bildschirmzeit und kann nicht größer sein.")
+            return
         hours = ";".join(str(h) for h in range(a, b))
         r1 = run(HELPER + ["tk-limits", self.user, str(self.wd.value() * 60), str(self.we.value() * 60)])
         r2 = run(HELPER + ["tk-hours", self.user, hours]) if r1.returncode == 0 else r1
         if r2.returncode == 0:
-            r2 = run(HELPER + ["spielzeit", self.user, "an" if self.lernen.isChecked() else "aus"])
+            r2 = run(HELPER + ["tk-playlimits", self.user, str(self.swd.value() * 60), str(self.swe.value() * 60)])
+        if r2.returncode == 0:
+            r2 = run(HELPER + ["spielzeit", self.user, "an"])
         if r2.returncode == 0:
             r2 = run(HELPER + ["pausen", self.user, "an" if self.pausen.isChecked() else "aus"])
         self.load()
@@ -276,10 +309,13 @@ class Window(QMainWindow):
     def add_today(self, mins):
         if not self.user:
             return
-        r = run(HELPER + ["tk-extra", self.user, str(mins * 60)])
+        wahl = self.fuer.currentData()
+        befehl = {"beides": "tk-beides", "bildschirm": "tk-extra", "spiel": "tk-playextra"}[wahl]
+        r = run(HELPER + [befehl, self.user, str(mins * 60)])
         if r.returncode == 0:
             self.load()
-            self.status.setText("%d Minuten extra für heute." % mins, "data-success")
+            was = {"beides": "Bildschirm- und Spielzeit", "bildschirm": "Bildschirmzeit", "spiel": "Spielzeit"}[wahl]
+            self.status.setText("%d Minuten mehr %s für heute." % (mins, was), "data-success")
         elif r.returncode in (126, 127):
             self.status.setText("Abgebrochen – es wurde nichts geändert.")
         else:

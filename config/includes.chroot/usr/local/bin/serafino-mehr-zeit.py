@@ -3,8 +3,8 @@
 
 Das Kind bittet um 15 Minuten. Fino erklärt, dass Mama oder Papa das
 freigeben, dann kommt das Passwort-Fenster („Bitte Mama oder Papa …“).
-Mit dem Eltern-Passwort gibt es heute 15 Minuten mehr (Timekpr), ohne
-Passwort passiert nichts.
+Mit dem Eltern-Passwort gibt es heute 15 Minuten mehr – Bildschirm- und
+Spielzeit zusammen (Timekpr), ohne Passwort passiert nichts.
 
 Zu finden: Restzeit-Anzeige in der Taskleiste (antippen), Fino-Hinweise bei
 15/5/1 Minute und der Startbildschirm der Kleinen (neben der Sonne).
@@ -112,7 +112,7 @@ def main():
     frage.exec()
     if frage.wahl != "ja":
         return 0
-    r = subprocess.run(HELPER + ["tk-extra", user, str(MINUTEN * 60)], capture_output=True, text=True)
+    r = subprocess.run(HELPER + ["tk-beides", user, str(MINUTEN * 60)], capture_output=True, text=True)
     vergessen()
     if r.returncode == 0:
         merker_loeschen()

@@ -6,6 +6,11 @@ serafino-restzeit.sh jede Minute nach /run/serafino/restzeit/BENUTZER
 schreibt („übrig_sek genutzt_sek“). Bei 15, 5 und 1 Minute erscheint einmal
 Fino (serafino-kind-hinweis.py) und sagt es auch laut.
 
+Spielzeit (RC2): Gibt es für das Kind eine Spielzeit (Spiele, YouTube Kids,
+Firefox) und ist sie kürzer als die Bildschirmzeit, sagt Fino auch dafür bei
+15, 5 und 1 Minute Bescheid – danach schließen sich Spiele und Videos,
+Lernen und Malen gehen weiter.
+
 Jede Stufe nur einmal pro Tag: Merker in ~/.local/state/serafino/fino-zeit-DATUM.
 Ohne Zeitbegrenzung (oder ohne Timekpr) passiert nichts. Bei den Hinweisen gibt
 es den Knopf „Mehr Zeit bitte“ (be15).
@@ -29,6 +34,11 @@ STUFEN = [
     (15, "Noch 15 Minuten!", "Dann ist Bildschirm-Pause. Such dir schon mal aus, was du noch machen möchtest."),
     (5, "Noch 5 Minuten!", "Bald ist Schluss – speicher dein Bild oder dein Spiel."),
     (1, "Noch 1 Minute!", "Gleich ist die Zeit um. Tschüss und bis bald! 👋"),
+]
+SPIEL_STUFEN = [
+    (15, "Noch 15 Minuten Spielzeit!", "Danach gehen Spiele, Videos und das Internet zu. Lernen und Malen geht weiter."),
+    (5, "Noch 5 Minuten Spielzeit!", "Speicher dein Spiel – gleich schließt es sich."),
+    (1, "Noch 1 Minute Spielzeit!", "Gleich ist die Spielzeit um. Danach kannst du noch lernen oder malen."),
 ]
 TAKT = 20          # Sekunden zwischen zwei Blicken auf die Restzeit
 PAUSE_GENUG = 5 * 60   # so lange gesperrt/aus = Pause gemacht
@@ -77,6 +87,18 @@ def restzeit(user):
     return uebrig
 
 
+def spielzeit(user):
+    """Übrige Spielzeit in Sekunden oder None (keine Spielzeit / unbekannt)."""
+    try:
+        teile = open(os.path.join(ZEITDIR, user)).read().split()
+        uebrig = int(teile[3])
+    except (OSError, ValueError, IndexError):
+        return None
+    if uebrig < 0 or uebrig > 86000:
+        return None
+    return uebrig
+
+
 def merker():
     d = os.path.join(os.path.expanduser("~"), ".local", "state", "serafino")
     os.makedirs(d, exist_ok=True)
@@ -93,7 +115,7 @@ def schon(stufe):
 def merken(stufe):
     try:
         with open(merker(), "a") as f:
-            f.write("%d\n" % stufe)
+            f.write("%s\n" % stufe)
     except OSError:
         pass
 
@@ -128,8 +150,23 @@ def main():
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     except OSError:
                         pass
-        # ---- Restzeit-Hinweise
+        # ---- Spielzeit-Hinweise (nur wenn sie vor der Bildschirmzeit endet)
         s = restzeit(user)
+        sp = spielzeit(user)
+        if sp is not None and (s is None or sp + 60 < s):
+            minuten = sp / 60.0
+            faellig = [st for st in SPIEL_STUFEN if minuten <= st[0] + 0.5 and not schon("s%d" % st[0])]
+            if faellig:
+                stufe, gross, klein = min(faellig, key=lambda x: x[0])
+                for st in faellig:
+                    merken("s%d" % st[0])
+                if minuten > 0.2:
+                    try:
+                        subprocess.Popen([HINWEIS, "--text", gross, "--klein", klein, "--zu", "25", "--mehrzeit"],
+                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    except OSError:
+                        pass
+        # ---- Restzeit-Hinweise
         if s is not None:
             minuten = s / 60.0
             # nur die kleinste erreichte Stufe zeigen (wer erst bei 4 Min. anmeldet, bekommt nur „5“)

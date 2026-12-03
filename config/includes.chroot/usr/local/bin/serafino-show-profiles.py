@@ -201,15 +201,22 @@ def fmt_minutes(sec):
     return "%d Min." % m
 
 
-def screen_time(info):
-    lim = [x for x in info.get("LIMITS_PER_WEEKDAYS", "").split(";") if x.strip()]
+def _tage(info, key):
+    lim = [x for x in info.get(key, "").split(";") if x.strip()]
     if len(lim) >= 7:
         wd = sorted(set(fmt_minutes(x) for x in lim[:5]))
         we = sorted(set(fmt_minutes(x) for x in lim[5:7]))
-        wd_s = wd[0] if len(wd) == 1 else "unterschiedlich"
-        we_s = we[0] if len(we) == 1 else "unterschiedlich"
-    else:
-        wd_s = we_s = "–"
+        return (wd[0] if len(wd) == 1 else "unterschiedlich"), (we[0] if len(we) == 1 else "unterschiedlich")
+    return "–", "–"
+
+
+def screen_time(info):
+    """Bildschirmzeit, dahinter in Klammern die Spielzeit (RC2: zwei Zeiten)."""
+    wd_s, we_s = _tage(info, "LIMITS_PER_WEEKDAYS")
+    if info.get("PLAYTIME_ENABLED") == "True" and info.get("PLAYTIME_LIMIT_OVERRIDE_ENABLED") != "True":
+        swd, swe = _tage(info, "PLAYTIME_LIMITS_PER_WEEKDAYS")
+        if swd != "–":
+            wd_s, we_s = "%s (Spiele %s)" % (wd_s, swd), "%s (Spiele %s)" % (we_s, swe)
     hours = info.get("ALLOWED_HOURS_1", "")
     hs = []
     for h in hours.split(";"):

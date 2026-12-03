@@ -5,7 +5,7 @@
   serafino-statistik.py --erfassen   jede Minute als root (serafino-restzeit.service)
 
 Erfasst pro Kinderkonto und Tag:
-  • Bildschirmzeit (aus Timekpr, wie im Fenster „Bildschirmzeit“)
+  • Bildschirmzeit und Spielzeit (aus Timekpr, wie im Fenster „Bildschirmzeit“)
   • welche Programme wie viele Minuten geöffnet waren (nur Programme mit
     Eintrag im Startmenü, nur Name und Minuten – keine Fenstertitel,
     keine Webseiten, keine Inhalte)
@@ -139,8 +139,10 @@ def erfassen():
         tage = {k: v for k, v in d.get("tage", {}).items() if k > grenze}
         t = tage.setdefault(heute, {"zeit": 0, "apps": {}})
         try:                                   # Bildschirmzeit von Timekpr (serafino-restzeit.sh)
-            genutzt = int(open(os.path.join(ZEITDIR, user)).read().split()[1])
-            t["zeit"] = max(t.get("zeit", 0), genutzt)
+            teile = open(os.path.join(ZEITDIR, user)).read().split()
+            t["zeit"] = max(t.get("zeit", 0), int(teile[1]))
+            if len(teile) >= 5 and int(teile[4]) >= 0:     # Spielzeit (RC2)
+                t["spiel"] = max(t.get("spiel", 0), int(teile[4]))
         except (OSError, ValueError, IndexError):
             pass
         angemeldet = subprocess.run(["loginctl", "show-user", user, "-p", "State", "--value"],
@@ -242,7 +244,8 @@ def fenster():
             t = QLabel(titel); t.setStyleSheet("color:palette(placeholder-text)")
             self.wert = QLabel("–")
             f = self.wert.font(); f.setPointSizeF(f.pointSizeF() * 1.6); f.setBold(True); self.wert.setFont(f)
-            v.addWidget(t); v.addWidget(self.wert)
+            self.unter = QLabel(""); self.unter.setStyleSheet("color:palette(placeholder-text)")
+            v.addWidget(t); v.addWidget(self.wert); v.addWidget(self.unter)
 
     class ProgrammZeile(QWidget):
         def __init__(self, name, minuten, mx):
@@ -325,12 +328,19 @@ def fenster():
                 return
             tage = laden(user).get("tage", {})
             heute = datetime.date.today()
-            def zeit(tag):
-                return tage.get(tag.isoformat(), {}).get("zeit", 0)
+            def zeit(tag, was="zeit"):
+                return tage.get(tag.isoformat(), {}).get(was, 0)
+            def davon(sek):
+                return "davon Spiele %s" % zeit_text(sek) if sek else ""
+            gestern = heute - datetime.timedelta(days=1)
             self.k_heute.wert.setText(zeit_text(zeit(heute)))
-            self.k_gestern.wert.setText(zeit_text(zeit(heute - datetime.timedelta(days=1))))
+            self.k_heute.unter.setText(davon(zeit(heute, "spiel")))
+            self.k_gestern.wert.setText(zeit_text(zeit(gestern)))
+            self.k_gestern.unter.setText(davon(zeit(gestern, "spiel")))
             woche = [zeit(heute - datetime.timedelta(days=i)) for i in range(1, 8)]
+            woche_s = [zeit(heute - datetime.timedelta(days=i), "spiel") for i in range(1, 8)]
             self.k_schnitt.wert.setText(zeit_text(sum(woche) / 7) if any(woche) else "–")
+            self.k_schnitt.unter.setText(davon(sum(woche_s) / 7) if any(woche_s) else "")
             self.balken.setze([(heute - datetime.timedelta(days=i), zeit(heute - datetime.timedelta(days=i)))
                                for i in range(13, -1, -1)])
             summe = {}

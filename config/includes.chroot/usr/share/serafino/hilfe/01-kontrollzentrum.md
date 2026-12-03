@@ -12,18 +12,34 @@ Nach dem Anmelden startet Serafino immer frisch: Fino zeigt kurz „Einen Moment
 
 ### Bildschirmzeit
 
-Für jedes Kind seht ihr, wie lange es heute schon am Computer war und wie viel Zeit noch übrig ist.
+Jedes Kind hat **zwei Zeiten**:
 
-- **+15 / +30 / +60 Min. heute:** Extrazeit nur für heute, zum Beispiel für die Hausaufgaben.
-- **Montag bis Freitag** und **Samstag und Sonntag:** wie viele Minuten am Tag erlaubt sind.
+- **Bildschirmzeit:** alles am Computer – auch Lernen, Malen, Schreiben und Musik.
+- **Spielzeit:** nur **Spiele, YouTube Kids und Firefox**. Sie ist ein Teil der Bildschirmzeit und deshalb kleiner. Ist sie um, schließen sich Spiele, Videos und Firefox; Lernen und Malen gehen weiter, bis die Bildschirmzeit um ist.
+
+Was als Spiel zählt, nimmt Serafino aus dem Startmenü (Kategorie „Spiele“, aber nicht „Lernen“); neu installierte Spiele kommen von selbst dazu.
+
+Ab Werk gelten diese Zeiten (Minuten am Tag, Montag–Freitag / Samstag–Sonntag):
+
+| Alter | Bildschirmzeit | davon Spielzeit |
+|---|---|---|
+| bis 6 | 60 / 90 | 45 / 60 |
+| 7–9 | 90 / 120 | 60 / 90 |
+| 10–12 | 120 / 180 | 90 / 120 |
+| 13–14 | 180 / 240 | 120 / 180 |
+| ab 15 | 240 / 300 | 180 / 240 |
+
+Im Fenster seht ihr für jedes Kind, wie viel von beiden Zeiten heute schon genutzt und noch übrig ist.
+
+- **+15 / +30 / +60 Min.:** Extrazeit nur für heute – wahlweise für Bildschirm- und Spielzeit zusammen, nur die Bildschirmzeit (z. B. für Hausaufgaben) oder nur die Spielzeit.
+- **Montag bis Freitag** und **Samstag und Sonntag:** wie viele Minuten Bildschirmzeit und davon Spielzeit am Tag erlaubt sind.
 - **Erlaubt von … bis … Uhr:** zu welcher Tageszeit das Kind den Computer benutzen darf.
-- **Lernprogramme zählen nicht:** Ab Werk an. Die Zeit läuft nur bei **Spielen, YouTube Kids und Firefox** ab. Lernspiele wie GCompris, Malen, Schreiben und alles andere zählt nicht – die erlaubten Uhrzeiten gelten trotzdem. Was als Spiel zählt, nimmt Serafino aus dem Startmenü (Kategorie „Spiele“, aber nicht „Lernen“); neu installierte Spiele kommen von selbst dazu. Ausgeschaltet zählt wieder jede Minute.
 - **Fino erinnert an Pausen:** Ab Werk an. Nach 30 Minuten am Stück (bis 6 Jahre), 40 Minuten (7 bis 9) oder 45 Minuten (ab 10) kommt Fino und erinnert ans Aufstehen und Strecken. Ist der Bildschirm 5 Minuten gesperrt, zählt das als Pause.
 - Mit **„Regeln speichern“** übernehmen.
 
-Das Kind sieht seine Restzeit in der Taskleiste als gut lesbares Feld **„⏳ Noch 45 Min“** – grün, ab 15 Minuten gelb, ab 5 Minuten rot. Bei **15, 5 und 1 Minute** sagt Fino Bescheid (großes Fenster, vorgelesen), damit Bilder und Spiele rechtzeitig gespeichert werden. Bei den Kleinen zeigt die Sonne auf dem Startbildschirm die Zeit. Steht die Zeit gerade still, weil nur Lernen, Malen oder Schreiben offen ist, wird das Feld blau: **„🎨 Noch 16 Min · zählt nicht“** (bei den Kleinen: „Die Zeit steht gerade“). Nach „Mehr Zeit“ springt die Anzeige nach wenigen Sekunden auf den neuen Wert.
+Das Kind sieht seine Restzeit in der Taskleiste als gut lesbares Feld, dahinter die Spielzeit: **„⏳ Noch 1 Std 20 Min · 🎮 25 Min“** – grün, ab 15 Minuten gelb, ab 5 Minuten rot. Ist die Spielzeit aufgebraucht, steht dort **„🎮 Spielzeit um“**. Bei **15, 5 und 1 Minute** sagt Fino Bescheid (großes Fenster, vorgelesen) – für die Spielzeit und für die Bildschirmzeit –, damit Bilder und Spiele rechtzeitig gespeichert werden. Bei den Kleinen zeigt die Sonne auf dem Startbildschirm die Bildschirmzeit. Nach „Mehr Zeit“ springt die Anzeige nach wenigen Sekunden auf den neuen Wert.
 
-**„Mehr Zeit bitte“:** In Finos Hinweisen, beim Antippen der Restzeit in der Taskleiste und neben der Sonne gibt es den Knopf **„🙋 Mehr Zeit bitte“**. Fino erklärt dem Kind, dass Mama oder Papa das entscheiden; dann kommt das Passwort-Fenster. Mit dem Eltern-Passwort gibt es für heute 15 Minuten mehr, ohne Passwort passiert nichts. Das Passwort wird danach nicht gemerkt – für die nächsten 15 Minuten braucht es wieder eins.
+**„Mehr Zeit bitte“:** In Finos Hinweisen, beim Antippen der Restzeit in der Taskleiste und neben der Sonne gibt es den Knopf **„🙋 Mehr Zeit bitte“**. Fino erklärt dem Kind, dass Mama oder Papa das entscheiden; dann kommt das Passwort-Fenster. Mit dem Eltern-Passwort gibt es für heute 15 Minuten mehr Bildschirm- und Spielzeit, ohne Passwort passiert nichts. Das Passwort wird danach nicht gemerkt – für die nächsten 15 Minuten braucht es wieder eins.
 
 Ist die Zeit um, meldet Serafino das Kind ab. Im Hintergrund zählt dafür das Programm Timekpr; dessen eigenes Symbol und seine Meldungen sind ausgeblendet, Kinder sehen nur die Restzeit und Fino.
 

@@ -58,16 +58,16 @@ def alter(geburt, heute=None):
 
 
 def zeit_standard(a):
-    """(Minuten Mo–Fr, Minuten Sa–So, von, bis) – wie serafino-apply-age-profile.sh"""
+    """(Bildschirm Mo–Fr, Sa–So, Spiele Mo–Fr, Sa–So, von, bis) – wie serafino-apply-age-profile.sh"""
     if a <= 6:
-        return 45, 60, 8, 19
+        return 60, 90, 45, 60, 8, 19
     if a <= 9:
-        return 60, 90, 8, 20
+        return 90, 120, 60, 90, 8, 20
     if a <= 12:
-        return 90, 120, 7, 21
+        return 120, 180, 90, 120, 7, 21
     if a <= 14:
-        return 120, 180, 7, 21
-    return 180, 240, 7, 22
+        return 180, 240, 120, 180, 7, 21
+    return 240, 300, 180, 240, 7, 22
 
 
 def anmeldename(vorname, belegt):
@@ -280,8 +280,8 @@ def main():
             k = {"vorname": vn, "name": anmeldename(vn, belegt), "geburt": self.geburt.date().toPyDate(),
                  "ohne_pw": ohne, "pw": "" if ohne else self.pw1.text(), "bild": self.bild}
             k["alter"] = alter(k["geburt"])
-            wd, we, von, bis = zeit_standard(k["alter"])
-            k.update(wd=wd, we=we, von=von, bis=bis)
+            wd, we, swd, swe, von, bis = zeit_standard(k["alter"])
+            k.update(wd=wd, we=we, swd=swd, swe=swe, von=von, bis=bis)
             neue_kinder.append(k)
             it = QListWidgetItem(QIcon.fromTheme("im-user"),
                                  "%s – %d Jahre – Anmeldename „%s“ – %s" % (
@@ -373,30 +373,41 @@ def main():
                                  "Bestehende Konten behalten ihre Zeiten."), 0, 0)
                 g.setRowStretch(1, 1)
                 return
-            g.addWidget(text("Vorgeschlagen nach dem Alter. Zum Übernehmen einfach „Weiter“."), 0, 0, 1, 6)
-            for c, t in enumerate(["", "Mo–Fr", "Sa–So", "erlaubt von", "bis", ""]):
+            g.addWidget(text("Vorgeschlagen nach dem Alter. Zum Übernehmen einfach „Weiter“.<br>"
+                             "<b>Bildschirmzeit</b> zählt alles am Computer, die <b>Spielzeit</b> nur Spiele, "
+                             "YouTube Kids und Firefox – sie ist ein Teil der Bildschirmzeit."), 0, 0, 1, 8)
+            for c, t in enumerate(["", "Bildschirm Mo–Fr", "Sa–So", "Spiele Mo–Fr", "Sa–So", "erlaubt von", "bis", ""]):
                 if t:
                     g.addWidget(text("<b>%s</b>" % t), 1, c)
+            def minuten(wert):
+                sb = QSpinBox(); sb.setRange(0, 600); sb.setSingleStep(15); sb.setSuffix(" Min."); sb.setValue(wert)
+                return sb
             for i, k in enumerate(neue_kinder, start=2):
                 g.addWidget(QLabel("%s (%d)" % (k["vorname"], k["alter"])), i, 0)
-                wd = QSpinBox(); wd.setRange(10, 600); wd.setSingleStep(15); wd.setSuffix(" Min."); wd.setValue(k["wd"])
-                we = QSpinBox(); we.setRange(10, 600); we.setSingleStep(15); we.setSuffix(" Min."); we.setValue(k["we"])
+                wd, we, swd, swe = minuten(k["wd"]), minuten(k["we"]), minuten(k["swd"]), minuten(k["swe"])
+                wd.setMinimum(10); we.setMinimum(10)
                 von = QSpinBox(); von.setRange(0, 23); von.setSuffix(" Uhr"); von.setValue(k["von"])
                 bis = QSpinBox(); bis.setRange(1, 24); bis.setSuffix(" Uhr"); bis.setValue(k["bis"])
-                for c, w in enumerate((wd, we, von, bis), start=1):
+                for c, w in enumerate((wd, we, swd, swe, von, bis), start=1):
                     g.addWidget(w, i, c)
-                self.felder.append((k, wd, we, von, bis))
-            g.setColumnStretch(5, 1)
+                self.felder.append((k, wd, we, swd, swe, von, bis))
+            g.setColumnStretch(7, 1)
             g.setRowStretch(len(neue_kinder) + 2, 1)
 
         def validatePage(self):
-            for k, wd, we, von, bis in self.felder:
+            for k, wd, we, swd, swe, von, bis in self.felder:
                 if von.value() >= bis.value():
                     QMessageBox.information(self, "Bildschirmzeit",
                                             "Bei %s liegt „von“ nicht vor „bis“." % k["vorname"])
                     return False
-            for k, wd, we, von, bis in self.felder:
-                k.update(wd=wd.value(), we=we.value(), von=von.value(), bis=bis.value())
+                if swd.value() > wd.value() or swe.value() > we.value():
+                    QMessageBox.information(self, "Bildschirmzeit",
+                                            "Bei %s ist die Spielzeit größer als die Bildschirmzeit – "
+                                            "sie ist aber ein Teil davon." % k["vorname"])
+                    return False
+            for k, wd, we, swd, swe, von, bis in self.felder:
+                k.update(wd=wd.value(), we=we.value(), swd=swd.value(), swe=swe.value(),
+                         von=von.value(), bis=bis.value())
             return True
 
     # ---------- 5. Fertig
@@ -420,10 +431,10 @@ def main():
             if neue_kinder:
                 for k in neue_kinder:
                     zeilen.append("<li><b>%s</b> (%d Jahre, Anmeldename „%s“, %s) – Bildschirmzeit "
-                                  "%d Min. Mo–Fr, %d Min. Sa–So, %d–%d Uhr</li>" % (
+                                  "%d Min. Mo–Fr, %d Min. Sa–So, davon Spielzeit %d / %d Min., %d–%d Uhr</li>" % (
                                       k["vorname"], k["alter"], k["name"],
                                       "ohne Passwort" if k["ohne_pw"] else "mit Passwort",
-                                      k["wd"], k["we"], k["von"], k["bis"]))
+                                      k["wd"], k["we"], k["swd"], k["swe"], k["von"], k["bis"]))
             else:
                 zeilen.append("<li>Keine neuen Kinderkonten</li>")
             namen = {"cleanbrowsing": "CleanBrowsing Family", "dns4eu": "DNS4EU Kinderschutz", "off": "aus"}
@@ -442,10 +453,13 @@ def main():
                 self.schritte.append(("Konto für %s anlegen" % k["vorname"],
                                       HELPER + ["konto-neu", k["name"], k["geburt"].isoformat(), k.get("bild", ""), modus, k["vorname"]],
                                       k["pw"] if modus == "pw" else None))
-                wd0, we0, von0, bis0 = zeit_standard(k["alter"])
+                wd0, we0, swd0, swe0, von0, bis0 = zeit_standard(k["alter"])
                 if (k["wd"], k["we"]) != (wd0, we0):
                     self.schritte.append(("Bildschirmzeit für %s" % k["vorname"],
                                           HELPER + ["tk-limits", k["name"], str(k["wd"] * 60), str(k["we"] * 60)], None))
+                if (k["swd"], k["swe"]) != (swd0, swe0):
+                    self.schritte.append(("Spielzeit für %s" % k["vorname"],
+                                          HELPER + ["tk-playlimits", k["name"], str(k["swd"] * 60), str(k["swe"] * 60)], None))
                 if (k["von"], k["bis"]) != (von0, bis0):
                     self.schritte.append(("Uhrzeiten für %s" % k["vorname"],
                                           HELPER + ["tk-hours", k["name"],

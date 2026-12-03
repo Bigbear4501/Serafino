@@ -83,7 +83,7 @@ fi
 # Reste aufraeumen
 case "$U" in */*|.*) exit 0 ;; esac
 rm -f "/var/lib/serafino/profiles/$U" "/var/lib/serafino/birth/$U"
-for d in alles-zaehlt app-ausnahmen keine-pausen kinderstart statistik zuruecksetzen; do
+for d in alles-zaehlt app-ausnahmen keine-pausen kinderstart statistik zuruecksetzen zwei-zeiten; do
     rm -rf "/var/lib/serafino/$d/$U" "/var/lib/serafino/$d/$U".* 2>/dev/null
 done
 rm -rf "/etc/serafino/pro-konto/$U" 2>/dev/null

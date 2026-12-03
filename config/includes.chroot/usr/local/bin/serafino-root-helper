@@ -57,6 +57,21 @@ case "$CMD" in
       timekpra --settimeleft "$1" + "$2" || exit 1
       /usr/local/bin/serafino-restzeit.sh >/dev/null 2>&1 || true   # Anzeige sofort neu (b29)
       exit 0 ;;
+  tk-playlimits)      # BENUTZER SEK_MO-FR SEK_SA-SO – Spielzeit (Spiele, YouTube Kids, Firefox)
+      kid_ok "${1:-}" && num_ok "${2:-}" && num_ok "${3:-}" || die "Werte?"
+      timekpra --setplaytimealloweddays "$1" '1;2;3;4;5;6;7' >/dev/null
+      exec timekpra --setplaytimelimits "$1" "$2;$2;$2;$2;$2;$3;$3" ;;
+  tk-playextra)       # BENUTZER SEKUNDEN – heute zusätzliche Spielzeit
+      kid_ok "${1:-}" && num_ok "${2:-}" || die "Werte?"
+      timekpra --setplaytimeleft "$1" + "$2" || exit 1
+      /usr/local/bin/serafino-restzeit.sh >/dev/null 2>&1 || true
+      exit 0 ;;
+  tk-beides)          # BENUTZER SEKUNDEN – heute zusätzlich Bildschirm- UND Spielzeit („Mehr Zeit“)
+      kid_ok "${1:-}" && num_ok "${2:-}" || die "Werte?"
+      timekpra --settimeleft "$1" + "$2" || exit 1
+      timekpra --setplaytimeleft "$1" + "$2" >/dev/null 2>&1 || true
+      /usr/local/bin/serafino-restzeit.sh >/dev/null 2>&1 || true
+      exit 0 ;;
   # ---- Startbildschirm der Kleinen (be4) ----
   ks-save)            # BENUTZER  (JSON auf stdin)
       user_ok "${1:-}" && [ -f "/var/lib/serafino/profiles/$1" ] || die "Kein Kinderkonto?"
@@ -170,7 +185,7 @@ os.replace(tmp, "/var/lib/serafino/kinderstart/%s.json" % user)
   einrichtung-fertig) # Einrichtungs-Assistent (bz6) kommt nicht mehr von selbst
       mkdir -p /var/lib/serafino && touch /var/lib/serafino/einrichtung-fertig
       exit 0 ;;
-  spielzeit)          # BENUTZER an|aus – an: Lernprogramme zählen nicht (bz7)
+  spielzeit)          # BENUTZER an|aus – Spielzeit anwenden (früher bz7; „aus“ gibt es seit RC2 nicht mehr)
       kid_ok "${1:-}" && [[ "${2:-}" =~ ^(an|aus)$ ]] || die "Werte?"
       exec /usr/local/bin/serafino-spielzeit.py "$1" "$2" ;;
   pausen)             # BENUTZER an|aus – Fino erinnert an Bildschirm-Pausen (be16)

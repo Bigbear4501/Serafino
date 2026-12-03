@@ -730,6 +730,528 @@
   "min_age": 10
  },
  {
+  "category": "Spiele",
+  "name": "Palapeli",
+  "summary": "Puzzle legen",
+  "icon": "org.kde.palapeli",
+  "apt": "palapeli",
+  "flatpak": null,
+  "cmd": "palapeli",
+  "min_age": 4
+ },
+ {
+  "category": "Spiele",
+  "name": "KDiamond",
+  "summary": "Drei gleiche Steine in eine Reihe",
+  "icon": "org.kde.kdiamond",
+  "apt": "kdiamond",
+  "flatpak": null,
+  "cmd": "kdiamond",
+  "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "Klickety",
+  "summary": "Farbige Steine wegklicken",
+  "icon": "org.kde.klickety",
+  "apt": "klickety",
+  "flatpak": null,
+  "cmd": "klickety",
+  "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "Vier gewinnt",
+  "summary": "Vier Steine in eine Reihe bringen",
+  "icon": "org.kde.kfourinline",
+  "apt": "kfourinline",
+  "flatpak": null,
+  "cmd": "kfourinline",
+  "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "Kolf",
+  "summary": "Minigolf",
+  "icon": "org.kde.kolf",
+  "apt": "kolf",
+  "flatpak": null,
+  "cmd": "kolf",
+  "min_age": 6
+ },
+ {
+  "category": "Spiele",
+  "name": "Kollision",
+  "summary": "Den roten Bällen ausweichen",
+  "icon": "org.kde.kollision",
+  "apt": "kollision",
+  "flatpak": null,
+  "cmd": "kollision",
+  "min_age": 6
+ },
+ {
+  "category": "Spiele",
+  "name": "Granatier",
+  "summary": "Bomben legen wie bei Bomberman",
+  "icon": "org.kde.granatier",
+  "apt": "granatier",
+  "flatpak": null,
+  "cmd": "granatier",
+  "min_age": 6
+ },
+ {
+  "category": "Spiele",
+  "name": "Bomber",
+  "summary": "Häuser abräumen und sicher landen",
+  "icon": "org.kde.bomber",
+  "apt": "bomber",
+  "flatpak": null,
+  "cmd": "bomber",
+  "min_age": 6
+ },
+ {
+  "category": "Spiele",
+  "name": "KMahjongg",
+  "summary": "Mahjong-Steine paarweise abräumen",
+  "icon": "org.kde.kmahjongg",
+  "apt": "kmahjongg",
+  "flatpak": null,
+  "cmd": "kmahjongg",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KShisen",
+  "summary": "Shisen-Sho: gleiche Steine verbinden",
+  "icon": "org.kde.kshisen",
+  "apt": "kshisen",
+  "flatpak": null,
+  "cmd": "kshisen",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KReversi",
+  "summary": "Reversi (Othello)",
+  "icon": "org.kde.kreversi",
+  "apt": "kreversi",
+  "flatpak": null,
+  "cmd": "kreversi",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "Bovo",
+  "summary": "Fünf in eine Reihe",
+  "icon": "org.kde.bovo",
+  "apt": "bovo",
+  "flatpak": null,
+  "cmd": "bovo",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "Schiffe versenken",
+  "summary": "Schiffe versenken (KNavalBattle)",
+  "icon": "org.kde.knavalbattle",
+  "apt": "knavalbattle",
+  "flatpak": null,
+  "cmd": "knavalbattle",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KSquares",
+  "summary": "Käsekästchen",
+  "icon": "org.kde.ksquares",
+  "apt": "ksquares",
+  "flatpak": null,
+  "cmd": "ksquares",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KLines",
+  "summary": "Farbige Kugeln in Reihen bringen",
+  "icon": "org.kde.klines",
+  "apt": "klines",
+  "flatpak": null,
+  "cmd": "klines",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KGoldrunner",
+  "summary": "Gold sammeln, Gegnern ausweichen",
+  "icon": "org.kde.kgoldrunner",
+  "apt": "kgoldrunner",
+  "flatpak": null,
+  "cmd": "kgoldrunner",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KSnakeDuel",
+  "summary": "Snake-Rennen",
+  "icon": "org.kde.ksnakeduel",
+  "apt": "ksnakeduel",
+  "flatpak": null,
+  "cmd": "ksnakeduel",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "KSpaceDuel",
+  "summary": "Raumschiff-Duell",
+  "icon": "org.kde.kspaceduel",
+  "apt": "kspaceduel",
+  "flatpak": null,
+  "cmd": "kspaceduel",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "Picmi",
+  "summary": "Bilderrätsel mit Zahlen",
+  "icon": "org.kde.picmi",
+  "apt": "picmi",
+  "flatpak": null,
+  "cmd": "picmi",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "KNetWalk",
+  "summary": "Kabel richtig verbinden",
+  "icon": "org.kde.knetwalk",
+  "apt": "knetwalk",
+  "flatpak": null,
+  "cmd": "knetwalk",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "KAtomic",
+  "summary": "Moleküle zusammenschieben",
+  "icon": "org.kde.katomic",
+  "apt": "katomic",
+  "flatpak": null,
+  "cmd": "katomic",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "KJumpingCube",
+  "summary": "Taktikspiel mit Würfeln",
+  "icon": "org.kde.kjumpingcube",
+  "apt": "kjumpingcube",
+  "flatpak": null,
+  "cmd": "kjumpingcube",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "Kiriki",
+  "summary": "Kniffel",
+  "icon": "org.kde.kiriki",
+  "apt": "kiriki",
+  "flatpak": null,
+  "cmd": "kiriki",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "Kubrick",
+  "summary": "Zauberwürfel",
+  "icon": "org.kde.kubrick",
+  "apt": "kubrick",
+  "flatpak": null,
+  "cmd": "kubrick",
+  "min_age": 9
+ },
+ {
+  "category": "Spiele",
+  "name": "Killbots",
+  "summary": "Robotern geschickt ausweichen",
+  "icon": "org.kde.killbots",
+  "apt": "killbots",
+  "flatpak": null,
+  "cmd": "killbots",
+  "min_age": 9
+ },
+ {
+  "category": "Spiele",
+  "name": "KBlackBox",
+  "summary": "Logikrätsel mit Lichtstrahlen",
+  "icon": "org.kde.kblackbox",
+  "apt": "kblackbox",
+  "flatpak": null,
+  "cmd": "kblackbox",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Kigo",
+  "summary": "Go",
+  "icon": "org.kde.kigo",
+  "apt": "kigo",
+  "flatpak": null,
+  "cmd": "kigo",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Konquest",
+  "summary": "Weltraum-Strategie",
+  "icon": "org.kde.konquest",
+  "apt": "konquest",
+  "flatpak": null,
+  "cmd": "konquest",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Lskat",
+  "summary": "Skat",
+  "icon": "org.kde.lskat",
+  "apt": "lskat",
+  "flatpak": null,
+  "cmd": "lskat",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "KsirK",
+  "summary": "Risiko: Länder erobern",
+  "icon": "org.kde.ksirk",
+  "apt": "ksirk",
+  "flatpak": null,
+  "cmd": "ksirk",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "Ri-li",
+  "summary": "Spielzeug-Eisenbahn durchs Kinderzimmer steuern",
+  "icon": "ri-li",
+  "apt": "ri-li",
+  "flatpak": null,
+  "cmd": "ri-li",
+  "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "X-Moto",
+  "summary": "Motocross mit Physik",
+  "icon": "xmoto",
+  "apt": "xmoto",
+  "flatpak": null,
+  "cmd": "xmoto",
+  "min_age": 7
+ },
+ {
+  "category": "Spiele",
+  "name": "Trigger Rally",
+  "summary": "Rally-Autorennen",
+  "icon": "trigger-rally",
+  "apt": "trigger-rally",
+  "flatpak": null,
+  "cmd": "trigger-rally",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "Chromium B.S.U.",
+  "summary": "Weltraum-Abenteuer im Raumschiff",
+  "icon": "chromium-bsu",
+  "apt": "chromium-bsu",
+  "flatpak": null,
+  "cmd": "chromium-bsu",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "LinCity-NG",
+  "summary": "Eine eigene Stadt bauen",
+  "icon": "lincity-ng",
+  "apt": "lincity-ng",
+  "flatpak": null,
+  "cmd": "lincity-ng",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "OpenTTD",
+  "summary": "Eisenbahn- und Transport-Imperium",
+  "icon": "openttd",
+  "apt": "openttd",
+  "flatpak": null,
+  "cmd": "openttd",
+  "min_age": 8
+ },
+ {
+  "category": "Spiele",
+  "name": "Colobot",
+  "summary": "Roboter programmieren – Lernspiel und Strategie",
+  "icon": "colobot",
+  "apt": "colobot",
+  "flatpak": null,
+  "cmd": "colobot",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Battle for Wesnoth",
+  "summary": "Fantasy-Rundenstrategie",
+  "icon": "wesnoth-icon",
+  "apt": "wesnoth",
+  "flatpak": null,
+  "cmd": "wesnoth",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Freeciv",
+  "summary": "Zivilisation aufbauen (wie Civilization)",
+  "icon": "freeciv-client",
+  "apt": "freeciv-client-qt",
+  "flatpak": null,
+  "cmd": "freeciv-client-qt",
+  "min_age": 10,
+  "lock_paths": [
+   "/usr/games/freeciv-qt",
+   "/usr/games/freeciv-client-qt"
+  ]
+ },
+ {
+  "category": "Spiele",
+  "name": "Simutrans",
+  "summary": "Transport-Simulation",
+  "icon": "simutrans",
+  "apt": "simutrans",
+  "flatpak": null,
+  "cmd": "simutrans",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "ScummVM-Abenteuer",
+  "summary": "Klassische Klick-Abenteuer: Beneath a Steel Sky und Flight of the Amazon Queen",
+  "icon": "org.scummvm.scummvm",
+  "apt": "scummvm beneath-a-steel-sky flight-of-the-amazon-queen",
+  "flatpak": null,
+  "cmd": "scummvm",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Warzone 2100",
+  "summary": "Echtzeit-Strategie: Basis bauen, Armeen führen",
+  "icon": "warzone2100",
+  "apt": "warzone2100",
+  "flatpak": null,
+  "cmd": "warzone2100",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "MegaGlest",
+  "summary": "Echtzeit-Strategie im Fantasy-Stil",
+  "icon": "megaglest",
+  "apt": "megaglest",
+  "flatpak": null,
+  "cmd": "megaglest",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "FreeOrion",
+  "summary": "Weltraum-Imperium aufbauen",
+  "icon": "freeorion",
+  "apt": "freeorion",
+  "flatpak": null,
+  "cmd": "freeorion",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "Flare",
+  "summary": "Action-Rollenspiel",
+  "icon": "flare",
+  "apt": "flare-game",
+  "flatpak": null,
+  "cmd": "flare",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "Dungeon Crawl Stone Soup",
+  "summary": "Rundenbasierter Dungeon",
+  "icon": "crawl",
+  "apt": "crawl-tiles",
+  "flatpak": null,
+  "cmd": "crawl-tiles",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "Teeworlds",
+  "summary": "2D-Online-Shooter im Comic-Stil",
+  "icon": "teeworlds",
+  "apt": "teeworlds",
+  "flatpak": null,
+  "cmd": "teeworlds",
+  "min_age": 12
+ },
+ {
+  "category": "Spiele",
+  "name": "Red Eclipse",
+  "summary": "Schneller Arena-Shooter (für Eltern)",
+  "icon": "redeclipse",
+  "apt": "redeclipse",
+  "flatpak": null,
+  "cmd": "redeclipse",
+  "min_age": 16
+ },
+ {
+  "category": "Spiele",
+  "name": "OpenArena",
+  "summary": "Arena-Shooter wie Quake 3 (für Eltern)",
+  "icon": "openarena",
+  "apt": "openarena",
+  "flatpak": null,
+  "cmd": "openarena",
+  "min_age": 18
+ },
+ {
+  "category": "Spiele",
+  "name": "Freedoom",
+  "summary": "Doom-Nachbau mit freien Levels (für Eltern)",
+  "icon": "freedoom",
+  "apt": "freedoom chocolate-doom",
+  "flatpak": null,
+  "cmd": "chocolate-doom",
+  "min_age": 18,
+  "lock_paths": [
+   "/usr/games/freedoom1",
+   "/usr/games/freedoom2",
+   "/usr/games/chocolate-doom",
+   "/usr/games/chocolate-heretic",
+   "/usr/games/chocolate-hexen",
+   "/usr/games/chocolate-strife"
+  ]
+ },
+ {
+  "category": "Spiele",
+  "name": "Cataclysm: DDA",
+  "summary": "Zombie-Überleben (für Eltern)",
+  "icon": "cataclysm-dda",
+  "apt": "cataclysm-dda-sdl",
+  "flatpak": null,
+  "cmd": "cataclysm-tiles",
+  "min_age": 18
+ },
+ {
   "category": "Bildung",
   "name": "pySioGame",
   "summary": "Über 40 Lernspiele: Zahlen, Buchstaben, Uhr, Logik",
