@@ -1114,9 +1114,45 @@ class Editor(QDialog):
 
 
 # ---------------------------------------------------------------- Start
+def energie_kleine(user):
+    """Unter 6 Jahren: Bildschirm wird weder gedimmt noch ausgeschaltet.
+    Schreibt nur diese Schlüssel in die eigene ~/.config/powerdevilrc des Kindes
+    und lässt den Rest der Datei unverändert. Ältere Kinder bleiben unberührt."""
+    a = alter(user)
+    if a is None or a >= 6:
+        return
+    pfad = os.path.join(os.path.expanduser("~"), ".config", "powerdevilrc")
+    cp = configparser.ConfigParser(interpolation=None, strict=False)
+    cp.optionxform = str
+    try:
+        cp.read(pfad, encoding="utf-8")
+    except (configparser.Error, OSError):
+        return
+    geaendert = False
+    for teil in ("AC", "Battery", "LowBattery"):
+        sec = "%s][Display" % teil
+        if not cp.has_section(sec):
+            cp.add_section(sec)
+        for k, v in (("DimDisplayIdleTimeoutSec", "-1"),
+                     ("TurnOffDisplayIdleTimeoutSec", "-1"),
+                     ("TurnOffDisplayWhenIdle", "false")):
+            if cp.get(sec, k, fallback=None) != v:
+                cp.set(sec, k, v)
+                geaendert = True
+    if not geaendert:
+        return
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    with open(pfad, "w", encoding="utf-8") as f:
+        cp.write(f)
+
+
 def main():
     args = sys.argv[1:]
     user = pwd.getpwuid(os.getuid()).pw_name
+    try:
+        energie_kleine(user)               # bz41: unter 6 bleibt der Bildschirm an
+    except Exception:
+        pass
     if args[:1] == ["--auto"] and not aktiv_fuer(user):
         if kwin_regeln_da():               # Konto hat keinen Startbildschirm (mehr): Regeln weg
             kwin_regeln(False)
@@ -1164,6 +1200,10 @@ def main():
     g = app.primaryScreen().geometry() if app.primaryScreen() else None
     if g:
         kwin_regeln(True, g.x() + 24, g.y() + g.height() - KNOPF_GROESSE - 24)
+    else:
+        # Ohne Bildschirmgröße (z. B. beim Anmelden) fehlte bisher die Regel für den Haus-Knopf.
+        # Dann mit der Standardposition schreiben (ungetestet).
+        kwin_regeln(True)
     kiosk(True)                            # be4n: keine Leiste, keine Ränder
 
     def nach_vorn():

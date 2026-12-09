@@ -3,7 +3,9 @@
 #   pkexec /usr/local/bin/serafino-root-helper treiber nvidia=an|aus|- broadcom=an|aus|- kernel=bpo|debian|-
 #   … treiber mok=neu   (nur neuen Secure-Boot-Code erstellen, z. B. blauen Bildschirm verpasst)
 #   … treiber gaming=an (Gaming-Paket, gp1–gp6: Pflicht-Sicherung, dann Mesa und Kernel aus
-#                        Backports – Einbahnstraße, danach ist „Zurück auf Debian 13“ gesperrt)
+#                        Backports – Einbahnstraße, danach ist „Zurück auf Debian 13“ gesperrt;
+#                        mit Nvidia-Karte ab Turing (GTX 16xx/RTX 20xx) zusätzlich der neueste
+#                        Treiber direkt aus der Nvidia-Paketquelle, offene Kernel-Module)
 # Ausgabe-Zeilen für das Fenster:
 #   SCHRITT: <Text>      gerade passiert
 #   HINWEIS: <Text>      wichtig für Eltern
@@ -144,6 +146,56 @@ fi
 KOPF="linux-headers-$(uname -r)"
 [ "$KE" != - ] && KOPF=""                 # neuer/alter Kernel bringt seine Header über das Metapaket
 
+NVPAKETE() { dpkg-query -W -f='${Package} ${Status}\n' 2>/dev/null | awk '/install ok installed/{print $1}' \
+    | grep -E '^(nvidia-|libnvidia-|xserver-xorg-video-nvidia|firmware-nvidia|libcuda|libnvcuvid|libnvoptix|lib(gl|egl|gles|glx)1?-nvidia|libegl-nvidia|libgles-nvidia|libglx-nvidia)' \
+    | grep -v '^nvidia-detect$'; }
+
+# Gaming + Nvidia: neuester Treiber direkt von Nvidia (Debian 13 hat nur den 550er-Zweig).
+# Nvidias Debian-13-Quelle hat nur neue Zweige (590+) – die laufen ab Turing (GTX 16xx /
+# RTX 20xx, PCI-Gerät ab 0x1e00) und nur mit offenen Modulen. Ältere Karten: Debian-Treiber
+# (unter „Grafik“ wie bisher). Quelle: developer.download.nvidia.com/compute/cuda/repos/debian13
+NVQ=/etc/apt/sources.list.d/serafino-nvidia.list
+NVKEY=/usr/share/keyrings/cuda-archive-keyring.gpg
+NVURL=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64
+nvidia_neu_genug() {   # Nvidia-GPU ab Turing vorhanden?
+    lspci -nn 2>/dev/null | grep -iE 'VGA|3D|Display' | grep -oiE '\[10de:[0-9a-f]{4}\]' \
+        | cut -d: -f2 | tr -d ']' | while read -r d; do [ $((16#$d)) -ge $((16#1e00)) ] && echo ja; done | grep -q ja
+}
+nvidia_von_nvidia() {
+    lspci -nn 2>/dev/null | grep -iE 'VGA|3D|Display' | grep -qi '\[10de:' || return 0
+    if ! nvidia_neu_genug; then
+        hinweis "Für diese ältere Nvidia-Karte gibt es den passenden Treiber von Debian – unter „Grafik“ einschalten."
+        return 0
+    fi
+    schritt "Nvidia-Paketquelle einrichten …"
+    python3 - "$NVURL/cuda-keyring_1.1-1_all.deb" /tmp/serafino-cuda-keyring.deb <<'PY' || { hinweis "Die Nvidia-Paketquelle war nicht erreichbar – der Nvidia-Treiber kann später unter „Grafik“ eingeschaltet werden."; return 0; }
+import sys, urllib.request
+with urllib.request.urlopen(sys.argv[1], timeout=60) as r, open(sys.argv[2], "wb") as f:
+    f.write(r.read())
+PY
+    dpkg -i /tmp/serafino-cuda-keyring.deb >/dev/null || { hinweis "Der Schlüssel der Nvidia-Paketquelle ließ sich nicht installieren."; return 0; }
+    rm -f /tmp/serafino-cuda-keyring.deb
+    # cuda-keyring legt evtl. eine eigene Quelle an – nur eine behalten (unsere, mit Namen „serafino-nvidia“)
+    rm -f /etc/apt/sources.list.d/cuda-debian13-x86_64.list
+    printf 'deb [signed-by=%s] %s/ /\n' "$NVKEY" "$NVURL" > "$NVQ"
+    # Nvidia-Pakete aus Nvidias Quelle bevorzugen, alles andere bleibt Debian
+    printf 'Package: *\nPin: origin developer.download.nvidia.com\nPin-Priority: 600\n' > /etc/apt/preferences.d/serafino-nvidia
+    apt-get update -qq || { hinweis "Die Nvidia-Paketquelle ließ sich nicht laden."; return 0; }
+    schritt "Debian-Nvidia-Treiber entfernen (falls da), damit sich nichts mischt …"
+    P=$(NVPAKETE)
+    # shellcheck disable=SC2086
+    [ -n "$P" ] && $APT purge $P >/dev/null
+    schritt "Neuesten Nvidia-Treiber von Nvidia installieren – das dauert ein paar Minuten …"
+    # shellcheck disable=SC2086
+    $APT install -t trixie-backports linux-headers-amd64 >/dev/null 2>&1
+    $APT install nvidia-driver nvidia-kernel-open-dkms switcheroo-control \
+        || { hinweis "Der Nvidia-Treiber von Nvidia ließ sich nicht installieren. Gaming ist trotzdem an; der freie Treiber läuft weiter."; return 0; }
+    mkdir -p /etc/modprobe.d
+    printf 'options nvidia-drm modeset=1 fbdev=1\n' > /etc/modprobe.d/serafino-nvidia.conf
+    echo nvidia > /var/lib/serafino/gaming-nvidia
+    NEUSTART=1
+}
+
 # 3b. Gaming: Mesa (Grafik-Bibliotheken) aus Backports
 if [ "$GA" = an ]; then
     schritt "Neueres Mesa (Grafik für Spiele) aus Backports installieren …"
@@ -161,12 +213,10 @@ if [ "$GA" = an ]; then
     mkdir -p "$(dirname "$GAMING")"
     date '+%F' > "$GAMING"
     NEUSTART=1
+    nvidia_von_nvidia
 fi
 
 # 4. Nvidia
-NVPAKETE() { dpkg-query -W -f='${Package} ${Status}\n' 2>/dev/null | awk '/install ok installed/{print $1}' \
-    | grep -E '^(nvidia-|libnvidia-|xserver-xorg-video-nvidia|firmware-nvidia|libcuda|libnvcuvid|libnvoptix|lib(gl|egl|gles|glx)1?-nvidia|libegl-nvidia|libgles-nvidia|libglx-nvidia)' \
-    | grep -v '^nvidia-detect$'; }
 if [ "$NV" = an ]; then
     schritt "Passenden Nvidia-Treiber suchen …"
     $APT install nvidia-detect >/dev/null || fehler "nvidia-detect konnte nicht installiert werden."

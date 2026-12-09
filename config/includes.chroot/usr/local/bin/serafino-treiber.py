@@ -36,6 +36,18 @@ def gaming_an():
         return None
 
 
+def nvidia_neu(geraete):
+    """Nvidia-Grafik ab Turing (GTX 16xx / RTX 20xx, PCI-Gerät ab 0x1e00)?"""
+    for g in geraete:
+        if g["vendor"] == "10de" and g["klassen_id"] in ("0300", "0302", "0380"):
+            try:
+                if int(g["device"], 16) >= 0x1e00:
+                    return True
+            except ValueError:
+                pass
+    return False
+
+
 def frei_gb():
     try:
         st = os.statvfs("/")
@@ -406,7 +418,9 @@ class Fenster(QMainWindow):
         seit = gaming_an()
         if seit:
             self.text(v, "<b>Gaming ist eingeschaltet</b> (seit %s): neueres Mesa für die Grafik und ein "
-                         "neuerer Kernel aus Backports." % seit, ikon="data-success")
+                         "neuerer Kernel aus Backports%s." % (seit, ", dazu der Nvidia-Treiber direkt von Nvidia"
+                                                             if os.path.exists("/var/lib/serafino/gaming-nvidia") else ""),
+                      ikon="data-success")
             self.text(v, "Spiele wie Steam, Lutris, Heroic oder Minecraft gibt es im App Store unter "
                          "„Spiele“. Dort lassen sie sich auch wieder entfernen.", klein=True)
         else:
@@ -415,6 +429,7 @@ class Fenster(QMainWindow):
                       klein=True)
             k = QPushButton(QIcon.fromTheme("applications-games"), "Gaming ist aus – Einschalten")
             k.setEnabled(not self.live)
+            self.gaming_nvidia = nvidia_neu(geraete)
             k.clicked.connect(self.gaming_einschalten)
             v.addWidget(k, alignment=Qt.AlignmentFlag.AlignLeft)
 
@@ -484,6 +499,10 @@ class Fenster(QMainWindow):
                       "kernel=" + a.get("kernel", "-")])
 
     def gaming_einschalten(self):
+        nv = ("<p><b>Nvidia-Grafikkarte erkannt:</b> Dazu kommt der neueste Nvidia-Treiber direkt aus der "
+              "Paketquelle von Nvidia (statt des älteren von Debian). Er ist nicht frei. Ist Secure Boot an, "
+              "zeigt Serafino danach einen Code für den blauen Bildschirm beim Neustart.</p>"
+              if getattr(self, "gaming_nvidia", False) else "")
         frei = frei_gb()
         platz = ("Frei sind gerade <b>%d GB</b>. " % frei) if frei is not None else ""
         box = QMessageBox(self)
@@ -493,14 +512,15 @@ class Fenster(QMainWindow):
         box.setInformativeText(
             "<p><b>Was dazukommt:</b> ein neueres Mesa (Grafik-Bibliotheken) und ein neuerer Kernel aus "
             "Debian-Backports. Damit laufen neuere Spiele oft besser. Die Spiele selbst – Steam, Lutris, "
-            "Heroic, Minecraft, Emulatoren – holt ihr danach im App Store.</p>"
+            "Heroic, Minecraft, Emulatoren – holt ihr danach im App Store.</p>%s"
             "<p><b>Wichtig: Es gibt kein Zurück.</b> Mesa und Kernel bleiben danach so. "
             "„Zurück auf Debian 13“ ist dann gesperrt. Die Spiele aus dem App Store lassen sich aber "
             "jederzeit wieder entfernen.</p>"
             "<p><b>Vorher wird eine Sicherung des Systems angelegt</b> – das ist der einzige Weg zurück, "
             "falls etwas nicht läuft. Sie braucht etwa 10–20 GB Platz. %sKlappt die Sicherung nicht, wird "
             "nichts installiert.</p>"
-            "<p>Das Ganze dauert einige Minuten, braucht Internet und danach einen Neustart.</p>" % platz)
+            "<p>Das Ganze dauert einige Minuten, braucht Internet und danach einen Neustart.</p>"
+            % (nv, platz))
         ja = box.addButton("Ja, einschalten", QMessageBox.ButtonRole.AcceptRole)
         nein = box.addButton("Nein", QMessageBox.ButtonRole.RejectRole)
         box.setDefaultButton(nein)
