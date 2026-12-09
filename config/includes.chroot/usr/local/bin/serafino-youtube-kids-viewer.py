@@ -192,6 +192,12 @@ class Viewer(QMainWindow):
         home.triggered.connect(lambda: self.view.setUrl(QUrl(START)))
         bar.addAction(self.back)
         bar.addAction(home)
+        # Nach-Hause-Knopf in der eigenen Leiste: hängt nicht an den KWin-Regeln,
+        # damit er auch bei YouTube Kids immer da ist (Kinder unter 6, ungetestet).
+        nach_hause = QAction(QIcon.fromTheme("go-home"), "Nach Hause", self)
+        nach_hause.setToolTip("Nach Hause – zurück zum Startbildschirm")
+        nach_hause.triggered.connect(self.nach_hause)
+        bar.addAction(nach_hause)
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         bar.addWidget(spacer)
@@ -221,6 +227,17 @@ class Viewer(QMainWindow):
         except Exception:
             pass
         super().closeEvent(ev)
+
+    def nach_hause(self):
+        # Startbildschirm der Kleinen holen (sein Einzel-Start-Socket), dann dieses Fenster schließen.
+        from PyQt6.QtNetwork import QLocalSocket
+        s = QLocalSocket(self)
+        s.connectToServer("serafino-kinderstart-%d" % os.getuid())
+        if s.waitForConnected(300):
+            s.write(b"zeigen")
+            s.flush()
+            s.waitForBytesWritten(300)
+        self.close()
 
     def toggle_fullscreen(self):
         if self.isFullScreen():
