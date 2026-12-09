@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Thu, 03 Dec 2026 07:56:47 +0000
+Date: Tue, 08 Dec 2026 09:20:33 +0000
 Description: Serafino-Paketarchiv (Test-Bereich)
 Label: Serafino-Test
 Origin: Serafino
 MD5Sum:
- fadde055fe0dd4d6114883ca82421ee8             1832 Packages
- 4bd40feaf27ffa46bd95d24797013232             1070 Packages.gz
+ e4556d14d364ed1402d6edb5a6600d3e             1832 Packages
+ 3dff8125efc9a186baf08677cd3071ab             1071 Packages.gz
 SHA1:
- f5ed8f48dddf79f484ceef9d7f1d01f5891cb7fb             1832 Packages
- 4012fc60e5aee75616be46f67b9bac8eda532bcd             1070 Packages.gz
+ 00d12a021d3e8bb038969fa3b69cab5d222465fb             1832 Packages
+ 0450b5ffbc2ab4f9b6a78f48f73a45de93adec60             1071 Packages.gz
 SHA256:
- 51dfaac5c767e0b76ae45b72d18cdf56ad8e8f9a201ce4d408727e58740249e7             1832 Packages
- 858d36bf218a6cf8b686b800104fc31a4200d0816a0d4ca15cac4692c5b0c14f             1070 Packages.gz
+ ed8821e675c3186c97fe6f6e7614fe573155e8a14ec8891657cdc258b00d02a8             1832 Packages
+ f1aed17da4e5e296441c08133dabaad642e9dd2e3efb6468d35e1b7c5351792d             1071 Packages.gz
 SHA512:
- 6354c7f8375c60da5871990452036316219f11763b5cc5d7e0719a5ff6894bd468b3a1cc02374b65168a2663f80a72430637f678c8f65370158a460efc63d00a             1832 Packages
- 7fe3d196b457356b0f1be02fd0e9037c08a3fca771a7a91727139425f827cf6c77001fc534a6c2d3f9f5fe534a62f38cf6643bc22f35fd42b6d0a48c404ac2a2             1070 Packages.gz
+ 370c4f3521d52460463e1aee6bb38360abe645181bec647a2fbfae43673ec29616138b8d9a90cc18f7c606e671fef8699f9f1dff30049195f69eab7c1ab80c72             1832 Packages
+ 96a8f6173ce7d9735602c9130863ca013703529414f6ef2dd42300f5e011b0a897846b54c8663a197cf66de131ee69638f5f498f60c29a41178a958d17e1aae4             1071 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxEgvwAKCRATyIM5NWnL
-KbTNAQCBuVsMDXtMO9U5FtXFV+paVlAqtjR4wi6qY+CR3DZJawD9FOCwoIWYKivC
-tHAOBf1CGgK8EA3nEX6Mf8eaD90CsQ4=
-=a1wd
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxfL4QAKCRATyIM5NWnL
+KfSLAQD16zDp+WAxJpHUN/F9c77u+jsofHCiHH2KqKFLrK88UgEAhVS2XEyPEb/y
+SfQ0sxnkLP+ZiIKFi8ptdfymEnnaGgc=
+=C0OT
 -----END PGP SIGNATURE-----

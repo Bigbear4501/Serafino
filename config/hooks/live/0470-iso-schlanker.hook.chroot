@@ -9,6 +9,9 @@
 #   - Qt5-WebEngine (alter Browser-Kern)
 #   - gcc-14 (Compiler)
 #   - cryfs (Plasma-Tresor)
+#   - firmware-marvell-prestera (Netzwerk-Switches, nur eine Empfehlung
+#     von firmware-libertas)
+#   - git (Kinder brauchen keine Versionsverwaltung)
 #
 # Sicherheitsnetz: Vorher wird simuliert, was mit verschwinden würde.
 # Wäre ein wichtiges Programm betroffen, bleibt das Paket drin und es
@@ -16,7 +19,7 @@
 
 TARGETS="fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-extra fonts-noto-ui-extra
 ibus ibus-data ibus-gtk ibus-gtk3 ibus-gtk4 libqt5webenginecore5 libqt5webengine5
-libqt5webengine-data gcc-14 cryfs"
+libqt5webengine-data gcc-14 cryfs firmware-marvell-prestera git"
 
 # Diese Programme dürfen auf keinen Fall mit verschwinden
 PROTECT="plasma-desktop plasma-workspace kwin-wayland kwin-x11 sddm firefox-esr

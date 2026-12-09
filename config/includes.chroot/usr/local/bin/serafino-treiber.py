@@ -4,6 +4,9 @@
 Erkennt (ohne Passwort): Grafikkarten, WLAN, laufenden Kernel, Secure Boot.
 Bietet an: Nvidia-Treiber, Broadcom-WLAN (broadcom-sta), neuer Kernel mit
 Firmware aus Backports – installieren, entfernen, wechseln.
+Gaming (gp1–gp6, 1.1): aus, bis die Eltern es einschalten. Einschalten =
+Pflicht-Sicherung, dann Mesa und Kernel aus Backports. Einbahnstraße: danach
+ist „Zurück auf Debian 13“ gesperrt. Die Spiele selbst kommen aus dem App Store.
 „Änderungen anwenden“ fragt einmal nach dem Eltern-Passwort und ruft
   pkexec serafino-root-helper treiber nvidia=… broadcom=… kernel=…
 auf. Vorher legt das Root-Skript eine Sicherung an. Danach: Neustart-Hinweis,
@@ -23,6 +26,22 @@ from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QH
 HELPER = "/usr/local/bin/serafino-root-helper"
 LOGO = "/usr/share/serafino/fino/fino.png"
 LOG = "/var/log/serafino-treiber.log"
+GAMING = "/var/lib/serafino/gaming-an"
+
+
+def gaming_an():
+    try:
+        return open(GAMING).read().strip() or "?"
+    except OSError:
+        return None
+
+
+def frei_gb():
+    try:
+        st = os.statvfs("/")
+        return st.f_bavail * st.f_frsize // (1024 ** 3)
+    except OSError:
+        return None
 
 # Broadcom-Chips, die nur mit „wl“ (broadcom-sta) laufen oder damit besser.
 # Nur angeboten, wenn der Chip gerade OHNE Treiber dasteht.
@@ -372,11 +391,32 @@ class Fenster(QMainWindow):
                      ("bpo", "%s mit neuer Firmware aus Backports – für sehr neue Geräte "
                              "(WLAN, Ton, Touch, Akku)" % ver)]
         self.optionen(v, "kernel", eintraege, "bpo" if bpo_da else "debian")
+        if gaming_an():
+            self.wahl["kernel"][0].button(0).setEnabled(False)
+            self.text(v, "Gaming ist eingeschaltet – der neuere Kernel gehört dazu. Zurück auf Debian 13 "
+                         "geht deshalb nicht.", klein=True, ikon="object-locked")
         if not bpo_ver and not bpo_da:
             self.text(v, "Die genaue Version steht erst fest, wenn die Paketliste geholt ist – das passiert "
                          "beim Anwenden von selbst%s." % ("" if backports_quelle()
                                                           else " (die Backports-Quelle wird dabei eingetragen)"),
                       klein=True)
+
+        # --- Gaming (gp1) ---
+        v = self.gruppe("Gaming", "applications-games")
+        seit = gaming_an()
+        if seit:
+            self.text(v, "<b>Gaming ist eingeschaltet</b> (seit %s): neueres Mesa für die Grafik und ein "
+                         "neuerer Kernel aus Backports." % seit, ikon="data-success")
+            self.text(v, "Spiele wie Steam, Lutris, Heroic oder Minecraft gibt es im App Store unter "
+                         "„Spiele“. Dort lassen sie sich auch wieder entfernen.", klein=True)
+        else:
+            self.text(v, "Für die meisten Spiele braucht es das nicht – Steam, Minecraft und Co. gibt es im "
+                         "App Store. Das Gaming-Paket hilft, wenn neuere Spiele ruckeln oder nicht starten.",
+                      klein=True)
+            k = QPushButton(QIcon.fromTheme("applications-games"), "Gaming ist aus – Einschalten")
+            k.setEnabled(not self.live)
+            k.clicked.connect(self.gaming_einschalten)
+            v.addWidget(k, alignment=Qt.AlignmentFlag.AlignLeft)
 
         # --- Secure Boot ---
         v = self.gruppe("Secure Boot", "security-high")
@@ -443,6 +483,32 @@ class Fenster(QMainWindow):
         self.starten(["nvidia=" + a.get("nvidia", "-"), "broadcom=" + a.get("broadcom", "-"),
                       "kernel=" + a.get("kernel", "-")])
 
+    def gaming_einschalten(self):
+        frei = frei_gb()
+        platz = ("Frei sind gerade <b>%d GB</b>. " % frei) if frei is not None else ""
+        box = QMessageBox(self)
+        box.setWindowTitle("Gaming einschalten")
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setText("<b>Gaming einschalten?</b>")
+        box.setInformativeText(
+            "<p><b>Was dazukommt:</b> ein neueres Mesa (Grafik-Bibliotheken) und ein neuerer Kernel aus "
+            "Debian-Backports. Damit laufen neuere Spiele oft besser. Die Spiele selbst – Steam, Lutris, "
+            "Heroic, Minecraft, Emulatoren – holt ihr danach im App Store.</p>"
+            "<p><b>Wichtig: Es gibt kein Zurück.</b> Mesa und Kernel bleiben danach so. "
+            "„Zurück auf Debian 13“ ist dann gesperrt. Die Spiele aus dem App Store lassen sich aber "
+            "jederzeit wieder entfernen.</p>"
+            "<p><b>Vorher wird eine Sicherung des Systems angelegt</b> – das ist der einzige Weg zurück, "
+            "falls etwas nicht läuft. Sie braucht etwa 10–20 GB Platz. %sKlappt die Sicherung nicht, wird "
+            "nichts installiert.</p>"
+            "<p>Das Ganze dauert einige Minuten, braucht Internet und danach einen Neustart.</p>" % platz)
+        ja = box.addButton("Ja, einschalten", QMessageBox.ButtonRole.AcceptRole)
+        nein = box.addButton("Nein", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(nein)
+        box.exec()
+        if box.clickedButton() is not ja:
+            return
+        self.starten(["gaming=an"])
+
     def starten(self, args):
         self.los.setEnabled(False)
         self.zu.setEnabled(False)
@@ -475,7 +541,7 @@ class Fenster(QMainWindow):
             self.status.setText("Abgebrochen – es wurde nichts geändert.")
             self.neu_laden()
             return
-        if rc == 3:
+        if rc in (3, 6):
             QMessageBox.information(self, "Hardware & Treiber", "Nichts installiert." + extra)
         elif rc != 0:
             QMessageBox.warning(self, "Hardware & Treiber",

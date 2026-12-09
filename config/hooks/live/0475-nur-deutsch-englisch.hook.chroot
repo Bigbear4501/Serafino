@@ -1,0 +1,31 @@
+#!/bin/bash
+# 0475-nur-deutsch-englisch.hook.chroot
+#
+# Löscht die Übersetzungen (.mo-Ordner in /usr/share/locale) für alle Sprachen
+# außer Deutsch und Englisch. Serafino startet auf Deutsch (de_DE); die anderen
+# Sprachen waren über 600 MB Ballast in der ISO.
+#
+# Gelöscht werden nur Ordner, die wie ein Sprachcode heißen (de, pt_BR,
+# sr@latin …). Alles andere (locale.alias, l10n, …) bleibt. Beim späteren
+# Aktualisieren eines Pakets kann dessen Übersetzung wieder auftauchen, das ist
+# unschädlich.
+#
+# Zum Testen: LOCROOT=/pfad/zum/ordner ./0475-nur-deutsch-englisch.hook.chroot
+
+LOCROOT="${LOCROOT:-/usr/share/locale}"
+[ -d "$LOCROOT" ] || { echo "SPRACHEN: $LOCROOT fehlt, nichts zu tun" >&2; exit 0; }
+
+vorher=$(du -sk "$LOCROOT" 2>/dev/null | cut -f1)
+n=0
+for d in "$LOCROOT"/*/; do
+    name=$(basename "$d")
+    # nur Ordner, die wie ein Sprachcode aussehen
+    echo "$name" | grep -Eq '^[a-z]{2,3}(_[A-Z]{2})?(@[A-Za-z0-9]+)?$' || continue
+    case "$name" in
+        de|de_*|en|en_*|de@*|en@*) continue ;;
+    esac
+    rm -rf "$d" && n=$((n+1))
+done
+nachher=$(du -sk "$LOCROOT" 2>/dev/null | cut -f1)
+echo "SPRACHEN: $n Sprachordner entfernt, ${vorher:-?} KB -> ${nachher:-?} KB"
+exit 0

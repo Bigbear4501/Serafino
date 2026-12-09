@@ -166,10 +166,10 @@ os.replace(tmp, "/var/lib/serafino/kinderstart/%s.json" % user)
       gpasswd -d "$1" "$PWLOS" >/dev/null 2>&1
       exit 0 ;;
   # ---- Hardware & Treiber (bz14) ----
-  treiber)            # nvidia=an|aus|- broadcom=an|aus|- kernel=bpo|debian|-
+  treiber)            # nvidia=an|aus|- broadcom=an|aus|- kernel=bpo|debian|- gaming=an
       [ $# -ge 1 ] || die "Werte?"
       for a in "$@"; do
-          [[ "$a" =~ ^(nvidia=(an|aus|-)|broadcom=(an|aus|-)|kernel=(bpo|debian|-)|mok=neu)$ ]] || die "Werte?"
+          [[ "$a" =~ ^(nvidia=(an|aus|-)|broadcom=(an|aus|-)|kernel=(bpo|debian|-)|gaming=(an|-)|mok=neu)$ ]] || die "Werte?"
       done
       exec /usr/local/lib/serafino/treiber-root.sh "$@" ;;
   yt-pw)              # an|aus – YouTube Kids für Kinder nur mit Eltern-Passwort (be9)

@@ -2,12 +2,14 @@
 # treiber-root.sh  (bz14 „Hardware & Treiber“) – läuft als root, nur über
 #   pkexec /usr/local/bin/serafino-root-helper treiber nvidia=an|aus|- broadcom=an|aus|- kernel=bpo|debian|-
 #   … treiber mok=neu   (nur neuen Secure-Boot-Code erstellen, z. B. blauen Bildschirm verpasst)
+#   … treiber gaming=an (Gaming-Paket, gp1–gp6: Pflicht-Sicherung, dann Mesa und Kernel aus
+#                        Backports – Einbahnstraße, danach ist „Zurück auf Debian 13“ gesperrt)
 # Ausgabe-Zeilen für das Fenster:
 #   SCHRITT: <Text>      gerade passiert
 #   HINWEIS: <Text>      wichtig für Eltern
 #   MOK-CODE: <Ziffern>  Secure Boot: beim nächsten Start eingeben
 #   NEUSTART             Neustart nötig
-# Exit: 0 gut, 3 Grafikkarte zu alt, 4 Fehler, 5 Live-Modus
+# Exit: 0 gut, 3 Grafikkarte zu alt, 4 Fehler, 5 Live-Modus, 6 Sicherung fehlgeschlagen (nichts geändert)
 set -u
 export DEBIAN_FRONTEND=noninteractive
 LOG=/var/log/serafino-treiber.log
@@ -19,38 +21,65 @@ hinweis() { echo "HINWEIS: $*"; }
 fehler()  { echo "HINWEIS: $*"; exit 4; }
 APT="apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 
-NV=-; BC=-; KE=-; MOK=-
+NV=-; BC=-; KE=-; MOK=-; GA=-
+GAMING=/var/lib/serafino/gaming-an
 for a in "$@"; do
     case "$a" in
         nvidia=an|nvidia=aus|nvidia=-)       NV=${a#*=} ;;
         broadcom=an|broadcom=aus|broadcom=-) BC=${a#*=} ;;
         kernel=bpo|kernel=debian|kernel=-)   KE=${a#*=} ;;
         mok=neu)                             MOK=neu ;;
+        gaming=an|gaming=-)                  GA=${a#*=} ;;
         *) fehler "Unbekannte Angabe: $a" ;;
     esac
 done
-[ "$NV$BC$KE" = "---" ] && [ "$MOK" = - ] && { hinweis "Nichts zu tun."; exit 0; }
+[ "$NV$BC$KE$GA" = "----" ] && [ "$MOK" = - ] && { hinweis "Nichts zu tun."; exit 0; }
 grep -qw "boot=live" /proc/cmdline && { hinweis "Im Live-Modus geht das nicht – erst Serafino installieren."; exit 5; }
 
 installiert() { dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"; }
 NEUSTART=0
 
-if [ "$NV$BC$KE" != "---" ]; then   # ---- Treiber/Kernel ändern ----
+# Gaming-Paket: Kernel bleibt aus Backports (Einbahnstraße, gp4)
+if [ "$KE" = debian ] && [ -f "$GAMING" ]; then
+    fehler "Gaming ist eingeschaltet – der Kernel aus Backports gehört dazu und bleibt (kein Zurück auf Debian 13)."
+fi
+if [ "$GA" = an ]; then
+    [ -f "$GAMING" ] && { hinweis "Gaming ist schon eingeschaltet."; exit 0; }
+    # gp5: Sicherung ist Pflicht. Klappt sie nicht, wird nichts installiert.
+    schritt "Sicherung des Systems anlegen (Pflicht, kann einige Minuten dauern) …"
+    if ! { command -v timeshift >/dev/null && timeshift --create --comments "Vor Gaming" --scripted >/dev/null 2>&1; }; then
+        schritt "Platz prüfen …"
+        FREI=$(df -BG --output=avail / 2>/dev/null | tail -1 | tr -dc '0-9'); FREI=${FREI:-0}
+        SYS=$(du -sxBG --exclude=/home --exclude=/timeshift / 2>/dev/null | cut -f1 | tr -dc '0-9'); SYS=${SYS:-15}
+        BRAUCHT=$((SYS + 2))
+        if [ "$FREI" -lt "$BRAUCHT" ]; then
+            hinweis "Die Sicherung hat nicht geklappt – deshalb wurde nichts installiert. Frei sind ${FREI} GB, die Sicherung braucht etwa ${BRAUCHT} GB. Bitte etwa $((BRAUCHT - FREI)) GB freimachen (z. B. große Spiele oder Videos löschen) und es noch einmal versuchen."
+        else
+            hinweis "Die Sicherung hat nicht geklappt – deshalb wurde nichts installiert. Genauer steht es in $LOG."
+        fi
+        exit 6
+    fi
+    bpo_ist() { dpkg-query -W -f='${Version} ${Status}\n' 'linux-image-[0-9]*' 2>/dev/null | grep -q 'bpo.*install ok installed'; }
+    bpo_ist || KE=bpo                # neuer Kernel gehört dazu (falls noch nicht da)
+    SICHERUNG_SCHON=1
+fi
 
-# 1. Sicherung (falls Timeshift eingerichtet ist)
-if command -v timeshift >/dev/null && [ -s /etc/timeshift/timeshift.json ]; then
+if [ "$NV$BC$KE$GA" != "----" ]; then   # ---- Treiber/Kernel ändern ----
+
+# 1. Sicherung (falls Timeshift eingerichtet ist; beim Gaming-Paket schon oben gemacht)
+if [ -z "${SICHERUNG_SCHON:-}" ] && command -v timeshift >/dev/null && [ -s /etc/timeshift/timeshift.json ]; then
     schritt "Sicherung des Systems anlegen (kann ein paar Minuten dauern) …"
     timeshift --create --comments "Vor Hardware & Treiber" --scripted >/dev/null 2>&1 \
         || hinweis "Sicherung hat nicht geklappt – es geht trotzdem weiter."
 fi
 
 # 2. Paketquellen: contrib und non-free dazu (Nvidia, Broadcom)
-if [ "$NV" = an ] || [ "$BC" = an ]; then
+if [ "$NV" = an ] || [ "$BC" = an ] || [ "$GA" = an ]; then
     schritt "Paketquellen für Treiber freischalten …"
     python3 /usr/local/lib/serafino/quellen-nonfree.py >/dev/null || fehler "Paketquellen konnten nicht geändert werden."
 fi
 # Backports-Quelle eintragen, falls sie fehlt (sonst gibt es keinen neueren Kernel)
-if [ "$KE" = bpo ] && ! grep -rqs --include='*.list' --include='*.sources' -e 'trixie-backports' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null \
+if { [ "$KE" = bpo ] || [ "$GA" = an ]; } && ! grep -rqs --include='*.list' --include='*.sources' -e 'trixie-backports' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null \
    && ! grep -qs 'trixie-backports' /etc/apt/sources.list; then
     schritt "Backports-Quelle eintragen …"
     printf 'deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware\n' \
@@ -114,6 +143,25 @@ else
 fi
 KOPF="linux-headers-$(uname -r)"
 [ "$KE" != - ] && KOPF=""                 # neuer/alter Kernel bringt seine Header über das Metapaket
+
+# 3b. Gaming: Mesa (Grafik-Bibliotheken) aus Backports
+if [ "$GA" = an ]; then
+    schritt "Neueres Mesa (Grafik für Spiele) aus Backports installieren …"
+    MESA=$(dpkg-query -W -f='${Package} ${source:Package} ${Status}\n' 2>/dev/null \
+        | awk '$2 == "mesa" && /install ok installed/ {print $1}')
+    MESA="$MESA mesa-vulkan-drivers"
+    if apt-cache policy libgl1-mesa-dri 2>/dev/null | grep -q 'trixie-backports'; then
+        # shellcheck disable=SC2086
+        $APT install -t trixie-backports $MESA || fehler "Das neuere Mesa konnte nicht installiert werden. Die Sicherung „Vor Gaming“ ist da."
+    else
+        # shellcheck disable=SC2086
+        $APT install $MESA >/dev/null 2>&1
+        hinweis "In Backports gibt es gerade kein neueres Mesa – Serafino nimmt das von Debian 13 und holt das neuere später mit den Updates."
+    fi
+    mkdir -p "$(dirname "$GAMING")"
+    date '+%F' > "$GAMING"
+    NEUSTART=1
+fi
 
 # 4. Nvidia
 NVPAKETE() { dpkg-query -W -f='${Package} ${Status}\n' 2>/dev/null | awk '/install ok installed/{print $1}' \
