@@ -1,16 +1,20 @@
-Date: Thu, 03 Dec 2026 07:55:52 +0000
+Date: Fri, 11 Dec 2026 00:37:35 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 8811090dc4a27639084d3e1b37260e73             1832 Packages
- 6ce2cef7ae5f203234e646055446aeda             1072 Packages.gz
+ 06f9867f063f6a7cb23be60a12c5fc17             2498 Packages
+ d22d86c10b4053e5ad52c84a27f6a498             1022 Packages.gz
+ a9675ff43a5759314c1b4e1d14ca842b              899 Release
 SHA1:
- a5e14ba51971275bd72e86907b9b9081eedc35b4             1832 Packages
- e16a161911f2f8eff6d345bdf94c616ea362ec8d             1072 Packages.gz
+ c2c4ea213bb0cbd469ede333d9ec41acd0fcff37             2498 Packages
+ 94b8533bade43cd3fd0abbb3aa4825c288d7df2a             1022 Packages.gz
+ e4c03ee822493bb562ee38cbf3a8e21af7fe250c              899 Release
 SHA256:
- 2ecf15c8d5b4e846b11daf3739922dac99b3f17d772c3a3f98c00248312aba6d             1832 Packages
- 07aedc3f2b3b35cae73128d5f4fd1410d686385df659b92a16a36f2aaf1d10e8             1072 Packages.gz
+ f2cda3a17f46a21aafa88c1ff1828c47821593cb27c8a4228e927613a6c3448c             2498 Packages
+ 1da80fa62ad4f10d066a07f14658233adab9034feb903f7cecc7474e4865d454             1022 Packages.gz
+ 4667cdb1e71fd107bde5967a6fe415ced9bd92670fb1d22145d38b67b5662e6c              899 Release
 SHA512:
- c9639e6a318061215aec677d02372d5186656f7f5766fe0dd7ffb1840c529c889c3e80dbd94512959be9c2e7b219697880ba8ba6c5120e036482f0f4e0d20ceb             1832 Packages
- c6d376283b5d822f2d61119cc1c6f001f76191bd47b9bb4f9391d0e36f7389b7f8554aa393cf99af45b781fb05fc84c1a545b4836e5500c4b0c1ba1999b253c7             1072 Packages.gz
+ f0466a017b05f4d20c60a3175902de6ab90f8623e4640cde8ae541f7cb2847517d9700f5e82d8ea1fd0efd28512375575e83ec6f285a2dd76e0b1c98b5281fd6             2498 Packages
+ 2b8327276a9aa81b084a92124ce4d1275a468bdb95b00fae1c59208db3fa3b67b71ffcfbaafa619a8f0e14068773719414570b12037ef4b0a8f607f642baee2b             1022 Packages.gz
+ 8eaf09a4ebb7c68b6383753f0b2a2bc439bea3373bfd9eae7eb05b31ffd7b6cb92345cbe65bae42ab3d349c6b84e206702d980b12e4992ec249c6901bba234cc              899 Release
