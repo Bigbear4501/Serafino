@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Fri, 11 Dec 2026 02:45:17 +0000
+Date: Fri, 11 Dec 2026 03:00:25 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 8a3576d6713166541bede388182df2d6             1832 Packages
- 0ca17cdde11e49d6e06e256b95f14206             1073 Packages.gz
+ 40f143a1e128dba4d6532401f28ae290             1832 Packages
+ d1a4d9a7512f5984a70f363cb7f6143d             1070 Packages.gz
 SHA1:
- f3a7b7cc391ced18a27b90a577588a791092aa25             1832 Packages
- ca58bdad1a1ab4620d225dd183801a2159ed130c             1073 Packages.gz
+ a8c8ab3a70d6d931a4305a3292fff8b3d392370c             1832 Packages
+ 3ae49a5dfae0aab41dacd0810dd93259148caec5             1070 Packages.gz
 SHA256:
- 76416a142dbd9a3c8f603e1eafd6e14f1baad35b7d1f035d8f82b958af6780d0             1832 Packages
- ffb7077acb79f5d4ed910b030ddee5259854634a9635f7f8b386d16006a66580             1073 Packages.gz
+ 6f954692ff33b4311c7dd5ad76439edddf7b72068f65fab87f00345c98f48e50             1832 Packages
+ 5027356e05fc8a1e4fb5e0b4e844a773cd64d8a36705aecde27ee51b69558a95             1070 Packages.gz
 SHA512:
- 0ad1ea3d7c59a4c23622d0b3407451f420066b0c8daf4113e24e8cce73d11772508449adcc987911258993f803f4039e00028918fa093ed8bd57d64a1f49e9e8             1832 Packages
- b5a61501b495f76658cc1e31a6ef3374eeef561d669bc9c1e8a6dffbdd695ecef967e1e307dbd6d2035837e8de43a86c071a3b8303ddd6ca061459fcc0945cd9             1073 Packages.gz
+ 991b7f449274103ca281aecebf8f9aa7cc4b297f84dbf0f092aaea72ba881c4d2420ab766691610ec9d0a510df69d12e13bec93a386e25511f5d965a65119fee             1832 Packages
+ b39b60e8f190317b411d5e4a3aaf2d66f12c6d9bc81d119047906a665415e1140dbb8fc7f644baa0efa6767223cf8b56ce8c5522bbd5387629c75ee4b0e56f06             1070 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxtjvQAKCRATyIM5NWnL
-KRPaAPwL+/lpnQt+3EmaQ8DOqZNglVD6mvhMiuFOjUJFbm8FVgD+KLZQFzaVoLEo
-S2MWfOno3w8G7PpnYXKMtWLdq2NCUww=
-=JOGy
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxtnSQAKCRATyIM5NWnL
+KQ0bAQCkYAhHi+Xs7RwTdMUHbiDhgKeznnkPT7JR1ZQXTX7K8QD+KaRGzTA4G+FV
+yGnOFxTjha/kQlefIUpzjGqOZbgqFgo=
+=cDOv
 -----END PGP SIGNATURE-----
