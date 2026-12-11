@@ -62,6 +62,20 @@ BROADCOM_WL = {"4311", "4312", "4313", "4315", "4327", "4328", "4329", "432a", "
                "a99d", "43a9", "43aa", "43b2"}
 
 
+def internet():
+    """True = Internet da, False = sicher keins, None = unklar (dann nicht aufhalten)."""
+    try:
+        r = subprocess.run(["nmcli", "-t", "networking", "connectivity", "check"],
+                           capture_output=True, text=True, timeout=15).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r == "full":
+        return True
+    if r in ("none", "limited", "portal"):
+        return False
+    return None
+
+
 def run(cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout
@@ -344,10 +358,9 @@ class Fenster(QMainWindow):
                 ("aus", "Freier Treiber (nouveau) – schon dabei, für Lernspiele und Videos meist ausreichend"),
                 ("an", "Nvidia-Treiber (von Nvidia, nicht frei) – schneller bei 3D-Spielen; "
                        "Serafino wählt die passende Version")], "an" if nv_an else "aus")
-            self.text(v, "<b>Experimentell:</b> Der Nvidia-Treiber ist noch nicht auf echter Hardware getestet. "
-                         "Vorher wird eine Sicherung angelegt – läuft danach etwas nicht, hilft "
-                         "Kontrollzentrum → Sicherung → „Gestern wiederherstellen“.", klein=True,
-                      ikon="applications-science")
+            self.text(v, "<b>Nur für Spiele nötig.</b> Der Treiber aus Debian ist veraltet und hat bekannte "
+                         "Sicherheitslücken. Braucht Internet, vorher wird eine Sicherung angelegt.",
+                      klein=True, ikon="dialog-warning")
             if any(g["vendor"] in ("8086", "1002") for g in grafik):
                 self.text(v, "Dieser Computer hat zwei Grafikchips. Der Bildschirm läuft über den sparsamen "
                              "Chip, die Nvidia-Karte hilft bei Spielen: im Startmenü Rechtsklick auf das Spiel → "
@@ -484,6 +497,15 @@ class Fenster(QMainWindow):
                  ("kernel", "bpo"): "Neueren Kernel aus Backports installieren",
                  ("kernel", "debian"): "Zurück zum Kernel von Debian 13"}
         liste = "\n".join("• " + texte[(k, w)] for k, w in a.items())
+        # Entfernen braucht kein Internet, alles andere lädt Pakete herunter.
+        if any(w in ("an", "bpo") for w in a.values()) and internet() is False:
+            QMessageBox.warning(self, "Hardware & Treiber",
+                                "Kein Internet.\n\nFür die Installation braucht Serafino eine "
+                                "Internetverbindung – zum Beispiel WLAN, ein Netzwerkkabel oder das Handy "
+                                "über USB. Danach einfach noch einmal „Änderungen anwenden“.")
+            return
+        if a.get("nvidia") == "an" and not self.nvidia_hinweis():
+            return
         box = QMessageBox(self)
         box.setWindowTitle("Hardware & Treiber")
         box.setIcon(QMessageBox.Icon.Question)
@@ -497,6 +519,28 @@ class Fenster(QMainWindow):
             return
         self.starten(["nvidia=" + a.get("nvidia", "-"), "broadcom=" + a.get("broadcom", "-"),
                       "kernel=" + a.get("kernel", "-")])
+
+    def nvidia_hinweis(self):
+        """Hinweis vor der Nvidia-Installation (rc2nv). True = trotzdem installieren."""
+        box = QMessageBox(self)
+        box.setWindowTitle("Hinweis zum Nvidia-Treiber")
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setText("<b>Hinweis zum Nvidia-Treiber</b>")
+        box.setInformativeText(
+            "<p>Serafino bringt einen freien Grafiktreiber mit. Für Lernspiele, Videos und das Surfen "
+            "reicht er völlig aus.</p>"
+            "<p>Der Nvidia-Treiber ist vor allem für 3D-Spiele schneller. Er kommt aus Debian und ist dort "
+            "veraltet: Er hat bekannte Sicherheitslücken, die Debian derzeit nicht schließt. Installiere ihn "
+            "deshalb nur, wenn du ihn wirklich brauchst, zum Beispiel für Spiele.</p>"
+            "<p>Für die Installation braucht Serafino eine Internetverbindung. Ist Secure Boot an, erscheint "
+            "beim nächsten Start einmal ein blauer Bildschirm, auf dem du den angezeigten Code bestätigst.</p>"
+            "<p>Vorher wird eine Sicherung angelegt. Zurück zum freien Treiber geht jederzeit hier in dieser "
+            "Kachel.</p>")
+        ja = box.addButton("Trotzdem installieren", QMessageBox.ButtonRole.AcceptRole)
+        nein = box.addButton("Abbrechen", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(nein)
+        box.exec()
+        return box.clickedButton() is ja
 
     def gaming_einschalten(self):
         nv = ("<p><b>Nvidia-Grafikkarte erkannt:</b> Dazu kommt der neueste Nvidia-Treiber direkt aus der "

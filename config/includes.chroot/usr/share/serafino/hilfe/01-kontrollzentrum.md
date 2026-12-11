@@ -159,7 +159,9 @@ Serafino bringt freie Treiber für fast alles schon mit. Diese Kachel zeigt, wel
 - **Nvidia-Grafik:** Der Nvidia-Treiber ist schneller bei 3D-Spielen. Serafino sucht die passende Version selbst aus. Sehr alte Nvidia-Karten (etwa vor 2014) unterstützt Debian 13 nicht mehr – sie laufen weiter mit dem freien Treiber.
 - **Broadcom-WLAN:** Manche Broadcom-Chips funken nur mit dem Treiber „wl“. Zum Installieren braucht der Computer kurz Internet, zum Beispiel per Netzwerkkabel oder Handy über USB.
 
-> **Experimentell:** Nvidia-Treiber und Broadcom-WLAN sind noch nicht auf echter Hardware getestet, weil uns die passenden Geräte fehlen. Sie sollten funktionieren – vorher wird aber immer eine Sicherung angelegt. Über eine Rückmeldung, ob es bei euch klappt, freuen wir uns.
+> **Nvidia nur für Spiele:** Der Nvidia-Treiber ist auf echter Hardware getestet (auch mit Secure Boot und zurück zum freien Treiber). Er kommt aus Debian und ist dort veraltet: Er hat bekannte Sicherheitslücken, die Debian derzeit nicht schließt. Installiert ihn deshalb nur, wenn ihr ihn wirklich braucht, zum Beispiel für Spiele.
+>
+> **Experimentell:** Der Broadcom-Treiber „wl“ ist noch nicht auf echter Hardware getestet, weil uns ein passendes Gerät fehlt. Er sollte funktionieren – vorher wird aber immer eine Sicherung angelegt. Über eine Rückmeldung, ob es bei euch klappt, freuen wir uns.
 - **Neuer Kernel:** Für sehr neue Geräte (WLAN, Ton, Touch, Akku) gibt es einen neueren Kernel mit neuer Firmware aus Backports. Zurück zum Kernel von Debian 13 geht genauso. Serafino startet dann einmal mit dem alten Kernel und räumt den neuen danach selbst weg.
 
 Auswählen, **„Änderungen anwenden“**, Eltern-Passwort eingeben. Vorher legt Serafino eine Sicherung an. Danach ist ein Neustart nötig.
