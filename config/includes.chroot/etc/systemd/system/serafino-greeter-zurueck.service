@@ -1,0 +1,12 @@
+[Unit]
+Description=Serafino: Anmeldebildschirm zurückholen, wenn er nach dem Abmelden fehlt
+After=sddm.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/serafino-greeter-zurueck.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

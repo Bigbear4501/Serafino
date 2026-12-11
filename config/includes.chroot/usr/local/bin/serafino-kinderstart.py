@@ -1146,11 +1146,56 @@ def energie_kleine(user):
         cp.write(f)
 
 
+def touch_kanten_aus(user):
+    """Wischen vom Bildschirmrand in die Mitte (Übersicht, Fensteransicht) aus, nur bei Kindern.
+    Entfernt nur die Touch-Zeilen in den beiden Effekt-Abschnitten der eigenen kwinrc."""
+    if alter(user) is None:
+        return
+    pfad = os.path.join(os.path.expanduser("~"), ".config", "kwinrc")
+    try:
+        zeilen = open(pfad, encoding="utf-8").read().splitlines(True)
+    except OSError:
+        return
+    ziel = ("[Effect-overview]", "[Effect-windowview]")
+    neu, sektion, geaendert = [], None, False
+    for z in zeilen:
+        t = z.strip()
+        if t.startswith("["):
+            sektion = t
+        if sektion in ziel and t.startswith("TouchBorderActivate"):
+            geaendert = True
+            continue
+        neu.append(z)
+    if not geaendert:
+        return
+    tmp = pfad + ".serafino"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.writelines(neu)
+    os.replace(tmp, pfad)
+
+
+def touch_spaeter(user):
+    """KWin schreibt seine Konfiguration kurz nach dem Start zurück. Darum erst danach bereinigen."""
+    import threading
+    import time
+
+    def warte_und_bereinige():
+        time.sleep(15)
+        touch_kanten_aus(user)
+
+    threading.Thread(target=warte_und_bereinige, daemon=True).start()
+
+
+
 def main():
     args = sys.argv[1:]
     user = pwd.getpwuid(os.getuid()).pw_name
     try:
         energie_kleine(user)               # bz41: unter 6 bleibt der Bildschirm an
+    except Exception:
+        pass
+    try:
+        touch_spaeter(user)                # bz43: erst nach KWin-Start bereinigen
     except Exception:
         pass
     if args[:1] == ["--auto"] and not aktiv_fuer(user):

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 0295: Dienst aktivieren, der den Anmeldebildschirm nach einer harten Abmeldung zurückholt (bz42).
+systemctl enable serafino-greeter-zurueck.service
+exit 0
