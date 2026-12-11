@@ -1292,16 +1292,6 @@
   "min_age": 5
  },
  {
-  "category": "Spiele",
-  "name": "Space Cadet Pinball",
-  "summary": "Flipper mit Weltraum-Thema (das alte Windows-Spiel)",
-  "icon": "com.github.k4zmu2a.spacecadetpinball",
-  "apt": null,
-  "flatpak": "com.github.k4zmu2a.spacecadetpinball",
-  "cmd": "/var/lib/flatpak/exports/bin/com.github.k4zmu2a.spacecadetpinball",
-  "min_age": 6
- },
- {
   "category": "Bildung",
   "name": "pySioGame",
   "summary": "Über 40 Lernspiele: Zahlen, Buchstaben, Uhr, Logik",
@@ -1581,7 +1571,7 @@
  {
   "category": "Büro",
   "name": "WPS Office",
-  "summary": "Texte, Tabellen und Präsentationen (inoffiziell, nicht frei) – Diese Version wird nicht vom Hersteller Kingsoft angeboten, sondern von Freiwilligen auf Flathub verpackt. Die Oberfläche ist eventuell nur auf Englisch.",
+  "summary": "Texte, Tabellen und Präsentationen (inoffiziell, nicht frei) – Diese Version wird nicht vom Hersteller Kingsoft angeboten, sondern von Freiwilligen auf Flathub verpackt.",
   "icon": "com.wps.Office",
   "apt": null,
   "flatpak": "com.wps.Office",
