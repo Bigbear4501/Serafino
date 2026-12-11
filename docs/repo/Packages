@@ -98,3 +98,24 @@ Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
  Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
  Wird über das Serafino-Paketarchiv aktualisiert.
 
+Package: serafino-tools
+Version: 0.3.202612110246
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612110246_all.deb
+Size: 1776780
+MD5sum: f4b59c4e25c6edc9e11828a41185f2ec
+SHA1: 26374f473c45207db53cc6f7700294237ca26691
+SHA256: 344667a0e9f9f88f532bf289ecc17682da2e5ff43c7928f824654cb035737918
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+
