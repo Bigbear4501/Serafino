@@ -1282,6 +1282,26 @@
   "min_age": 18
  },
  {
+  "category": "Spiele",
+  "name": "Blobby Volley 2",
+  "summary": "Volleyball mit zwei Gummi-Figuren",
+  "icon": "blobby",
+  "apt": "blobby",
+  "flatpak": null,
+  "cmd": "blobby",
+  "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "Space Cadet Pinball",
+  "summary": "Flipper mit Weltraum-Thema (das alte Windows-Spiel)",
+  "icon": "com.github.k4zmu2a.spacecadetpinball",
+  "apt": null,
+  "flatpak": "com.github.k4zmu2a.spacecadetpinball",
+  "cmd": "/var/lib/flatpak/exports/bin/com.github.k4zmu2a.spacecadetpinball",
+  "min_age": 6
+ },
+ {
   "category": "Bildung",
   "name": "pySioGame",
   "summary": "Über 40 Lernspiele: Zahlen, Buchstaben, Uhr, Logik",
@@ -1510,6 +1530,63 @@
   "flatpak": null,
   "cmd": "kmymoney",
   "min_age": 99
+ },
+ {
+  "category": "Büro",
+  "name": "Calligra",
+  "summary": "Textverarbeitung, Tabellen und Präsentationen von KDE",
+  "icon": "calligra",
+  "apt": "calligra",
+  "flatpak": null,
+  "cmd": "calligrawords",
+  "min_age": 8,
+  "lock_paths": [
+   "/usr/bin/calligrawords",
+   "/usr/bin/calligrasheets",
+   "/usr/bin/calligrastage",
+   "/usr/bin/karbon",
+   "/usr/bin/calligra"
+  ]
+ },
+ {
+  "category": "Büro",
+  "name": "AbiWord",
+  "summary": "Einfache, schnelle Textverarbeitung",
+  "icon": "abiword",
+  "apt": "abiword",
+  "flatpak": null,
+  "cmd": "abiword",
+  "min_age": 7
+ },
+ {
+  "category": "Büro",
+  "name": "Gnumeric",
+  "summary": "Tabellenkalkulation",
+  "icon": "gnumeric",
+  "apt": "gnumeric",
+  "flatpak": null,
+  "cmd": "gnumeric",
+  "min_age": 10
+ },
+ {
+  "category": "Büro",
+  "name": "OnlyOffice",
+  "summary": "Texte, Tabellen und Präsentationen – sieht aus wie Microsoft Office",
+  "icon": "org.onlyoffice.desktopeditors",
+  "apt": null,
+  "flatpak": "org.onlyoffice.desktopeditors",
+  "cmd": "/var/lib/flatpak/exports/bin/org.onlyoffice.desktopeditors",
+  "min_age": 10
+ },
+ {
+  "category": "Büro",
+  "name": "WPS Office",
+  "summary": "Texte, Tabellen und Präsentationen (inoffiziell, nicht frei) – Diese Version wird nicht vom Hersteller Kingsoft angeboten, sondern von Freiwilligen auf Flathub verpackt. Die Oberfläche ist eventuell nur auf Englisch.",
+  "icon": "com.wps.Office",
+  "apt": null,
+  "flatpak": "com.wps.Office",
+  "cmd": "/var/lib/flatpak/exports/bin/com.wps.Office",
+  "min_age": 10
  },
  {
   "category": "Dienstprogramme",
