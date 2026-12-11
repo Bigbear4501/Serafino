@@ -1,30 +1,30 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Fri, 11 Dec 2026 01:12:09 +0000
+Date: Fri, 11 Dec 2026 01:29:32 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 1185e2630a888700d78533466374fb8b             3438 Packages
- 8011608d1ebf4af8540d262e3a97ed3f             1138 Packages.gz
- 5bb0643446146fb2f4f71e1496a4cc46             1271 Release
+ 1bf165295d55b3339dbb038a6b56efbc             4378 Packages
+ 7337ed0d3d75eb9a4dd72b79d557df81             1252 Packages.gz
+ 4539a77f1295a170bb9ab1434db58dc9             1271 Release
 SHA1:
- a72aa5ffcb7b82c32494a70579c9a749c605169a             3438 Packages
- d2796de607c80813bcc0a5bf26f8fd4d67f5da0f             1138 Packages.gz
- eeb87c6dce449d4a2f2d76976224062dfb29e015             1271 Release
+ 9c7c6bc66ac3c837edaa3e0d141ca521f2456609             4378 Packages
+ e9ae8d8254f9d845b9ba3d334d8d828a2bf815b5             1252 Packages.gz
+ c82195f4e9c34b577f0b0d884865e5d016b775a6             1271 Release
 SHA256:
- 6d71f253948c32dcd536ca5c0740eef86b46e8c3f83a788e3156b6d9f45ec297             3438 Packages
- c0ca8372415c424e1a1fa8ae03116730cffa223ed6f8a264198f1a60bac19403             1138 Packages.gz
- f450ec521ee4c711692f68a16917ce536443697559412e91fdadb078cabf54bc             1271 Release
+ ff7fa2cfda23f0ca0b1ae90b450475c91de9b7ed03621695cb17d2f44f8ef6ed             4378 Packages
+ e784cf26e467bc372e619f2cafb2938836a428f8718709a04f9343e8544dd99a             1252 Packages.gz
+ 7eec3e5c0c065c570ddc5178632c7935cdf4f71814f0497bb003129ddf4f4abc             1271 Release
 SHA512:
- 3d299f09c7c82f61b59779b5b01d423ebef8b505d6deee2881c3108b0f08e49e5019287b1f45758fe72f237ac041f4efbc7c81b80ea97de6fd057d8f493abda6             3438 Packages
- 3a87f43425daabb2f545f6b34e7fa8be35783cfe810a2f4be9babe7a1c685035d38f5a39d355979dac467ee57d1951022e0dd4eb143f2b9326b9a8ad949d496e             1138 Packages.gz
- 00e46aba00fcf90eedebfe5b571b601899a717ebee4bd4989ab0d49c72689c73f7c054761dab476964bf438abd597128d5990373ea695249ddb4db02d12ea52b             1271 Release
+ 248b796fdd6e12d4efe2f4286755a9f020424d9d225b6a59b78154f59e080350d3607ada0381870e888d152f62895fade455d0efe7f50d7af8a97c8a318e16d1             4378 Packages
+ 76b741e1d607657930341feb507247311fe05c532d4922645ccf43f45321f6668eb4a3bf143709e1ffd6e1b9e383a4732f235a44e11843c224d9378a41acefcf             1252 Packages.gz
+ f895cfda96455fe35ff346373a6631d7c2514275442da0e6833436708263ca325a8ff42e9ba3fd656c2cbf54322aa0647a75002ad68390e7282f39b2d2267eb7             1271 Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxtN6QAKCRATyIM5NWnL
-KcQCAP9bhUsuUC7schvbZ0EMgXgdrpCqwS+VOpd5qmkQxriEDwD/dHvFdKz8JjOd
-vGSf0eZFVtKuuWNMBVUKQzZ+nKCGXAs=
-=eG4A
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxtR/AAKCRATyIM5NWnL
+Ke9mAQDESMsza1lWeqMCKFk47A7o5Lc6Ikk87uWYU4Sdbe9z8wD+Owq3EPWEVMah
+aNWTHuuAckk5FycQu2rPkTbmAntpRQE=
+=FlUX
 -----END PGP SIGNATURE-----
