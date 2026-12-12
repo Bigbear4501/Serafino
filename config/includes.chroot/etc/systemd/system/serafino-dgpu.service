@@ -1,0 +1,10 @@
+[Unit]
+Description=Serafino: Spiele-Launcher auf Laptops mit zwei Grafikchips auf die Nvidia-Karte legen (gp18)
+Before=sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/serafino-dgpu.sh
+
+[Install]
+WantedBy=multi-user.target

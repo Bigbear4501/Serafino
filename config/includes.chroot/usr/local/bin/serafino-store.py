@@ -6,6 +6,8 @@ in der GTK-Fassung:
 Installation bevorzugt als Debian-Paket (apt); nur wenn es kein
 Debian-Paket gibt, wird die Flatpak-Version von Flathub genutzt.
 Installieren und Entfernen braucht das Passwort eines Administrators (pkexec).
+Ein Eintrag mit "bundle" (Liste von Programmnamen) installiert mehrere Programme
+auf einmal, z. B. die Gaming-Liste (gp14). Entfernt wird jedes Programm einzeln.
 
 Ersatz: Fehlt PyQt6, startet die alte GTK-Fassung (serafino-store-gtk.py).
 """
@@ -32,6 +34,8 @@ except ImportError:
 CATALOG = "/usr/share/serafino/store-apps.json"
 LOGO = "/usr/share/serafino/icons/fino.png"
 LOG = "/tmp/serafino-store.log"
+DGPU = "/usr/local/bin/serafino-dgpu.sh"     # gp18: Spiele-Launcher auf die Nvidia-Karte
+BY_NAME = {}                                 # Name -> Eintrag (für die Gaming-Liste)
 
 
 def is_live():
@@ -61,7 +65,8 @@ KIND = ist_kinderkonto()
 
 def helfer(app):
     """Optionales Zusatz-Skript eines Eintrags ("helper"), z. B. für den
-    Virenscanner: Flatpak-Oberfläche plus Debian-Paket clamav. Nur Skripte
+    Virenscanner: Flatpak-Oberfläche plus Debian-Paket clamav. Bei Debian-Paketen
+    (z. B. Steam) übernimmt das Skript die ganze Installation. Nur Skripte
     aus /usr/local/bin/serafino-* werden akzeptiert."""
     h = app.get("helper") or ""
     if h.startswith("/usr/local/bin/serafino-") and os.path.exists(h):
@@ -97,11 +102,30 @@ def apt_removal_set(pkg):
 def pick_source(app):
     """Debian-Paket hat immer Vorrang. Flatpak nur, wenn es für das
     Programm gar kein Debian-Paket gibt (Eintrag ohne "apt")."""
+    if app.get("bundle"):
+        return "bundle"
     if app.get("apt"):
         return "apt"
     if app.get("flatpak"):
         return "flatpak"
     return None
+
+
+def mitglieder(app):
+    """Programme einer Liste (bundle), die es im Store wirklich gibt."""
+    return [BY_NAME[n] for n in app.get("bundle", []) if n in BY_NAME]
+
+
+def install_teil(app):
+    """Shell-Befehle (als root), die ein Programm installieren."""
+    h = helfer(app)
+    if app["_src"] == "apt":
+        if h:
+            return "%s install" % h
+        return ("export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; "
+                "apt-get install -y %s" % " ".join(shlex.quote(p) for p in apt_pkgs(app)))
+    teil = "flatpak install -y --system flathub %s" % shlex.quote(app["flatpak"])
+    return ("%s && %s install" % (teil, h)) if h else teil
 
 
 def apt_pkgs(app):
@@ -115,6 +139,9 @@ def is_installed(app):
         return apt_installed(apt_pkgs(app)[0])
     if app["_src"] == "flatpak":
         return flatpak_installed(app["flatpak"])
+    if app["_src"] == "bundle":
+        m = mitglieder(app)
+        return bool(m) and all(is_installed(a) for a in m)
     return False
 
 
@@ -190,6 +217,7 @@ class Store(QMainWindow):
             if a["_src"] and not (keys & seen):
                 seen |= keys
                 self.apps.append(a)
+        BY_NAME.update({a["name"]: a for a in self.apps if a["_src"] != "bundle"})
         self.cats = ["Alle"] + sorted({a["category"] for a in self.apps})
         self.busy = False
         self.worker = Worker()
@@ -277,7 +305,8 @@ class Store(QMainWindow):
         v.setSpacing(2)
         name = QLabel(app["name"])
         f = name.font(); f.setBold(True); name.setFont(f)
-        quelle = "Debian-Paket" if app["_src"] == "apt" else "Flatpak"
+        quelle = {"apt": "Debian-Paket", "flatpak": "Flatpak",
+                  "bundle": "mehrere Programme auf einmal"}[app["_src"]]
         if app.get("min_age", 0) >= 99:
             quelle += "  ·  nur für Erwachsene"
         elif app.get("min_age"):
@@ -289,12 +318,15 @@ class Store(QMainWindow):
         v.addWidget(sub)
         h.addLayout(v, 1)
 
-        if is_installed(app):
+        if app["_src"] == "bundle" and is_installed(app):
+            h.addWidget(QLabel("✓ Alles installiert"))
+            h.itemAt(h.count() - 1).widget().setToolTip("Entfernen geht einzeln bei jedem Programm.")
+        elif is_installed(app):
             h.addWidget(QLabel("✓ Installiert"))
             rm = QPushButton(QIcon.fromTheme("edit-delete"), "Entfernen")
             rm.clicked.connect(lambda _=False, a=app, b=rm: self.on_remove(a, b))
             h.addWidget(rm)
-        elif LIVE and app["_src"] == "flatpak":
+        elif LIVE and app["_src"] in ("flatpak", "bundle"):
             btn = QPushButton("Nach der Installation verfügbar")
             btn.setEnabled(False)
             btn.setToolTip("Dieses Programm kommt als Flatpak. Flatpaks lassen sich erst "
@@ -331,20 +363,16 @@ class Store(QMainWindow):
         self.busy = True
         btn.setEnabled(False)
         btn.setText("Bitte warten…")
+        lange = helfer(app) or app["_src"] == "bundle"
         self.status.setText("%s wird installiert – ein Erwachsener muss das Passwort eingeben.%s"
-                           % (app["name"], " Das kann einige Minuten dauern." if helfer(app) else ""))
-        if app["_src"] == "apt":
-            cmd = ["pkexec", "sh", "-c",
-                   "export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; "
-                   "apt-get install -y %s" % " ".join(shlex.quote(p) for p in apt_pkgs(app))]
-        else:
-            extra = ("[ $rc -eq 0 ] && { %s install; rc=$?; }; " % helfer(app)) if helfer(app) else ""
-            cmd = ["pkexec", "sh", "-c",
-                   "flatpak install -y --system flathub %s; rc=$?; %s"
-                   "/usr/local/bin/serafino-apply-all-ages.py; "
+                           % (app["name"], " Das kann einige Minuten dauern." if lange else ""))
+        teile = ([install_teil(a) for a in mitglieder(app) if not is_installed(a)]
+                 if app["_src"] == "bundle" else [install_teil(app)])
+        skript = "rc=0; " + "".join("{ %s; } || rc=1; " % t for t in teile)
+        skript += ("/usr/local/bin/serafino-apply-all-ages.py; "
                    "[ -x /usr/local/bin/serafino-spielzeit.py ] && /usr/local/bin/serafino-spielzeit.py --alle >/dev/null 2>&1; "
-                   "exit $rc"
-                   % (shlex.quote(app["flatpak"]), extra)]
+                   "[ -x %s ] && %s; exit $rc" % (DGPU, DGPU))
+        cmd = ["pkexec", "sh", "-c", skript]
         threading.Thread(target=self.run_logged, args=(cmd, app, "install"), daemon=True).start()
 
     def on_remove(self, app, btn):
@@ -375,7 +403,11 @@ class Store(QMainWindow):
         btn.setEnabled(False)
         btn.setText("Bitte warten…")
         self.status.setText("%s wird entfernt – ein Erwachsener muss das Passwort eingeben." % app["name"])
-        if app["_src"] == "apt":
+        if app["_src"] == "apt" and helfer(app):
+            cmd = ["pkexec", "sh", "-c",
+                   "%s remove; rc=$?; /usr/local/bin/serafino-apply-all-ages.py; "
+                   "[ -x %s ] && %s; exit $rc" % (helfer(app), DGPU, DGPU)]
+        elif app["_src"] == "apt":
             cmd = ["pkexec", "sh", "-c",
                    "export DEBIAN_FRONTEND=noninteractive; "
                    "apt-get remove -y --no-auto-remove %s; rc=$?; "
