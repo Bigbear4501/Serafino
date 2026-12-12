@@ -191,7 +191,8 @@ PY
     schritt "Neuesten Nvidia-Treiber von Nvidia installieren – das dauert ein paar Minuten …"
     # shellcheck disable=SC2086
     $APT install -t trixie-backports linux-headers-amd64 >/dev/null 2>&1
-    $APT install nvidia-driver nvidia-kernel-open-dkms switcheroo-control \
+    # nvidia-driver-cuda bringt nvidia-smi (bei Nvidia ein eigenes Paket), NVENC und Videodekodierung
+    $APT install nvidia-driver nvidia-driver-cuda nvidia-kernel-open-dkms switcheroo-control \
         || { hinweis "Der Nvidia-Treiber von Nvidia ließ sich nicht installieren. Gaming ist trotzdem an; der freie Treiber läuft weiter."; return 0; }
     mkdir -p /etc/modprobe.d
     printf 'options nvidia-drm modeset=1 fbdev=1\n' > /etc/modprobe.d/serafino-nvidia.conf
