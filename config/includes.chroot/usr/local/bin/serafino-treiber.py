@@ -27,6 +27,10 @@ HELPER = "/usr/local/bin/serafino-root-helper"
 LOGO = "/usr/share/serafino/fino/fino.png"
 LOG = "/var/log/serafino-treiber.log"
 GAMING = "/var/lib/serafino/gaming-an"
+# Gaming ist noch nicht auf echter Hardware getestet: der Bereich erscheint nur
+# mit eingeschaltetem Test-Bereich (sudo serafino-testversionen an) – oder wenn
+# Gaming schon an ist. Nach dem Test auf dem Nvidia-Laptop wieder entfernen.
+TEST_QUELLE = "/etc/apt/sources.list.d/serafino-test.sources"
 
 
 def gaming_an():
@@ -426,25 +430,10 @@ class Fenster(QMainWindow):
                                                           else " (die Backports-Quelle wird dabei eingetragen)"),
                       klein=True)
 
-        # --- Gaming (gp1) ---
-        v = self.gruppe("Gaming", "applications-games")
+        # --- Gaming (gp1) – vorerst nur für Tester ---
         seit = gaming_an()
-        if seit:
-            self.text(v, "<b>Gaming ist eingeschaltet</b> (seit %s): neueres Mesa für die Grafik und ein "
-                         "neuerer Kernel aus Backports%s." % (seit, ", dazu der Nvidia-Treiber direkt von Nvidia"
-                                                             if os.path.exists("/var/lib/serafino/gaming-nvidia") else ""),
-                      ikon="data-success")
-            self.text(v, "Spiele wie Steam, Lutris, Heroic oder Minecraft gibt es im App Store unter "
-                         "„Spiele“. Dort lassen sie sich auch wieder entfernen.", klein=True)
-        else:
-            self.text(v, "Für die meisten Spiele braucht es das nicht – Steam, Minecraft und Co. gibt es im "
-                         "App Store. Das Gaming-Paket hilft, wenn neuere Spiele ruckeln oder nicht starten.",
-                      klein=True)
-            k = QPushButton(QIcon.fromTheme("applications-games"), "Gaming ist aus – Einschalten")
-            k.setEnabled(not self.live)
-            self.gaming_nvidia = nvidia_neu(geraete)
-            k.clicked.connect(self.gaming_einschalten)
-            v.addWidget(k, alignment=Qt.AlignmentFlag.AlignLeft)
+        if seit or os.path.exists(TEST_QUELLE):
+            self.gaming_bereich(seit, geraete)
 
         # --- Secure Boot ---
         v = self.gruppe("Secure Boot", "security-high")
@@ -472,6 +461,25 @@ class Fenster(QMainWindow):
         else:
             self.status.setText("Wähle aus und klicke auf „Änderungen anwenden“. Vorher wird eine "
                                 "Sicherung angelegt.")
+
+    def gaming_bereich(self, seit, geraete):
+        v = self.gruppe("Gaming", "applications-games")
+        if seit:
+            self.text(v, "<b>Gaming ist eingeschaltet</b> (seit %s): neueres Mesa für die Grafik und ein "
+                         "neuerer Kernel aus Backports%s." % (seit, ", dazu der Nvidia-Treiber direkt von Nvidia"
+                                                             if os.path.exists("/var/lib/serafino/gaming-nvidia") else ""),
+                      ikon="data-success")
+            self.text(v, "Spiele wie Steam, Lutris, Heroic oder Minecraft gibt es im App Store unter "
+                         "„Spiele“. Dort lassen sie sich auch wieder entfernen.", klein=True)
+        else:
+            self.text(v, "Für die meisten Spiele braucht es das nicht – Steam, Minecraft und Co. gibt es im "
+                         "App Store. Das Gaming-Paket hilft, wenn neuere Spiele ruckeln oder nicht starten.",
+                      klein=True)
+            k = QPushButton(QIcon.fromTheme("applications-games"), "Gaming ist aus – Einschalten")
+            k.setEnabled(not self.live)
+            self.gaming_nvidia = nvidia_neu(geraete)
+            k.clicked.connect(self.gaming_einschalten)
+            v.addWidget(k, alignment=Qt.AlignmentFlag.AlignLeft)
 
     def auswahl(self):
         """Nur echte Änderungen: {name: wert}"""

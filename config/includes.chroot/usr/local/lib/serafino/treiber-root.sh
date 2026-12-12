@@ -47,6 +47,9 @@ if [ "$KE" = debian ] && [ -f "$GAMING" ]; then
 fi
 if [ "$GA" = an ]; then
     [ -f "$GAMING" ] && { hinweis "Gaming ist schon eingeschaltet."; exit 0; }
+    # Noch nicht auf echter Hardware getestet: nur mit eingeschaltetem Test-Bereich.
+    [ -f /etc/apt/sources.list.d/serafino-test.sources ] || \
+        fehler "Gaming gibt es im Moment nur zum Mittesten (sudo serafino-testversionen an)."
     # gp5: Sicherung ist Pflicht. Klappt sie nicht, wird nichts installiert.
     schritt "Sicherung des Systems anlegen (Pflicht, kann einige Minuten dauern) …"
     if ! { command -v timeshift >/dev/null && timeshift --create --comments "Vor Gaming" --scripted >/dev/null 2>&1; }; then
