@@ -202,7 +202,9 @@ PY
 # 3b. Gaming: Mesa (Grafik-Bibliotheken) aus Backports
 if [ "$GA" = an ]; then
     schritt "Neueres Mesa (Grafik für Spiele) aus Backports installieren …"
-    MESA=$(dpkg-query -W -f='${Package} ${source:Package} ${Status}\n' 2>/dev/null \
+    # ${binary:Package} nimmt auch die 32-Bit-Teile (…:i386, z. B. für Steam) mit –
+    # 32 und 64 Bit müssen bei Mesa immer dieselbe Version haben.
+    MESA=$(dpkg-query -W -f='${binary:Package} ${source:Package} ${Status}\n' 2>/dev/null \
         | awk '$2 == "mesa" && /install ok installed/ {print $1}')
     MESA="$MESA mesa-vulkan-drivers"
     if apt-cache policy libgl1-mesa-dri 2>/dev/null | grep -q 'trixie-backports'; then

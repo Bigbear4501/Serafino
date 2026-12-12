@@ -18,10 +18,13 @@ install)
         echo "$o steam/license note" | debconf-set-selections 2>/dev/null
     done
     apt-get update -qq || exit 1
-    apt-get install -y steam-installer steam-devices || exit 1
-    # 32-Bit-Grafik: Mesa immer (Intel/AMD, auch der sparsame Chip in Laptops mit Nvidia)
-    apt-get install -y libgl1:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386 \
-        || echo "Hinweis: 32-Bit-Grafik (Mesa) konnte nicht installiert werden."
+    # 32-Bit-Mesa muss GENAU dieselbe Version haben wie das 64-Bit-Mesa – auch wenn das
+    # aus Backports kommt (Gaming-Knopf). Darum jedes installierte Mesa-Paket als :i386
+    # in derselben Version mitnehmen, zusammen mit Steam in einem apt-Aufruf.
+    MESA32=$(dpkg-query -W -f='${Package} ${Architecture} ${source:Package} ${Version} ${Status}\n' 2>/dev/null \
+        | awk '$2 == "amd64" && $3 == "mesa" && /install ok installed/ {print $1 ":i386=" $4}')
+    # shellcheck disable=SC2086
+    apt-get install -y steam-installer steam-devices $MESA32 || exit 1
     # Nvidia-Treiber da? Dann seine 32-Bit-Bibliotheken in derselben Version
     if installiert nvidia-driver-libs; then
         V=$(dpkg-query -W -f='${Version}' nvidia-driver-libs)
