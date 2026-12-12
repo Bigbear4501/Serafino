@@ -1147,30 +1147,31 @@ def energie_kleine(user):
 
 
 def touch_kanten_aus(user):
-    """Wischen vom Bildschirmrand in die Mitte (Übersicht, Fensteransicht) aus, nur bei Kindern.
-    Entfernt nur die Touch-Zeilen in den beiden Effekt-Abschnitten der eigenen kwinrc."""
+    """Touch-Kanten für Übersicht und Fensteransicht abschalten.
+    Leerer Wert schaltet die Kante aus. Ein fehlender Schlüssel würde den KWin-Standard nehmen."""
     if alter(user) is None:
         return
     pfad = os.path.join(os.path.expanduser("~"), ".config", "kwinrc")
     try:
-        zeilen = open(pfad, encoding="utf-8").read().splitlines(True)
+        text = open(pfad, encoding="utf-8").read()
     except OSError:
         return
-    ziel = ("[Effect-overview]", "[Effect-windowview]")
-    neu, sektion, geaendert = [], None, False
-    for z in zeilen:
-        t = z.strip()
-        if t.startswith("["):
-            sektion = t
-        if sektion in ziel and t.startswith("TouchBorderActivate"):
-            geaendert = True
-            continue
-        neu.append(z)
-    if not geaendert:
-        return
+    for sec in ("[Effect-overview]", "[Effect-windowview]"):
+        zeilen = text.split("\n")
+        start = next((i for i, z in enumerate(zeilen) if z.strip() == sec), None)
+        if start is None:
+            zeilen += ["", sec, "TouchBorderActivate=", "TouchBorderActivateAll="]
+        else:
+            ende = next((j for j in range(start + 1, len(zeilen)) if zeilen[j].strip().startswith("[")), len(zeilen))
+            inhalt = [z for z in zeilen[start + 1:ende] if not z.strip().startswith("TouchBorderActivate")]
+            inhalt += ["TouchBorderActivate=", "TouchBorderActivateAll="]
+            zeilen = zeilen[:start + 1] + inhalt + zeilen[ende:]
+        text = "\n".join(zeilen)
+    if not text.endswith("\n"):
+        text += "\n"
     tmp = pfad + ".serafino"
     with open(tmp, "w", encoding="utf-8") as f:
-        f.writelines(neu)
+        f.write(text)
     os.replace(tmp, pfad)
 
 

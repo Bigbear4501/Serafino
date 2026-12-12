@@ -1,26 +1,30 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Fri, 11 Dec 2026 03:00:25 +0000
+Date: Sat, 12 Dec 2026 01:06:05 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 40f143a1e128dba4d6532401f28ae290             1832 Packages
- d1a4d9a7512f5984a70f363cb7f6143d             1070 Packages.gz
+ 1b16c458854ffc933b67333a6f60e00c             2498 Packages
+ ae93b141f2aa6d7a95004a0cb3508b77             1017 Packages.gz
+ aaada250818078aceaad8a356b5bd424              899 Release
 SHA1:
- a8c8ab3a70d6d931a4305a3292fff8b3d392370c             1832 Packages
- 3ae49a5dfae0aab41dacd0810dd93259148caec5             1070 Packages.gz
+ 6edf05d18c24d60076d3e2ca27783c631d65385f             2498 Packages
+ 19889f8cd87279c1c321dbf0f88899baee580e99             1017 Packages.gz
+ 4eeecd904cb74cfff5c0a8842773d3bd5a455090              899 Release
 SHA256:
- 6f954692ff33b4311c7dd5ad76439edddf7b72068f65fab87f00345c98f48e50             1832 Packages
- 5027356e05fc8a1e4fb5e0b4e844a773cd64d8a36705aecde27ee51b69558a95             1070 Packages.gz
+ 3dcdb390cac404d0cb2b37f960f60af9b7bbffa3d48b852f93ca76a2ae2ef932             2498 Packages
+ 24fcbecddfe27802c360e8da44dade6db499f2ddd0aceab2df816fc919e7a39b             1017 Packages.gz
+ f1e078d9aae91a87b6d7a945b9067ab566793e9952220e0754088efd12850bb7              899 Release
 SHA512:
- 991b7f449274103ca281aecebf8f9aa7cc4b297f84dbf0f092aaea72ba881c4d2420ab766691610ec9d0a510df69d12e13bec93a386e25511f5d965a65119fee             1832 Packages
- b39b60e8f190317b411d5e4a3aaf2d66f12c6d9bc81d119047906a665415e1140dbb8fc7f644baa0efa6767223cf8b56ce8c5522bbd5387629c75ee4b0e56f06             1070 Packages.gz
+ 9d0039463d6e63e23c7f314b7a439651b2525ce19dec9edce387df31dca37680e594f960155f41e2f792b911237dc19080dc3a1d3a2c83a7fc7d5f8863b906d9             2498 Packages
+ f9db9582dc10f4002b3d67c0fbac728757d9bf97c3d9a30b8d7b6e84b32fc619775a264c20c2e7c11cf23781f5001f38f6f361211946afd3c0147aab010bd7bf             1017 Packages.gz
+ 6e5b045ae462597a4899f62f5aa09ac33c718452f586bb2b650ab9b4bcb19f9f4d8931d027fb8cfd75c27423793274a70c6cb14db60562e0e3c060e7aede2e2a              899 Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxtnSQAKCRATyIM5NWnL
-KQ0bAQCkYAhHi+Xs7RwTdMUHbiDhgKeznnkPT7JR1ZQXTX7K8QD+KaRGzTA4G+FV
-yGnOFxTjha/kQlefIUpzjGqOZbgqFgo=
-=cDOv
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxyd/QAKCRATyIM5NWnL
+KR5hAP4pzvIw3Nf8Ho59mhX4MJRp5fnnw2X5/P3lvsBzsS0ARwD+KFD5DmPEgBIl
+J/NqqLZeWVtXFXcclNi3bXjzLOCLIAE=
+=oA11
 -----END PGP SIGNATURE-----
