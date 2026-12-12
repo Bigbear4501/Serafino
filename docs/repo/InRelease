@@ -1,30 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Sat, 12 Dec 2026 01:06:05 +0000
+Date: Sat, 12 Dec 2026 01:20:54 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 1b16c458854ffc933b67333a6f60e00c             2498 Packages
- ae93b141f2aa6d7a95004a0cb3508b77             1017 Packages.gz
- aaada250818078aceaad8a356b5bd424              899 Release
+ 5912ec537a25b54bdbbf6af95c7d08e1             1832 Packages
+ a1692d8db5a3f63d4b937433cfb6c0ae             1070 Packages.gz
 SHA1:
- 6edf05d18c24d60076d3e2ca27783c631d65385f             2498 Packages
- 19889f8cd87279c1c321dbf0f88899baee580e99             1017 Packages.gz
- 4eeecd904cb74cfff5c0a8842773d3bd5a455090              899 Release
+ 1ce0aa4272caf2381174feb8224a11958c4b43e7             1832 Packages
+ 359722a8b571b49e02777e1c1b6a3c999d7471a3             1070 Packages.gz
 SHA256:
- 3dcdb390cac404d0cb2b37f960f60af9b7bbffa3d48b852f93ca76a2ae2ef932             2498 Packages
- 24fcbecddfe27802c360e8da44dade6db499f2ddd0aceab2df816fc919e7a39b             1017 Packages.gz
- f1e078d9aae91a87b6d7a945b9067ab566793e9952220e0754088efd12850bb7              899 Release
+ 138f56da8808adbd636014a0340f994f20b1a65345f365d9fa5f6031615f4839             1832 Packages
+ 2d69422aaa0ff61aaaa7e591d93a16626416e21f7b2524efd191a0b4c51da9a6             1070 Packages.gz
 SHA512:
- 9d0039463d6e63e23c7f314b7a439651b2525ce19dec9edce387df31dca37680e594f960155f41e2f792b911237dc19080dc3a1d3a2c83a7fc7d5f8863b906d9             2498 Packages
- f9db9582dc10f4002b3d67c0fbac728757d9bf97c3d9a30b8d7b6e84b32fc619775a264c20c2e7c11cf23781f5001f38f6f361211946afd3c0147aab010bd7bf             1017 Packages.gz
- 6e5b045ae462597a4899f62f5aa09ac33c718452f586bb2b650ab9b4bcb19f9f4d8931d027fb8cfd75c27423793274a70c6cb14db60562e0e3c060e7aede2e2a              899 Release
+ 38e0087a6d5d3e469c99ac2b9d67bee42cf9613aba20e8bb811b187bb891334f51f50f04ca2f2853c0f796d19e31c9741aae5338fbcfe0c0dd320a5b2d211565             1832 Packages
+ 50db2b672b55f4bd27f67f87f503a517c802c5c8a42440b386f7ca0758e218f963439ba381f0a7d2604157cb08e3f6bc4470acab7003180867caffcef64b1bb1             1070 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxyd/QAKCRATyIM5NWnL
-KR5hAP4pzvIw3Nf8Ho59mhX4MJRp5fnnw2X5/P3lvsBzsS0ARwD+KFD5DmPEgBIl
-J/NqqLZeWVtXFXcclNi3bXjzLOCLIAE=
-=oA11
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxyhdgAKCRATyIM5NWnL
+KW3LAP45/ybberl325DmqOmjNVipxzUoFhxJMkByfe+vj5xVvwD/daNuzJkgBwB1
+tPW5OSPw2jaK+5J7EbqetHM2ZBpAoA4=
+=r0aA
 -----END PGP SIGNATURE-----
