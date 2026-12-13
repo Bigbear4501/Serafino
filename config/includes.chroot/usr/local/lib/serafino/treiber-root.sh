@@ -47,6 +47,9 @@ if [ "$KE" = debian ] && [ -f "$GAMING" ]; then
 fi
 if [ "$GA" = an ]; then
     [ -f "$GAMING" ] && { hinweis "Gaming ist schon eingeschaltet."; exit 0; }
+    # Noch nicht auf echter Hardware getestet: nur mit eingeschaltetem Test-Bereich.
+    [ -f /etc/apt/sources.list.d/serafino-test.sources ] || \
+        fehler "Gaming gibt es im Moment nur zum Mittesten (sudo serafino-testversionen an)."
     # gp5: Sicherung ist Pflicht. Klappt sie nicht, wird nichts installiert.
     schritt "Sicherung des Systems anlegen (Pflicht, kann einige Minuten dauern) …"
     if ! { command -v timeshift >/dev/null && timeshift --create --comments "Vor Gaming" --scripted >/dev/null 2>&1; }; then
@@ -188,7 +191,8 @@ PY
     schritt "Neuesten Nvidia-Treiber von Nvidia installieren – das dauert ein paar Minuten …"
     # shellcheck disable=SC2086
     $APT install -t trixie-backports linux-headers-amd64 >/dev/null 2>&1
-    $APT install nvidia-driver nvidia-kernel-open-dkms switcheroo-control \
+    # nvidia-driver-cuda bringt nvidia-smi (bei Nvidia ein eigenes Paket), NVENC und Videodekodierung
+    $APT install nvidia-driver nvidia-driver-cuda nvidia-kernel-open-dkms switcheroo-control \
         || { hinweis "Der Nvidia-Treiber von Nvidia ließ sich nicht installieren. Gaming ist trotzdem an; der freie Treiber läuft weiter."; return 0; }
     mkdir -p /etc/modprobe.d
     printf 'options nvidia-drm modeset=1 fbdev=1\n' > /etc/modprobe.d/serafino-nvidia.conf
@@ -199,7 +203,9 @@ PY
 # 3b. Gaming: Mesa (Grafik-Bibliotheken) aus Backports
 if [ "$GA" = an ]; then
     schritt "Neueres Mesa (Grafik für Spiele) aus Backports installieren …"
-    MESA=$(dpkg-query -W -f='${Package} ${source:Package} ${Status}\n' 2>/dev/null \
+    # ${binary:Package} nimmt auch die 32-Bit-Teile (…:i386, z. B. für Steam) mit –
+    # 32 und 64 Bit müssen bei Mesa immer dieselbe Version haben.
+    MESA=$(dpkg-query -W -f='${binary:Package} ${source:Package} ${Status}\n' 2>/dev/null \
         | awk '$2 == "mesa" && /install ok installed/ {print $1}')
     MESA="$MESA mesa-vulkan-drivers"
     if apt-cache policy libgl1-mesa-dri 2>/dev/null | grep -q 'trixie-backports'; then

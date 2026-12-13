@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Wed, 09 Dec 2026 18:19:35 +0000
+Date: Sat, 12 Dec 2026 02:05:40 +0000
 Description: Serafino-Paketarchiv (Test-Bereich)
 Label: Serafino-Test
 Origin: Serafino
 MD5Sum:
- 5e0a58952b7b4a1461a56f0a6facff28             1832 Packages
- 13d915e5fd27ff87e948440964aafe01             1071 Packages.gz
+ c1a10f38c0842f757cfdf814fcd62c17             1832 Packages
+ 9eeb2af4295997ba740755c731f06d02             1073 Packages.gz
 SHA1:
- 7e6470f964dd1f0c5bd0b56d3f9b2478974dbbac             1832 Packages
- 2ac2b15fe3f7e30dc1be5b34bb8553645df0e0a5             1071 Packages.gz
+ eafd2d9b8a35e1c0b9cf93c8e1ddade0e0c79ad8             1832 Packages
+ 4eca54386a2d07a317259bd36f9529febf954649             1073 Packages.gz
 SHA256:
- b4508061d0441ac29321811c1714d189bbc2d6f6cb82cd2a80c974461ef9710e             1832 Packages
- 934caf2f61e9309d889dd411becb1a6da5efbbae3ff19ddebe06d6dbec5f6e3d             1071 Packages.gz
+ 9999fd10a0359e1117d5112c42b27ac7f0086c770f1a56e018aec74dc96ce907             1832 Packages
+ 0975624853a2da7c578b4d14fbdb0a8b398b20035cfe155f9e95035b93fe50ec             1073 Packages.gz
 SHA512:
- 3589b3261c46ffa9dd1d42227dfd6b206f687582900ed862089aba07d70f694f1dc4ceab88f9d8a72343e21f4696e9abb3afb9b5bcecd81eb5ef83aec98a2d50             1832 Packages
- 9258e5302e1f8447ecc7b9d9f120331a79fa0d4edd128c919be09214d0947a452c0ae6b2b2dbf3fbee277a10d51cc53001531d7ef716b2b9a64f7dd7c4e4fea5             1071 Packages.gz
+ 90dda15063d6f2684da97f37ba54fa10d0aa57007a453e67d36e8c2327d41d01d99311d7267fdd658564a014e6e6007cb15d8b3585361b488d9ba0134db538ad             1832 Packages
+ 5a804bd4bd61fa0bb93a04aa1638404979837b6258dfdc9d7b0cc565acddb69ce4bac84ddc67573eef04a7f6896fb8ef834d5d7f7961ff1b040aa0e089bd9c3b             1073 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxmbtwAKCRATyIM5NWnL
-KS5bAQCkncq74I6eS7VGEKXvII74TUN16Q0XMdhmuMWj+lInCAEAutvy5uSJaX6h
-IY6R3Vha4C8gtbmZSpaC/BJuODYuHgs=
-=8Sd/
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxyr9AAKCRATyIM5NWnL
+KbZFAP0UG4LuniRXIlvOmfkaBjB/s+iYti8yeiWi2MvKxIZV2gD/WzCCTWMGtADr
+XaEsaWwq4tneDnwcuwtmt6zYGecbZQg=
+=4NYP
 -----END PGP SIGNATURE-----

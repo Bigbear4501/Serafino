@@ -162,12 +162,13 @@
  {
   "category": "Spiele",
   "name": "Steam",
-  "summary": "Spiele-Plattform",
+  "summary": "Spiele-Plattform (aktualisiert sich selbst)",
   "icon": "steam",
-  "apt": null,
-  "flatpak": "com.valvesoftware.Steam",
-  "cmd": "/var/lib/flatpak/exports/bin/com.valvesoftware.Steam",
-  "min_age": 14
+  "apt": "steam-installer steam-devices",
+  "flatpak": null,
+  "cmd": "steam",
+  "min_age": 14,
+  "helper": "/usr/local/bin/serafino-steam.sh"
  },
  {
   "category": "Spiele",
@@ -183,10 +184,10 @@
   "category": "Spiele",
   "name": "Lutris",
   "summary": "Spiele-Verwaltung (auch Windows-Spiele)",
-  "icon": "lutris",
-  "apt": "lutris",
-  "flatpak": null,
-  "cmd": "lutris",
+  "icon": "net.lutris.Lutris",
+  "apt": null,
+  "flatpak": "net.lutris.Lutris",
+  "cmd": "/var/lib/flatpak/exports/bin/net.lutris.Lutris",
   "min_age": 14
  },
  {
@@ -1290,6 +1291,114 @@
   "flatpak": null,
   "cmd": "blobby",
   "min_age": 5
+ },
+ {
+  "category": "Spiele",
+  "name": "Heroic Games Launcher",
+  "summary": "Spiele von Epic, GOG und Amazon",
+  "icon": "com.heroicgameslauncher.hgl",
+  "apt": null,
+  "flatpak": "com.heroicgameslauncher.hgl",
+  "cmd": "/var/lib/flatpak/exports/bin/com.heroicgameslauncher.hgl",
+  "min_age": 14
+ },
+ {
+  "category": "Spiele",
+  "name": "GameMode",
+  "summary": "Holt beim Spielen mehr Leistung aus dem Computer (läuft im Hintergrund)",
+  "icon": "applications-games",
+  "apt": "gamemode",
+  "flatpak": null,
+  "cmd": null,
+  "min_age": 14
+ },
+ {
+  "category": "Spiele",
+  "name": "ProtonPlus",
+  "summary": "Neuere Proton-Versionen für Steam und Lutris (z. B. Proton-CachyOS)",
+  "icon": "com.vysp3r.ProtonPlus",
+  "apt": null,
+  "flatpak": "com.vysp3r.ProtonPlus",
+  "cmd": "/var/lib/flatpak/exports/bin/com.vysp3r.ProtonPlus",
+  "min_age": 14
+ },
+ {
+  "category": "Spiele",
+  "name": "RetroArch",
+  "summary": "Emulator für alte Konsolen (NES, SNES, Mega Drive, Game Boy, N64, PS1 …) – nur eigene Spiele",
+  "icon": "org.libretro.RetroArch",
+  "apt": null,
+  "flatpak": "org.libretro.RetroArch",
+  "cmd": "/var/lib/flatpak/exports/bin/org.libretro.RetroArch",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "PCSX2",
+  "summary": "PlayStation-2-Emulator – nur eigene Spiele",
+  "icon": "net.pcsx2.PCSX2",
+  "apt": null,
+  "flatpak": "net.pcsx2.PCSX2",
+  "cmd": "/var/lib/flatpak/exports/bin/net.pcsx2.PCSX2",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "PPSSPP",
+  "summary": "PSP-Emulator – nur eigene Spiele",
+  "icon": "org.ppsspp.PPSSPP",
+  "apt": null,
+  "flatpak": "org.ppsspp.PPSSPP",
+  "cmd": "/var/lib/flatpak/exports/bin/org.ppsspp.PPSSPP",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Dolphin",
+  "summary": "GameCube- und Wii-Emulator – nur eigene Spiele",
+  "icon": "org.DolphinEmu.dolphin-emu",
+  "apt": null,
+  "flatpak": "org.DolphinEmu.dolphin-emu",
+  "cmd": "/var/lib/flatpak/exports/bin/org.DolphinEmu.dolphin-emu",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "melonDS",
+  "summary": "Nintendo-DS-Emulator – nur eigene Spiele",
+  "icon": "net.kuribo64.melonDS",
+  "apt": null,
+  "flatpak": "net.kuribo64.melonDS",
+  "cmd": "/var/lib/flatpak/exports/bin/net.kuribo64.melonDS",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "DOSBox Staging",
+  "summary": "Alte PC-Spiele aus DOS-Zeiten – nur eigene Spiele",
+  "icon": "io.github.dosbox-staging",
+  "apt": null,
+  "flatpak": "io.github.dosbox-staging",
+  "cmd": "/var/lib/flatpak/exports/bin/io.github.dosbox-staging",
+  "min_age": 10
+ },
+ {
+  "category": "Spiele",
+  "name": "Gaming-Liste",
+  "summary": "Ein Klick für Steam, Lutris, Heroic, Minecraft, GameMode und ProtonPlus",
+  "icon": "applications-games",
+  "apt": null,
+  "flatpak": null,
+  "cmd": null,
+  "min_age": 14,
+  "bundle": [
+   "Steam",
+   "Lutris",
+   "Heroic Games Launcher",
+   "Minecraft",
+   "GameMode",
+   "ProtonPlus"
+  ]
  },
  {
   "category": "Bildung",
