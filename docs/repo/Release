@@ -1,20 +1,20 @@
-Date: Sun, 13 Dec 2026 23:31:22 +0000
+Date: Mon, 14 Dec 2026 00:35:05 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 7d91db61be0578deb70fb5003802be34             5936 Packages
- 11a208dfd805a691a7fd852f5986cb2b             1484 Packages.gz
- 62436fbc82668d1b4d27f024a266f459             1271 Release
+ 3f84ee7ba6b49858b72926a35eb6f90f             6876 Packages
+ 907a6cb36a98e4c4e47a066276fb3ba9             1593 Packages.gz
+ 89913ef1ba882beba5b9586ffe4c48f7             1271 Release
 SHA1:
- 6c7d12936a258dcdfe454df3ff7274d7b0743fd0             5936 Packages
- 9a82f8b1292121936c4a6782d76d690f36c5ce35             1484 Packages.gz
- 05edf6476a52971fdb3a44baadc1da30070f389e             1271 Release
+ 676d4b922324933c239eda3e158ffedac2fbce37             6876 Packages
+ 5a46ff3d7b6158cb5b240458c79818c8a4d8faf5             1593 Packages.gz
+ 5b1acdd165df527c36f02d4dd4e3f07befbf6a2d             1271 Release
 SHA256:
- cb51161b904b99ec32bd013b5f896e11e0259f3145228f8c0bf47ef8f1315678             5936 Packages
- f1b2ffdcbe9cc6864b33e2d0d347e6c77309982d4e2c762ea211d80d2cf881c6             1484 Packages.gz
- f5b51c2d0e0389e2d531f881ca6f5aa010a42089f7238bd56a32595198cd3784             1271 Release
+ 0c74b0d2d1dd828e4c01cdb7f3d6d879e134aa5a058750121f0ac9fa05822f03             6876 Packages
+ 6b86d4466f14c26dfaa4f1022c1d15e39cb356f9cd2aec752a90e173b458cf4e             1593 Packages.gz
+ 92218512b9bbd1200759a4fafb4a1648f1aaccd7a5ddcbcba20babe6260c81c8             1271 Release
 SHA512:
- 7bb9af96a8ce6891fd7f517bfdfad9f61f68d7362fefbfbb6b1bf4db95e7b39032ba921892c0685257980c7264bf44049e901986b0e8ff594a8d97cb83220e6f             5936 Packages
- 9fcf16bf9fa6cbc00cdcc106abac8366abd9088ea0df704eeaceaa5567aea6cfc1864c2dab79bbdcb5cd938fac92239f21e531debde53a6c258288785472be5e             1484 Packages.gz
- cc4629c69ba3aaa69d729b1ead0be1e7b5074f5e309594438d87451867095d745a2de702ec136e67553a1b66cfc206fae7f613ab929e5a98b981c63ad71bdde3             1271 Release
+ 391e438b63c3fac9435b2fdbff1d59ca7ef92bc994daff1b7e13609ba7f9d1741575a59032b45754e56f0dd3cee0817e7508df1a5b32c8b2d24055856597972a             6876 Packages
+ 7dc40ea4f44606749b81fbe4502031569f7c02051a329a02930ef2ad28e00cf8501473d9e4b0dac6c039b758a39e8d45c4d608b481d6ac0a1c436b2ab0f8bd05             1593 Packages.gz
+ 8a2cb2433aac7f79dcd5ff2e56f868937fef645f7d4f79e0c5c582a2ce6007e010c1d1f5ddfae719aaf2b353462f627eebfe095c6544f22f8f964ef1769bb8b4             1271 Release
