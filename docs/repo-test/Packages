@@ -28,10 +28,10 @@ Breaks: pingulinux-system (<< 0.3~)
 Replaces: pingulinux-system (<< 0.3~)
 Filename: ./serafino-tools_0.3.202612140230_all.deb
 Size: 1277740
-MD5sum: e48813d68a75bf5d029d4f275c64bf3d
-SHA1: c542007c5413b5f1c9615338da82d4d1abf287ba
-SHA256: a438454d1730f3980418190f4b7a7c5cd228fbbcc0d1ea5f2ef721f80c18ff6d
-SHA512: 1cebcfe3da39ee5298bb5a357ea8dacc086660aa960849ea58dd6b4f68cc272c4a0eded250cbddfd55ff515ae0c56d9b059a639abc8ed528305d4d60bb947f16
+MD5sum: 700e985b25c62eda49f7c253f5d99e9d
+SHA1: 8c4e9d108be4a4a8487edc2b9b1763332bb630b3
+SHA256: dbd6ec5b2882f721e197122f4b1b221d8dcb06915c12ea72fa0a373e8e20d837
+SHA512: 165d4d1585184591bfac75203ccc603d0da34cb0f5cc3d5452d59fd289b6bea9f5a6c371283a74566727ff162eb685c2549be6cc7b49314a8d336d9e74928378
 Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
  Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
  Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
