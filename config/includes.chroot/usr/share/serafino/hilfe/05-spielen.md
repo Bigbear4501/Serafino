@@ -54,3 +54,16 @@ Für Spiele, die mit dem Standard-System nicht laufen, gibt es in **Hardware & T
 Bei Nvidia-Karten ab der Turing-Generation (GTX 16xx, RTX 20xx und neuer) holt der Gaming-Knopf den Treiber direkt aus Nvidias Paketquelle. Ältere Karten bleiben beim Debian-Treiber unter **Grafik**.
 
 Hat der Rechner zwei Grafikchips und der Nvidia-Treiber ist installiert, starten Steam, Lutris und Heroic automatisch auf der Nvidia-Karte. Andere Spiele startest du per Rechtsklick → **Mit dedizierter Grafikkarte starten**.
+## Fortnite (nur Beta, ab 14)
+
+Fortnite läuft unter Linux seit dem 2. Dezember in einer Beta. Es ist die Windows-Version, die über Proton läuft. Die Altersgrenze ist 14.
+
+**Das braucht dein Computer:** Secure Boot muss an sein, mit einem Schlüssel, den der Anti-Cheat erkennt. Außerdem braucht er einen TPM-2.0-Chip und eine aktivierte IOMMU. Ohne diese Voraussetzungen startet Fortnite nicht. Steam Deck und Steam Machine werden nicht unterstützt.
+
+**So bekommst du den Launcher:**
+
+1. Den Epic Games Launcher lädst du über die Hilfeseite von Epic herunter: https://www.epicgames.com/help/fortnite-battle-royale-c-34254770/a22610900
+2. Alternativ geht es über Heroic Games Launcher. Den findest du im App Store (Gaming-Liste). Eine Anleitung steht auf https://heroicgameslauncher.com/fortnite-linux
+3. Fortnite installierst du im Launcher. Ein Epic-Konto brauchst du dafür.
+
+> **Hinweis für Eltern:** Heroic blockiert Fortnite standardmäßig. Die Einstellung „Installation von Spielen mit defektem oder gesperrtem Anti-Cheat erlauben“ schaltest du nur selbst ein, nicht das Kind.
