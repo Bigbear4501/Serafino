@@ -17,7 +17,7 @@ Description: Übergangspaket – heißt jetzt serafino-tools
 
 Package: serafino-tools
 Architecture: all
-Version: 0.3.202612140245
+Version: 0.3.202612140300
 Priority: optional
 Protected: yes
 Section: admin
@@ -26,12 +26,12 @@ Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-col
  sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
 Breaks: pingulinux-system (<< 0.3~)
 Replaces: pingulinux-system (<< 0.3~)
-Filename: ./serafino-tools_0.3.202612140245_all.deb
-Size: 1278116
-MD5sum: 2ec400fb2b4f53af16e7c649e9d0ffc7
-SHA1: b964a1734d7021121a032f4a894d942b646982d0
-SHA256: 6e170e429c409e6f0827c021206e29e69cdd476bba48f2511f7eb89d1b616624
-SHA512: 36ce6a186de96cbf745d2d70e97ada5353ef4cade36d22fa47225b168c44f6e00c54d964c29c7122e04944e6f313ad12e307b83c08636860ceb046b8f982ce8d
+Filename: ./serafino-tools_0.3.202612140300_all.deb
+Size: 1278372
+MD5sum: 331ed67ea0064263700120f2da3bb2e8
+SHA1: 68a85febc6fec352fdc7f195ba26706247444abe
+SHA256: 329b8bce85140296ca8842c29d7192ec2107c513b60336af3ff05e08ebd5a432
+SHA512: 4d0de379084919c7817ab04e909dd2fb190f98d764af544296d3263085419dec9fd2d39cc478764faa1a6515790698cd34c34352de3a5435a5bd8d3f83f02984
 Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
  Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
  Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
