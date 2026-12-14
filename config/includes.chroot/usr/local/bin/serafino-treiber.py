@@ -571,6 +571,7 @@ class Fenster(QMainWindow):
             "<p><b>Vorher wird eine Sicherung des Systems angelegt</b> – das ist der einzige Weg zurück, "
             "falls etwas nicht läuft. Sie braucht etwa 10–20 GB Platz. %sKlappt die Sicherung nicht, wird "
             "nichts installiert.</p>"
+            "<p><b>Fortnite (Beta):</b> läuft unter Linux seit dem 2. Dezember über Proton. Der Rechner braucht dafür Secure Boot, einen TPM 2.0 und eine aktive IOMMU. Ohne diese Voraussetzungen startet Fortnite nicht. Die Altersgrenze ist 14. Die Einrichtung macht ein Elternteil.</p>"
             "<p>Das Ganze dauert einige Minuten, braucht Internet und danach einen Neustart.</p>"
             % (nv, platz))
         ja = box.addButton("Ja, einschalten", QMessageBox.ButtonRole.AcceptRole)
