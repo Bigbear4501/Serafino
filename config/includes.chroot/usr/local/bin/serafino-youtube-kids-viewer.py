@@ -188,22 +188,16 @@ class Viewer(QMainWindow):
         self.addToolBar(bar)
         self.back = QAction(QIcon.fromTheme("go-previous"), "Zurück", self)
         self.back.triggered.connect(self.view.back)
-        home = QAction(QIcon.fromTheme("go-home"), "Zur Startseite", self)
-        home.triggered.connect(lambda: self.view.setUrl(QUrl(START)))
         bar.addAction(self.back)
-        bar.addAction(home)
         # Nach-Hause-Knopf in der eigenen Leiste: hängt nicht an den KWin-Regeln,
         # damit er auch bei YouTube Kids immer da ist (Kinder unter 6, ungetestet).
-        nach_hause = QAction(QIcon.fromTheme("go-home"), "Nach Hause", self)
-        nach_hause.setToolTip("Nach Hause – zurück zum Startbildschirm")
+        nach_hause = QAction(QIcon.fromTheme("window-close"), "Schließen", self)
+        nach_hause.setToolTip("Schließen – zurück zum Startbildschirm")
         nach_hause.triggered.connect(self.nach_hause)
-        bar.addAction(nach_hause)
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         bar.addWidget(spacer)
-        full = QAction(QIcon.fromTheme("view-fullscreen"), "Vollbild", self)
-        full.triggered.connect(self.toggle_fullscreen)
-        bar.addAction(full)
+        bar.addAction(nach_hause)
         self.bar = bar
         self.view.urlChanged.connect(lambda *_: self.back.setEnabled(self.view.history().canGoBack()))
 

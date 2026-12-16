@@ -163,12 +163,21 @@
   "category": "Spiele",
   "name": "Steam",
   "summary": "Spiele-Plattform (aktualisiert sich selbst)",
-  "icon": "steam",
-  "apt": "steam-installer steam-devices",
+  "icon": "com.valvesoftware.Steam",
+  "apt": null,
+  "flatpak": "com.valvesoftware.Steam",
+  "cmd": "/var/lib/flatpak/exports/bin/com.valvesoftware.Steam",
+  "min_age": 14
+ },
+ {
+  "category": "Spiele",
+  "name": "Steam-Gamepads",
+  "summary": "Gamepad-Regeln für Steam (USB- und Bluetooth-Controller)",
+  "icon": "input-gaming",
+  "apt": "steam-devices",
   "flatpak": null,
-  "cmd": "steam",
-  "min_age": 14,
-  "helper": "/usr/local/bin/serafino-steam.sh"
+  "cmd": null,
+  "min_age": 14
  },
  {
   "category": "Spiele",
@@ -1393,6 +1402,7 @@
   "min_age": 14,
   "bundle": [
    "Steam",
+   "Steam-Gamepads",
    "Lutris",
    "Heroic Games Launcher",
    "Minecraft",

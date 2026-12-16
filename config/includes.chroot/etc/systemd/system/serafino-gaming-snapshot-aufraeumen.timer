@@ -1,0 +1,11 @@
+[Unit]
+Description=Serafino: täglich alte Gaming-Sicherungen prüfen
+
+[Timer]
+OnCalendar=daily
+OnBootSec=30min
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

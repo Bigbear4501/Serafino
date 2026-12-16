@@ -1,0 +1,9 @@
+[Unit]
+Description=Serafino: alte Gaming-Sicherungen (Timeshift „Vor Gaming“) nach 14 Tagen löschen
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/serafino/serafino-gaming-snapshot-aufraeumen.sh
+Nice=19
+IOSchedulingClass=idle

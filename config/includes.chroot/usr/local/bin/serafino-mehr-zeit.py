@@ -111,6 +111,9 @@ def main():
                     [("ja", "Mama oder Papa fragen", "#2e8a57"), ("nein", "Nein, danke", "#8a97a3")])
     frage.exec()
     if frage.wahl != "ja":
+        if frage.wahl == "nein":
+            Fenster(FINO, "Okay!", "Vielleicht ein andermal – bis später.",
+                    [("ok", "OK", "#2e8a57")]).exec()
         return 0
     r = subprocess.run(HELPER + ["tk-beides", user, str(MINUTEN * 60)], capture_output=True, text=True)
     vergessen()
