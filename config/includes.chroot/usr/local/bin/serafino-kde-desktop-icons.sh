@@ -2,6 +2,10 @@
 #
 # serafino-kde-desktop-icons.sh  (Autostart bei jeder Anmeldung)
 #
+# 0. Kinder-Desktop (Kinderkonto mit einfacher Oberfläche, Modus wie im
+#    Kinderstart: auto = bis 6 Jahre, an = immer, aus = nie): auf dem
+#    Schreibtisch liegt nur „Zurück zum Startbildschirm“. Alle anderen
+#    .desktop-Symbole werden entfernt, auch „Eigener Ordner“ und „Papierkorb“.
 # 1. KDE: legt „Eigener Ordner“ und „Papierkorb“ auf den Schreibtisch.
 #    XFCE zeigt diese beiden Symbole schon von selbst. Weil sich XFCE und KDE
 #    denselben Schreibtisch-Ordner teilen, werden die beiden Dateien in XFCE
@@ -14,6 +18,41 @@ DIR=$(xdg-user-dir DESKTOP 2>/dev/null)
 [ -n "$DIR" ] && [ "$DIR" != "$HOME" ] || DIR="$HOME/Desktop"
 HOMEF="$DIR/serafino-eigener-ordner.desktop"
 TRASHF="$DIR/serafino-papierkorb.desktop"
+SB_SRC=/usr/share/applications/serafino-startbildschirm.desktop
+SB_DST="$DIR/serafino-startbildschirm.desktop"
+
+kinder_desktop_aktiv() {
+    # Eltern (Gruppe sudo) bekommen nie den Kinder-Desktop
+    id -nG | tr ' ' '\n' | grep -qx sudo && return 1
+    local konto alter modus
+    konto=$(id -un)
+    alter=$(cat "/var/lib/serafino/profiles/$konto" 2>/dev/null)
+    modus=$(python3 -c 'import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+    print(d.get("modus", "auto") if isinstance(d, dict) else "auto")
+except Exception:
+    print("auto")' "/var/lib/serafino/kinderstart/$konto.json" 2>/dev/null)
+    [ "$modus" = "an" ] && return 0
+    [ "$modus" = "aus" ] && return 1
+    # auto: bis AUTO_BIS (6) Jahre, wie im Kinderstart
+    [ -n "$alter" ] && [ "$alter" -le 6 ] 2>/dev/null
+}
+
+if kinder_desktop_aktiv; then
+    mkdir -p "$DIR"
+    # Alle anderen Desktop-Symbole entfernen (Dateien und Verknüpfungen)
+    for f in "$DIR"/*.desktop; do
+        { [ -e "$f" ] || [ -L "$f" ]; } || continue
+        [ "$f" = "$SB_DST" ] && continue
+        rm -f "$f"
+    done
+    ln -sfn "$SB_SRC" "$SB_DST"
+    exit 0
+fi
+
+# Kein Kinder-Desktop: Startbildschirm-Symbol nicht anzeigen
+rm -f "$SB_DST"
 
 case ":${XDG_CURRENT_DESKTOP:-}:" in
     *:KDE:*)

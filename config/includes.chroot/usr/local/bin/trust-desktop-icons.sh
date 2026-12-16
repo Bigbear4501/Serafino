@@ -7,6 +7,32 @@
 # manuell "Vertrauen & starten" klickt. Dieses Skript markiert alle
 # eigenen Desktop-Icons beim Login automatisch als vertrauenswürdig,
 # damit z.B. der Calamares-Installer ohne diese Zwischenwarnung startet.
+#
+# Kinderkonten mit Kinder-Desktop bekommen nur „Zurück zum Startbildschirm“
+# (siehe serafino-kde-desktop-icons.sh). Dort wird dieses Skript sofort
+# beendet, sonst käme „Serafino installieren“ wieder auf den Schreibtisch.
+
+kinder_desktop_aktiv() {
+    # Eltern (Gruppe sudo) bekommen nie den Kinder-Desktop
+    id -nG | tr ' ' '\n' | grep -qx sudo && return 1
+    local konto alter modus
+    konto=$(id -un)
+    alter=$(cat "/var/lib/serafino/profiles/$konto" 2>/dev/null)
+    modus=$(python3 -c 'import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+    print(d.get("modus", "auto") if isinstance(d, dict) else "auto")
+except Exception:
+    print("auto")' "/var/lib/serafino/kinderstart/$konto.json" 2>/dev/null)
+    [ "$modus" = "an" ] && return 0
+    [ "$modus" = "aus" ] && return 1
+    # auto: bis AUTO_BIS (6) Jahre, wie im Kinderstart
+    [ -n "$alter" ] && [ "$alter" -le 6 ] 2>/dev/null
+}
+
+if kinder_desktop_aktiv; then
+    exit 0
+fi
 
 DESKTOP_DIR="$HOME/Desktop"
 

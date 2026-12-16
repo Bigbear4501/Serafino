@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zurück zum Startbildschirm
+Comment=Zurück zur einfachen Oberfläche der Kinder
+Icon=go-home
+Exec=/usr/local/bin/serafino-kinderstart.py
+Terminal=false
+NoDisplay=true
+Categories=Utility;

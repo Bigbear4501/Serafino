@@ -218,9 +218,15 @@ def _hauptprogramm(teile):
 
 def laeuft_schon(teile):
     """Läuft dieses Programm im eigenen Konto schon? (be4m: jedes nur einmal)"""
-    t = _hauptprogramm(teile)
+    return bool(prozesse(teile))
+
+
+def prozesse(teile):
+    """Prozessnummern dieses Programms im eigenen Konto (leer = läuft nicht)."""
+    gefunden = []
+    t = _hauptprogramm(teile or [])
     if not t:
-        return False
+        return gefunden
     name = os.path.basename(t[0])
     # Starter, die ein anderes Programm starten (b28): YouTube Kids startet über
     # ein Shell-Skript, läuft aber als Python-Skript weiter.
@@ -241,16 +247,27 @@ def laeuft_schon(teile):
             continue
         if not arg:
             continue
+        pid = int(os.path.basename(d))
         if schluessel:
             if schluessel in arg:
-                return True
+                gefunden.append(pid)
             continue
         if os.path.basename(arg[0]) == name:
-            return True
-        if len(arg) > 1 and os.path.basename(arg[0]).startswith(skripte) \
+            gefunden.append(pid)
+        elif len(arg) > 1 and os.path.basename(arg[0]).startswith(skripte) \
                 and os.path.basename(arg[1]) == name:
-            return True
-    return False
+            gefunden.append(pid)
+    return gefunden
+
+
+def teile_fuer(desktop_name):
+    info = app_info(desktop_name)
+    if not info or not info["exec"]:
+        return None
+    try:
+        return [t for t in shlex.split(info["exec"]) if not re.fullmatch(r"%[a-zA-Z]", t)]
+    except ValueError:
+        return None
 
 
 def starte(desktop_name):
@@ -557,10 +574,48 @@ KUERZEL = {
 }
 
 
+# Schreibtisch sperren (Dez 2026, Brianna): langes Drücken auf den Hintergrund
+# öffnete am Surface den KDE-Bearbeitungsmodus (Miniprogramme, Leisten).
+# KDE-Kiosk-Regeln im Konto des Kindes – wirken ab dem nächsten Start von Plasma.
+SPERREN = ["plasma/plasmashell/unlockedDesktop", "plasma/allow_configure_when_locked",
+           "plasma/containment_context_menu", "plasma/containment_actions",
+           "plasma-desktop/add_activities"]
+NACHHOLEN = os.path.expanduser("~/.local/state/serafino/leiste-nachholen")
+
+
+def schreibtisch_gesperrt():
+    try:
+        r = subprocess.run(["kreadconfig6", "--file", "kdeglobals", "--group",
+                            "KDE Action Restrictions", "--key", SPERREN[0]],
+                           capture_output=True, text=True, timeout=5)
+        return r.stdout.strip() == "false"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def schreibtisch_sperre(an, kw):
+    for key in SPERREN:
+        cmd = [kw, "--file", "kdeglobals", "--group", "KDE Action Restrictions", "--key", key]
+        cmd += ["--type", "bool", "false"] if an else ["--delete"]
+        try:
+            subprocess.run(cmd, timeout=5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
 def kiosk(an):
     """be4n: Ränder aus/an (kwinrc), Tastenkürzel (kglobalshortcutsrc) und
-    Plasma-Leiste weg/zurück (eigenes Skript)."""
+    Plasma-Leiste weg/zurück (eigenes Skript). Dazu Schreibtisch-Sperre."""
     kw = "kwriteconfig6" if shutil.which("kwriteconfig6") else "kwriteconfig5"
+    if not an and schreibtisch_gesperrt():
+        # Plasma läuft in dieser Sitzung noch gesperrt – die Leiste lässt sich evtl.
+        # erst beim nächsten Anmelden wieder anlegen.
+        try:
+            os.makedirs(os.path.dirname(NACHHOLEN), exist_ok=True)
+            open(NACHHOLEN, "w").close()
+        except OSError:
+            pass
+    schreibtisch_sperre(an, kw)
     for gruppe, liste in KUERZEL.items():
         for name, standard in liste:
             cmd = [kw, "--file", "kglobalshortcutsrc", "--group", gruppe, "--key", name]
@@ -776,6 +831,11 @@ class Startbildschirm(QWidget):
         self.laeuft = []
         self.knopf = NachHause(self.nach_hause)
         self.knopfuhr = QTimer(self); self.knopfuhr.timeout.connect(self.knopf_pruefen); self.knopfuhr.start(1500)
+        # Wächter (Dez 2026): ist der Startbildschirm weg (minimiert/versteckt) und
+        # läuft kein Programm von ihm, kommt er nach spätestens 2 Sekunden zurück.
+        self.fremd = None                  # schon laufendes Programm, das nach vorn geholt wurde
+        self.ende = False                  # True nur bei Abmelden/Herunterfahren
+        self.waechter = QTimer(self); self.waechter.timeout.connect(self.wache); self.waechter.start(2000)
 
     # ---- Seiten ----
     def zeige(self, gruppe):
@@ -827,16 +887,42 @@ class Startbildschirm(QWidget):
         if pr == "laeuft":
             # Schon offen (be4m): kein zweites Fenster – Startbildschirm geht zur Seite,
             # das laufende Programm kommt zum Vorschein; „Nach Hause“ bringt ihn zurück.
+            self.fremd = teile_fuer(app)
             self.showMinimized()
             QTimer.singleShot(800, self.knopf_pruefen)
         elif pr:
             self.laeuft.append(pr)
             QTimer.singleShot(800, self.knopf_pruefen)
 
+    def wache(self):
+        if self.ende:
+            return
+        self.laeuft = [pr for pr in self.laeuft if pr.poll() is None]
+        if self.laeuft:
+            return
+        if self.fremd:
+            if laeuft_schon(self.fremd):
+                return
+            self.fremd = None
+        if self.isMinimized() or not self.isVisible():
+            self.knopf.hide()
+            self.vor()
+            self.zeige(None)
+
+    def vor(self):
+        """Startbildschirm nach vorn. Unter Wayland darf ein Programm sein eigenes
+        minimiertes Fenster nicht selbst zurückholen – deshalb Fenster einmal
+        schließen und neu zeigen (ist dann ein neues, nicht minimiertes Fenster)."""
+        if self.isMinimized() or not self.isVisible():
+            self.hide()
+        self.showFullScreen(); self.raise_(); self.activateWindow()
+
     def knopf_pruefen(self):
         """Knopf zeigen, solange ein vom Startbildschirm gestartetes Programm läuft."""
         self.laeuft = [pr for pr in self.laeuft if pr.poll() is None]
-        if self.laeuft:
+        if self.fremd and not laeuft_schon(self.fremd):
+            self.fremd = None
+        if self.laeuft or self.fremd:
             if not self.knopf.isVisible():
                 self.knopf.show()
         elif self.knopf.isVisible():
@@ -849,13 +935,26 @@ class Startbildschirm(QWidget):
                 os.killpg(pr.pid, signal.SIGTERM)     # ganze Gruppe (auch Unterprozesse)
             except OSError:
                 pass
+        self.fremd_pids = prozesse(self.fremd) if self.fremd else []
+        for pid in self.fremd_pids:                   # schon vorher laufendes Programm (Dez 2026)
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except OSError:
+                pass
         QTimer.singleShot(3000, self.aufraeumen)
+        self.fremd = None
         self.knopf.hide()
-        self.showFullScreen(); self.raise_(); self.activateWindow()
+        self.vor()
         self.zeige(None)
 
     def aufraeumen(self):
         """Wer sich nach 3 Sekunden nicht beendet hat, wird beendet."""
+        for pid in getattr(self, "fremd_pids", []):
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        self.fremd_pids = []
         for pr in self.laeuft:
             if pr.poll() is None:
                 try:
@@ -943,10 +1042,12 @@ class Startbildschirm(QWidget):
                 pass
 
     def herunterfahren(self):
+        self.ende = True
         sprich("Tschüss")
         self._sitzung_beenden("logoutAndShutdown", ["systemctl", "poweroff"])
 
     def abmelden(self):
+        self.ende = True
         sprich("Tschüss")
         self._sitzung_beenden("logout", ["loginctl", "terminate-user", self.user])
 
@@ -1200,9 +1301,17 @@ def main():
     except Exception:
         pass
     if args[:1] == ["--auto"] and not aktiv_fuer(user):
-        if kwin_regeln_da():               # Konto hat keinen Startbildschirm (mehr): Regeln weg
+        if kwin_regeln_da() or schreibtisch_gesperrt():   # Konto hat keinen Startbildschirm (mehr)
             kwin_regeln(False)
-            kiosk(False)                   # Ränder und Leiste wieder normal (be4n)
+            kiosk(False)                   # Ränder, Leiste und Schreibtisch wieder normal (be4n)
+        elif os.path.exists(NACHHOLEN):    # Plasma war beim letzten Mal noch gesperrt
+            try:
+                os.remove(NACHHOLEN)
+                subprocess.Popen(["/usr/local/bin/serafino-kinder-leiste.sh", "zurueck"],
+                                 start_new_session=True, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+            except OSError:
+                pass
         return 0
     app = QApplication(sys.argv)
     # bz40: Emoji-Schrift als Ersatzschrift eintragen, sonst zeigt Qt Kästchen
@@ -1256,10 +1365,20 @@ def main():
         c = server.nextPendingConnection()
         if c:
             c.close()
-        win.showFullScreen(); win.raise_(); win.activateWindow(); win.zeige(None)
+        win.vor(); win.zeige(None)
     server.newConnection.connect(nach_vorn)
     win.showFullScreen()
-    return app.exec()
+    rc = app.exec()
+    if not win.ende:
+        # Geschlossen, ohne Abmelden/Herunterfahren: gleich wieder starten. Endet die
+        # Sitzung gerade, wird dieser Neustart mit ihr beendet.
+        try:
+            subprocess.Popen(["sh", "-c", "sleep 2; exec /usr/local/bin/serafino-kinderstart.py --auto"],
+                             start_new_session=True, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
+    return rc
 
 
 if __name__ == "__main__":
