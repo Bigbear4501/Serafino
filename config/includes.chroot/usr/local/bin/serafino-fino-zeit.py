@@ -15,6 +15,12 @@ Jede Stufe nur einmal pro Tag: Merker in ~/.local/state/serafino/fino-zeit-DATUM
 Ohne Zeitbegrenzung (oder ohne Timekpr) passiert nichts. Bei den Hinweisen gibt
 es den Knopf „Mehr Zeit bitte“ (be15).
 
+Sauber abmelden (Dez 2026): Kurz bevor die Bildschirmzeit leer ist (ca. 20 s),
+meldet Fino das Kind selbst über KDE ab – wie der Knopf „Abmelden“. Sonst
+beendet Timekpr die Sitzung hart, und es bleibt ein schwarzer Bildschirm.
+Die Restzeit-Datei ist bis zu einer Minute alt – die vergangene Zeit wird
+abgezogen. Ist die Datei älter als 150 s (Timer steht), wird nichts gemacht.
+
 Bildschirm-Pausen (be16): Nach 30 Minuten (bis 6 Jahre), 40 Minuten (7–9) bzw.
 45 Minuten (ab 10) am Stück erinnert Fino ans Aufstehen. Ist der Bildschirm
 mindestens 5 Minuten gesperrt (oder der Computer im Ruhezustand), zählt das
@@ -41,6 +47,8 @@ SPIEL_STUFEN = [
     (1, "Noch 1 Minute Spielzeit!", "Gleich ist die Spielzeit um. Danach kannst du noch lernen oder malen."),
 ]
 TAKT = 20          # Sekunden zwischen zwei Blicken auf die Restzeit
+TAKT_KURZ = 5      # in den letzten 2 Minuten öfter schauen
+ABMELDEN_BEI = 20  # Sekunden Restzeit: jetzt selbst abmelden
 PAUSE_GENUG = 5 * 60   # so lange gesperrt/aus = Pause gemacht
 PAUSE_TEXT = ("Zeit für eine Pause! 🤸",
               "Steh auf, streck dich und schau mal aus dem Fenster. Trink einen Schluck Wasser – "
@@ -87,6 +95,34 @@ def restzeit(user):
     return uebrig
 
 
+def restzeit_jetzt(user):
+    """Restzeit in Sekunden, um das Alter der Datei verkleinert (None = unbekannt/zu alt)."""
+    s = restzeit(user)
+    if s is None:
+        return None
+    try:
+        alter = time.time() - os.stat(os.path.join(ZEITDIR, user)).st_mtime
+    except OSError:
+        return None
+    if alter < 0 or alter > 150:
+        return None
+    return s - alter
+
+
+def abmelden():
+    """Über KDE abmelden, ohne Rückfrage (wie der Knopf „Abmelden“)."""
+    for cmd in (["qdbus6", "org.kde.Shutdown", "/Shutdown", "org.kde.Shutdown.logout"],
+                ["dbus-send", "--session", "--type=method_call", "--dest=org.kde.Shutdown",
+                 "/Shutdown", "org.kde.Shutdown.logout"]):
+        try:
+            if subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                              timeout=10).returncode == 0:
+                return True
+        except (OSError, subprocess.SubprocessError):
+            continue
+    return False
+
+
 def spielzeit(user):
     """Übrige Spielzeit in Sekunden oder None (keine Spielzeit / unbekannt)."""
     try:
@@ -128,6 +164,7 @@ def main():
     am_stueck = 0.0          # Sekunden Bildschirm am Stück
     gesperrt_seit = None
     letzter = time.monotonic()
+    abgemeldet = False
     while True:
         jetzt = time.monotonic()
         schritt = jetzt - letzter
@@ -181,7 +218,17 @@ def main():
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     except OSError:
                         pass
-        time.sleep(TAKT)
+        # ---- Sauber abmelden kurz vor Zeitende
+        takt = TAKT
+        rest = restzeit_jetzt(user)
+        if rest is not None:
+            if rest <= ABMELDEN_BEI and not abgemeldet:
+                abgemeldet = abmelden()
+            elif rest > ABMELDEN_BEI + 60:
+                abgemeldet = False           # „Mehr Zeit“ bekommen
+            if rest <= 120:
+                takt = TAKT_KURZ
+        time.sleep(takt)
 
 
 if __name__ == "__main__":
