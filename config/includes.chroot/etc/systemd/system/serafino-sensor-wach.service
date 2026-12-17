@@ -1,4 +1,5 @@
 [Unit]
+StartLimitIntervalSec=0
 Description=Serafino: Lage-Sensor wach halten (schnelles Anmelden auf Tablets)
 # Surface & Co.: Ohne angemeldete Sitzung schläft der Lage-Sensor ein. Beim
 # nächsten Anmelden wartete KWin dann 25 s auf ihn (Dez 2026, am Surface Go 2
@@ -15,5 +16,8 @@ Type=simple
 ExecStart=/usr/bin/monitor-sensor
 StandardOutput=null
 Nice=10
-Restart=on-failure
-RestartSec=10
+# monitor-sensor beendet sich beim Hochfahren manchmal von selbst (Exit 0), wenn
+# der Sensor-Dienst noch nicht antwortet (am Surface 17. Dez gesehen: nach 26 s).
+# Darum immer neu starten.
+Restart=always
+RestartSec=15
