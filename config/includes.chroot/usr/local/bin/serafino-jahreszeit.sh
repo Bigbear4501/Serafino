@@ -23,6 +23,24 @@ esac
 ZIEL="$DIR/serafino-$BILD.png"
 [ -f "$ZIEL" ] || exit 0
 
+# Sperrbildschirm (Dez 2026): bekam bisher den lila Plasma-Standard. Gleiches
+# Jahreszeiten-Bild wie der Schreibtisch – außer man hat dort selbst eins gewählt.
+KR=$(command -v kreadconfig6 || command -v kreadconfig5)
+KW=$(command -v kwriteconfig6 || command -v kwriteconfig5)
+if [ -n "$KR" ] && [ -n "$KW" ]; then
+    SPERR=$("$KR" --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
+            --group General --key Image 2>/dev/null | sed 's|^file://||')
+    case "$SPERR" in
+        ""|"$DIR"/wallpaper.png|"$DIR"/serafino-*.png)
+            if [ "$SPERR" != "$ZIEL" ]; then
+                for KEY in Image PreviewImage; do
+                    "$KW" --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
+                          --group General --key "$KEY" "file://$ZIEL" 2>/dev/null
+                done
+            fi ;;
+    esac
+fi
+
 # Plasma muss bereit sein
 for i in $(seq 1 30); do
     dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell \

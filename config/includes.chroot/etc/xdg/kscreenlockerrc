@@ -1,0 +1,5 @@
+# Serafino: Sperrbildschirm mit Fino statt lila Plasma-Standard (Vorgabe für alle).
+# serafino-jahreszeit.sh setzt im Konto das Bild der Jahreszeit.
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/backgrounds/serafino/wallpaper.png
+PreviewImage=file:///usr/share/backgrounds/serafino/wallpaper.png
