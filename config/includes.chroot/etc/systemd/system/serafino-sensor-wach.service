@@ -1,0 +1,19 @@
+[Unit]
+Description=Serafino: Lage-Sensor wach halten (schnelles Anmelden auf Tablets)
+# Surface & Co.: Ohne angemeldete Sitzung schläft der Lage-Sensor ein. Beim
+# nächsten Anmelden wartete KWin dann 25 s auf ihn (Dez 2026, am Surface Go 2
+# gemessen: Anmelden ~30 s statt ~6 s). Dieser Dienst hält den Sensor dauerhaft
+# wach. Gestartet wird er nur zusammen mit iio-sensor-proxy, also nur auf
+# Geräten, die überhaupt einen Lage-Sensor haben.
+After=iio-sensor-proxy.service
+PartOf=iio-sensor-proxy.service
+ConditionPathExists=/usr/bin/monitor-sensor
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/monitor-sensor
+StandardOutput=null
+Nice=10
+Restart=on-failure
+RestartSec=10

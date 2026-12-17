@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Thu, 17 Dec 2026 06:05:54 +0000
+Date: Thu, 17 Dec 2026 06:43:40 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- bcacc39fd94d8ae052b2264ff796d67b             1832 Packages
- 36000806d6b8e8adf3281e52b7f23cc3             1075 Packages.gz
+ ba7b0ac10daf2bec5dcc637fed2c5086             1832 Packages
+ 4cd49d367fa724f4ca3e08fdb6463d6e             1075 Packages.gz
 SHA1:
- 94c3cb79e5b386f6c332dbff82d503d401722c72             1832 Packages
- e53fb4e00453bc09455c3542c16e8d15fcabebb9             1075 Packages.gz
+ 5b7787aaea54dcb75e5f15f34b3f7f3e1898603c             1832 Packages
+ 62398a644d61c7291815f54c3ed99077e2ddc61f             1075 Packages.gz
 SHA256:
- a24c3f0a460b1d20a4e0976ef9fb4e45b340843c59cd4fa5c703e6339fd19362             1832 Packages
- 8fc6a92c71975bd60ca2eda611f84994986324174be3dbe48825591f81a7a55f             1075 Packages.gz
+ 58d20c5bca2e64254b5aa6ad63af71f515501d7006f0d9650d9c4334958746f0             1832 Packages
+ 80d9c3a1d93c412366ce0dbba121c367b1e4fc8c93853c30036275b6ba379442             1075 Packages.gz
 SHA512:
- 5ffb0a1f301d3651bff166bb4712601f67f431e35a213f2026cf54163b5ad3f485f1c9589aac490d65287dfcabea0881d5e00a6e1e625fdbd1127415fa16e181             1832 Packages
- 4293e554fcacfc05cb077f84a5df6440d423dc64bb329fe45891e29e9fc60ae1993128a34d1e41ed9d5812840e78e921611c43988c0a72209d1b15bf5d7bd62b             1075 Packages.gz
+ ccdcf9678db6c42a8c2a429750d53f072a580bde11167202f1090707b36399e49b42e5d7f10d7ea3eee329b4ecba2cc442cd1993ee0ed3bcbdbce43c9ca00f0d             1832 Packages
+ a5256dd439920f711f20f22c56b69c54b78682181f416d8076f407f64bcab76b27d0b1685b5a43ac7506763eadb429bd5f09ddfa1f89e3af2bb4995e87fceb5a             1075 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCayN7wgAKCRATyIM5NWnL
-KS+8AP9PjHejUTdRmA+I6BpW5RM7uNQTPObT30G3Ux+ODmxYCQEAzhnLv3Kbgn5S
-VNZrA6jch4940cbnnEOpDu7VJGuJ9gg=
-=arJ0
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCayOEnAAKCRATyIM5NWnL
+KUjbAQD4D/DsmB27xtQFTxgdDkTfX8Ddzy6YyyzUwNyNuV9J2AEAxCm6GHduIIBV
+LdINtMBQ8v0PxJ0f9lDrxt/BhjSadgs=
+=REg7
 -----END PGP SIGNATURE-----

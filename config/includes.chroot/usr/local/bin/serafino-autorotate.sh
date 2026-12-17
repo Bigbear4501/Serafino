@@ -5,6 +5,10 @@
 # ohne Sensor beendet sich das Skript sofort.
 
 command -v monitor-sensor >/dev/null || exit 0
+# Unter Wayland dreht KWin selbst (xrandr/xinput wirken dort nicht). Das Skript
+# hielt nur unnötig den Sensor fest – nur noch für X11-Sitzungen.
+[ "${XDG_SESSION_TYPE:-}" = wayland ] && exit 0
+[ -n "${WAYLAND_DISPLAY:-}" ] && exit 0
 sleep 5   # Sensor-Dienst erst hochfahren lassen
 
 OUT=$(xrandr --query | awk '/ connected primary| connected [0-9]/ {print $1; exit}')
