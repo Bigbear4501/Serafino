@@ -48,7 +48,7 @@ fi
 if [ "$GA" = an ]; then
     [ -f "$GAMING" ] && { hinweis "Gaming ist schon eingeschaltet."; exit 0; }
     # Noch nicht auf echter Hardware getestet: nur mit eingeschaltetem Test-Bereich.
-    [ -f /etc/apt/sources.list.d/serafino-test.sources ] || \
+    [ -f /etc/apt/sources.list.d/serafino-test.sources ] || [ -f /usr/share/serafino/freigabe-1.1 ] || \
         fehler "Gaming gibt es im Moment nur zum Mittesten (sudo serafino-testversionen an)."
     # gp5: Sicherung ist Pflicht. Klappt sie nicht, wird nichts installiert.
     schritt "Sicherung des Systems anlegen (Pflicht, kann einige Minuten dauern) …"

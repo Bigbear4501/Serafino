@@ -13,6 +13,7 @@ Ersatz: Fehlt PyQt6, startet die alte GTK-Fassung (serafino-store-gtk.py).
 """
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -109,6 +110,34 @@ def pick_source(app):
     if app.get("flatpak"):
         return "flatpak"
     return None
+
+
+# 1.1-Schalter: Neues aus 1.1 ist erst sichtbar, wenn 1.1 freigegeben ist
+# (Datei FREI_11 kommt mit dem 1.1-Paket) oder der Test-Bereich an ist.
+FREI_11 = "/usr/share/serafino/freigabe-1.1"
+NEU_11 = (os.path.exists(FREI_11)
+          or os.path.exists("/etc/apt/sources.list.d/serafino-test.sources"))
+
+
+def beschreibung(app):
+    """Beschreibung für das 1.1-Layout: eigener Text ("text"), sonst "summary" ohne
+    Alters-Zusätze – das Alter steht jetzt im Schild."""
+    t = app.get("text") or app["summary"]
+    t = re.sub(r"\s*–\s*nur für Eltern(?=, ohne Kinderschutz$)", "", t)
+    t = re.sub(r"\s*–\s*nur für Eltern$", "", t)
+    t = re.sub(r"\s*\(für Eltern\)$", "", t)
+    t = t.replace(", ohne Kinderschutz", " – ohne Kinderschutz")
+    return t.replace("E-Mail-Programm (für Eltern und Ältere)", "E-Mail-Programm")
+
+
+def alter_text(app):
+    """Text fürs Altersschild im Store (gp20)."""
+    a = app.get("min_age", 0) or 0
+    if a >= 99:
+        return "Nur für Eltern"
+    if a <= 0:
+        return "Für alle"
+    return "Ab %d Jahren" % a
 
 
 def mitglieder(app):
@@ -301,21 +330,54 @@ class Store(QMainWindow):
         icon.setFixedSize(52, 52)
         h.addWidget(icon)
 
-        v = QVBoxLayout()
-        v.setSpacing(2)
-        name = QLabel(app["name"])
-        f = name.font(); f.setBold(True); name.setFont(f)
-        quelle = {"apt": "Debian-Paket", "flatpak": "Flatpak",
-                  "bundle": "mehrere Programme auf einmal"}[app["_src"]]
-        if app.get("min_age", 0) >= 99:
-            quelle += "  ·  nur für Erwachsene"
-        elif app.get("min_age"):
-            quelle += "  ·  ab %d Jahren" % app["min_age"]
-        sub = QLabel("%s  ·  %s" % (app["summary"], quelle))
-        sub.setWordWrap(True)
-        sub.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        v.addWidget(name)
-        v.addWidget(sub)
+        if NEU_11:   # gp20: Altersschild und verständliche Beschreibung (kommt mit 1.1)
+            v = QVBoxLayout()
+            v.setSpacing(3)
+            # Zeile 1: Name und Altersschild (gp20). Bewusst ohne Ampelfarben – alle
+            # Schilder sehen gleich aus, nur der Text unterscheidet sich.
+            kopf = QHBoxLayout()
+            kopf.setSpacing(8)
+            name = QLabel(app["name"])
+            f = name.font(); f.setBold(True); name.setFont(f)
+            kopf.addWidget(name)
+            schild = QLabel(alter_text(app))
+            schild.setStyleSheet("QLabel { border: 1px solid palette(mid); border-radius: 9px;"
+                                 " padding: 1px 9px; background: palette(alternate-base); }")
+            schild.setToolTip("Ab diesem Alter können Kinder das Programm starten."
+                              if 0 < app.get("min_age", 0) < 99 else
+                              "Kinderkonten sehen und starten dieses Programm nicht."
+                              if app.get("min_age", 0) >= 99 else
+                              "Alle Kinder können das Programm starten.")
+            kopf.addWidget(schild)
+            kopf.addStretch(1)
+            v.addLayout(kopf)
+            # Zeile 2: was das Programm macht
+            sub = QLabel(beschreibung(app))
+            sub.setWordWrap(True)
+            sub.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+            v.addWidget(sub)
+            # Zeile 3 (klein, grau): woher es kommt
+            quelle = QLabel({"apt": "Debian-Paket", "flatpak": "Flatpak",
+                             "bundle": "mehrere Programme auf einmal"}[app["_src"]])
+            fq = quelle.font(); fq.setPointSizeF(fq.pointSizeF() * 0.85); quelle.setFont(fq)
+            quelle.setStyleSheet("color: palette(placeholder-text);")
+            v.addWidget(quelle)
+        else:        # bisherige Zeile (1.0)
+            v = QVBoxLayout()
+            v.setSpacing(2)
+            name = QLabel(app["name"])
+            f = name.font(); f.setBold(True); name.setFont(f)
+            quelle = {"apt": "Debian-Paket", "flatpak": "Flatpak",
+                      "bundle": "mehrere Programme auf einmal"}[app["_src"]]
+            if app.get("min_age", 0) >= 99:
+                quelle += "  ·  nur für Erwachsene"
+            elif app.get("min_age"):
+                quelle += "  ·  ab %d Jahren" % app["min_age"]
+            sub = QLabel("%s  ·  %s" % (app["summary"], quelle))
+            sub.setWordWrap(True)
+            sub.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+            v.addWidget(name)
+            v.addWidget(sub)
         h.addLayout(v, 1)
 
         if app["_src"] == "bundle" and is_installed(app):

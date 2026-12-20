@@ -31,6 +31,7 @@ GAMING = "/var/lib/serafino/gaming-an"
 # mit eingeschaltetem Test-Bereich (sudo serafino-testversionen an) – oder wenn
 # Gaming schon an ist. Nach dem Test auf dem Nvidia-Laptop wieder entfernen.
 TEST_QUELLE = "/etc/apt/sources.list.d/serafino-test.sources"
+FREI_11 = "/usr/share/serafino/freigabe-1.1"   # kommt mit dem 1.1-Paket – dann für alle
 
 
 def gaming_an():
@@ -432,7 +433,7 @@ class Fenster(QMainWindow):
 
         # --- Gaming (gp1) – vorerst nur für Tester ---
         seit = gaming_an()
-        if seit or os.path.exists(TEST_QUELLE):
+        if seit or os.path.exists(TEST_QUELLE) or os.path.exists(FREI_11):
             self.gaming_bereich(seit, geraete)
 
         # --- Secure Boot ---

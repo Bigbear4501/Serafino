@@ -27,7 +27,8 @@
   "apt": "filezilla",
   "flatpak": null,
   "cmd": "filezilla",
-  "min_age": 14
+  "min_age": 14,
+  "text": "Dateien auf eine Webseite oder einen Server hochladen"
  },
  {
   "category": "Büro",
@@ -37,7 +38,8 @@
   "apt": "scribus",
   "flatpak": null,
   "cmd": "scribus",
-  "min_age": 12
+  "min_age": 12,
+  "text": "Zeitungen, Flyer und Plakate gestalten"
  },
  {
   "category": "Grafik",
@@ -127,7 +129,8 @@
   "apt": "geany",
   "flatpak": null,
   "cmd": "geany",
-  "min_age": 10
+  "min_age": 10,
+  "text": "Einfaches Programm zum Programmieren"
  },
  {
   "category": "Programmieren",
@@ -137,7 +140,8 @@
   "apt": "thonny",
   "flatpak": "org.thonny.Thonny",
   "cmd": "thonny",
-  "min_age": 8
+  "min_age": 8,
+  "text": "Python programmieren lernen"
  },
  {
   "category": "Programmieren",
@@ -157,7 +161,8 @@
   "apt": "bleachbit",
   "flatpak": null,
   "cmd": "bleachbit",
-  "min_age": 99
+  "min_age": 99,
+  "text": "Unnötige Dateien löschen und Platz schaffen"
  },
  {
   "category": "Spiele",
@@ -177,7 +182,8 @@
   "apt": "steam-devices",
   "flatpak": null,
   "cmd": null,
-  "min_age": 14
+  "min_age": 14,
+  "text": "Damit Spiele-Controller in Steam funktionieren (USB und Bluetooth)"
  },
  {
   "category": "Spiele",
@@ -226,7 +232,8 @@
   "apt": "winetricks",
   "flatpak": null,
   "cmd": "winetricks",
-  "min_age": 99
+  "min_age": 99,
+  "text": "Zusatzteile für Wine einrichten"
  },
  {
   "category": "Dienstprogramme",
@@ -236,7 +243,8 @@
   "apt": "gnome-boxes",
   "flatpak": null,
   "cmd": "gnome-boxes",
-  "min_age": 99
+  "min_age": 99,
+  "text": "Andere Betriebssysteme in einem Fenster ausprobieren"
  },
  {
   "category": "Dienstprogramme",
@@ -296,7 +304,8 @@
   "apt": null,
   "flatpak": "com.discordapp.Discord",
   "cmd": "/var/lib/flatpak/exports/bin/com.discordapp.Discord",
-  "min_age": 14
+  "min_age": 14,
+  "text": "Chatten und mit anderen sprechen"
  },
  {
   "category": "Internet",
@@ -316,7 +325,8 @@
   "apt": null,
   "flatpak": "io.freetubeapp.FreeTube",
   "cmd": "/var/lib/flatpak/exports/bin/io.freetubeapp.FreeTube",
-  "min_age": 14
+  "min_age": 14,
+  "text": "YouTube ohne Werbung – Achtung: nicht vom Kinderschutz gefiltert"
  },
  {
   "category": "Internet",
@@ -566,7 +576,8 @@
   "apt": "mu-editor",
   "flatpak": null,
   "cmd": "mu-editor",
-  "min_age": 10
+  "min_age": 10,
+  "text": "Python programmieren lernen"
  },
  {
   "category": "Spiele",
@@ -1329,7 +1340,8 @@
   "apt": null,
   "flatpak": "com.vysp3r.ProtonPlus",
   "cmd": "/var/lib/flatpak/exports/bin/com.vysp3r.ProtonPlus",
-  "min_age": 14
+  "min_age": 14,
+  "text": "Bessere Unterstützung für Windows-Spiele in Steam und Lutris"
  },
  {
   "category": "Spiele",
@@ -1588,7 +1600,8 @@
   "apt": null,
   "flatpak": "com.vscodium.codium",
   "cmd": "/var/lib/flatpak/exports/bin/com.vscodium.codium",
-  "min_age": 12
+  "min_age": 12,
+  "text": "Programm zum Programmieren"
  },
  {
   "category": "Programmieren",
@@ -1598,7 +1611,8 @@
   "apt": null,
   "flatpak": "org.godotengine.Godot",
   "cmd": "/var/lib/flatpak/exports/bin/org.godotengine.Godot",
-  "min_age": 14
+  "min_age": 14,
+  "text": "Eigene 2D- und 3D-Spiele bauen"
  },
  {
   "category": "Programmieren",
@@ -1608,7 +1622,8 @@
   "apt": null,
   "flatpak": "cc.arduino.IDE2",
   "cmd": "/var/lib/flatpak/exports/bin/cc.arduino.IDE2",
-  "min_age": 10
+  "min_age": 10,
+  "text": "Kleine Elektronik-Bastelcomputer (Arduino) programmieren"
  },
  {
   "category": "Büro",
@@ -1655,7 +1670,8 @@
    "/usr/bin/calligrastage",
    "/usr/bin/karbon",
    "/usr/bin/calligra"
-  ]
+  ],
+  "text": "Texte, Tabellen und Präsentationen"
  },
  {
   "category": "Büro",
@@ -1675,7 +1691,8 @@
   "apt": "gnumeric",
   "flatpak": null,
   "cmd": "gnumeric",
-  "min_age": 10
+  "min_age": 10,
+  "text": "Tabellen und Rechnen (wie Excel)"
  },
  {
   "category": "Büro",
@@ -1715,7 +1732,8 @@
   "apt": "partitionmanager",
   "flatpak": null,
   "cmd": "partitionmanager",
-  "min_age": 99
+  "min_age": 99,
+  "text": "Festplatten aufteilen (Partitionen)"
  },
  {
   "category": "Dienstprogramme",
@@ -1735,7 +1753,8 @@
   "apt": null,
   "flatpak": "com.github.tchx84.Flatseal",
   "cmd": "/var/lib/flatpak/exports/bin/com.github.tchx84.Flatseal",
-  "min_age": 99
+  "min_age": 99,
+  "text": "Einstellen, worauf Flatpak-Programme zugreifen dürfen"
  },
  {
   "category": "Dienstprogramme",
@@ -1825,6 +1844,7 @@
   "apt": null,
   "flatpak": "com.visualstudio.code",
   "cmd": "/var/lib/flatpak/exports/bin/com.visualstudio.code",
-  "min_age": 14
+  "min_age": 14,
+  "text": "Programm zum Programmieren von Microsoft (nicht frei, inoffizielles Flatpak)"
  }
 ]
