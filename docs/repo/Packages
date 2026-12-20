@@ -1,23 +1,23 @@
 Package: pingulinux-system
 Architecture: all
-Version: 0.3.202612200243
+Version: 0.3.202612200247
 Priority: optional
 Section: oldlibs
 Maintainer: Serafino <noreply@serafino.invalid>
-Depends: serafino-tools (>= 0.3.202612200243)
-Filename: ./pingulinux-system_0.3.202612200243_all.deb
-Size: 840
-MD5sum: 2b4ed40d22be439718a559dac0d209e2
-SHA1: ebff60ca4146e84d3200aa47d0ce2ec35c05cef6
-SHA256: 64b8ec993e1628d6355b1e5363424a192e7f4cc7b7566ce2425642199e65ebdb
-SHA512: 337f874bfe5adf054e5dcbf9b2b8fdb2e7835b9f67d300d7ab0cfac04e3c66432bc420441a588630bb4623c0a7e1ef75f747b10da8274d79529da563a4bea195
+Depends: serafino-tools (>= 0.3.202612200247)
+Filename: ./pingulinux-system_0.3.202612200247_all.deb
+Size: 836
+MD5sum: e6db2cf58c4a974c261fea36c32a44a9
+SHA1: 92fa8066e61b5b6378138e5e2b45c2cba80f5ef4
+SHA256: c1657cd69db15274b6443702dad124924e3e458f434370d8ca5d2ecb8bef18aa
+SHA512: 422e45da54243af8da9eadce238d2100be3e4dd0f012272b9426435adf506afb089abdd4a3f6fafee0506cc7afa1328a0d53e8ffa5366c89ad09faf5c2c5cdd2
 Description: Übergangspaket – heißt jetzt serafino-tools
  Dieses leere Paket sorgt nur dafür, dass ältere Rechner beim Update
  serafino-tools bekommen. Es kann danach entfernt werden.
 
 Package: serafino-tools
 Architecture: all
-Version: 0.3.202612200243
+Version: 0.3.202612200247
 Priority: optional
 Protected: yes
 Section: admin
@@ -26,12 +26,12 @@ Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-col
  sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
 Breaks: pingulinux-system (<< 0.3~)
 Replaces: pingulinux-system (<< 0.3~)
-Filename: ./serafino-tools_0.3.202612200243_all.deb
-Size: 1425496
-MD5sum: 229f62117404394d3fa5680ead861b49
-SHA1: f3266f24dee83de0ce5652c6a21665f013301876
-SHA256: a8fe8c3cb031e62fee579e251ad5b4e6b85120a4790e234552f6d40474b07c5f
-SHA512: c1d14bd2746f5494c5fa0f226e2a58190ec307f5272a93d69cab8dc5b22c6b061ab5b889951470c4dd85d1720eb26602beaba59465ccf040d01a8ea21396d6c4
+Filename: ./serafino-tools_0.3.202612200247_all.deb
+Size: 1426104
+MD5sum: 661d2339eddf50c063eb3096f9b45bcb
+SHA1: 9d2f27b206e3ec2244b1001786c51e3142ba335f
+SHA256: 6a754eba06c8062bf6f399061ddfb59d1dc72d16e660411afe9be17a9d9459d8
+SHA512: 4ce08b6640e4d12d1036a1eb986bc1303848b8ca3d26b6d56d81aeedd659a5a326f38a999bd189f2c26fe67a90d5e7eaea748c97c7137bbe88e586b30ea5b17b
 Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
  Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
  Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.

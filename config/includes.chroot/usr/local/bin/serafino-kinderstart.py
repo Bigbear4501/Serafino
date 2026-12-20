@@ -530,6 +530,65 @@ def kwin_regeln(an, x=24, y=600):
     _kwin_schreiben(c)
 
 
+# ---- KWin-Skripte (Dez 2026) ----
+# Unter Wayland erfährt ein Programm NICHT, ob KWin sein Fenster minimiert hat,
+# und darf sich auch nicht selbst nach vorn holen. Das kann nur KWin selbst –
+# deshalb ein kleines KWin-Skript, über D-Bus geladen, gestartet, entladen.
+KS_TITEL = "Mein Startbildschirm"
+KWIN_VOR = """
+workspace.showingDesktop = false;
+for (const w of workspace.windowList()) {
+    if (w.resourceClass == "serafino-kinderstart" && w.caption.indexOf("%s") == 0) {
+        w.minimized = false;
+        workspace.activeWindow = w;
+    }
+}
+""" % KS_TITEL
+# Wächter: nur zurückholen, wenn der Startbildschirm minimiert ist und KEIN
+# anderes Programm-Fenster sichtbar ist (Kind spielt gerade -> nichts tun).
+KWIN_WACHE = """
+let ks = null, andere = false;
+for (const w of workspace.windowList()) {
+    if (w.resourceClass == "serafino-kinderstart") {
+        if (w.caption.indexOf("%s") == 0) ks = w;
+        continue;
+    }
+    if (w.normalWindow && !w.minimized) andere = true;
+}
+// „Arbeitsfläche anzeigen“ versteckt alle Fenster, ohne sie zu minimieren – das
+// brauchen die Kleinen nie, also immer gleich zurücknehmen (18. Dez: Brianna kam
+// auf die Arbeitsfläche, das Symbol half nicht).
+if (workspace.showingDesktop) workspace.showingDesktop = false;
+if (ks && ks.minimized && !andere) {
+    ks.minimized = false;
+    workspace.activeWindow = ks;
+}
+""" % KS_TITEL
+
+
+def kwin_skript(js, name):
+    """KWin-Skript einmal ausführen. True, wenn KWin es angenommen hat."""
+    d = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+    pfad = os.path.join(d, "serafino-%s.js" % name)
+    plugin = "serafino-%s" % name
+    def ruf(methode, *args):
+        cmd = ["dbus-send", "--session", "--print-reply", "--type=method_call",
+               "--dest=org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting." + methode] + list(args)
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+    try:
+        with open(pfad, "w", encoding="utf-8") as f:
+            f.write(js)
+        ruf("unloadScript", "string:" + plugin)
+        r = ruf("loadScript", "string:" + pfad, "string:" + plugin)
+        if r.returncode != 0:
+            return False
+        ruf("start")
+        ruf("unloadScript", "string:" + plugin)
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def _kwin_schreiben_nur_neu_laden():
     try:
         subprocess.run(["dbus-send", "--session", "--type=method_call", "--dest=org.kde.KWin",
@@ -904,17 +963,28 @@ class Startbildschirm(QWidget):
             if laeuft_schon(self.fremd):
                 return
             self.fremd = None
-        if self.isMinimized() or not self.isVisible():
+        if not self.isVisible():
+            self.knopf.hide()
+            self.vor()
+            self.zeige(None)
+            return
+        # Unter Wayland weiß Qt nicht, ob KWin das Fenster minimiert hat – KWin
+        # fragen: minimiert und kein anderes Fenster offen -> zurückholen.
+        if not kwin_skript(KWIN_WACHE, "wache") and self.isMinimized():
             self.knopf.hide()
             self.vor()
             self.zeige(None)
 
     def vor(self):
-        """Startbildschirm nach vorn. Unter Wayland darf ein Programm sein eigenes
-        minimiertes Fenster nicht selbst zurückholen – deshalb Fenster einmal
-        schließen und neu zeigen (ist dann ein neues, nicht minimiertes Fenster)."""
-        if self.isMinimized() or not self.isVisible():
-            self.hide()
+        """Startbildschirm nach vorn. Unter Wayland darf ein Programm sich nicht
+        selbst nach vorn holen – das macht ein KWin-Skript. Klappt das nicht:
+        Fenster einmal schließen und neu zeigen (dann ist es ein neues Fenster)."""
+        if not self.isVisible():
+            self.showFullScreen()
+        if kwin_skript(KWIN_VOR, "vor"):
+            self.showFullScreen()
+            return
+        self.hide()
         self.showFullScreen(); self.raise_(); self.activateWindow()
 
     def knopf_pruefen(self):

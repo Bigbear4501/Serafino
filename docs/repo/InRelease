@@ -1,26 +1,26 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Sun, 20 Dec 2026 01:44:10 +0000
+Date: Sun, 20 Dec 2026 01:47:38 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 46411ba9e149439dde10183374750368             1832 Packages
- cbc26664b03eccafe773791f95482b7e             1070 Packages.gz
+ 17fb15da50cb95a4487b873321472d96             1832 Packages
+ f6fdbdb7feac02fd9645643012659a54             1068 Packages.gz
 SHA1:
- e6d3372e98477b84ac1530a45b25bfd0f0e86cdb             1832 Packages
- 440a33345b6702125bc7a341a7350308207e5bf0             1070 Packages.gz
+ 1b1461bc8133e6025c17f5d4c6e2ec2fd9401d2c             1832 Packages
+ eef1e60a9ef0bae07a805e195721dae5ff26b2f1             1068 Packages.gz
 SHA256:
- f8b7777ed03e16cc5ebcc979de0db19b9d78a0defe4b32217dcf1979ac6194a3             1832 Packages
- 73680ad61ef1f89afd72b125995888277854f06fc5488167bf125c9868c94bec             1070 Packages.gz
+ 19e3118602ecf7c27415add5f672bd2923a1dcd32498fccb8916f583350616c3             1832 Packages
+ 53a39d880c2144603f20d48b448aa7f719764fd922af5f5b36d8cd0171aa1816             1068 Packages.gz
 SHA512:
- 940db7bf8821d27d616c9c12435c3ea0479bd27a451cbd90218f39ebccb333b178799f62de0cc13325263c3a1b1ed0cd9e00c0b005fcaa4d4f3c26d3441f6c7b             1832 Packages
- b8ca16666393a55d572e7f504d2950b1bf66ed38fd3db69619abfae1cb4a29975ebae5d91756ac1ec8c1bac743bab50c255703538020ca7472b8554917e1daa8             1070 Packages.gz
+ 2bfbd3de1318121a3a48eadab4858a0a57e4149a445c832bac5e9dbbd402c2164d32346bbb84cbb86965b9cffc629ad22a6e39329e1423e05251d5546a57c1ed             1832 Packages
+ c99e32d191bc9fe20cacf7508c660d59ff25cfead3c9412faae17495453dcd26d1cdb9428abddff54aeedb53a5abaaeef39d4048ed0d6b4afc75d881647ac60c             1068 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaycy6gAKCRATyIM5NWnL
-KfiVAQCAW/doBD7ynsnJfHGsqTGPH7zh6z6ZR1x9FkaIoDJH4wD+LMxpcHhFSAMk
-rRUDCXNPb/GpPK/CT2idy9mQtUy++gI=
-=k8T7
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCayczugAKCRATyIM5NWnL
+KaAhAP473w8DGLiaZIJKE1XYL9YkeFGVE9OUlr2w3bBvO/d/uAEA7rtHDJ0WBlpA
++7qlcQ8UfZFnDQWB/6vzft/mEW6jLAg=
+=X8Ka
 -----END PGP SIGNATURE-----
