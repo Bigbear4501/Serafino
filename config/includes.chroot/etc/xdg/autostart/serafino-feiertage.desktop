@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Feiertage mit Fino
+Exec=sh -c "sleep 6; exec /usr/local/bin/serafino-feiertage.py --auto"
+NoDisplay=true
+X-KDE-autostart-phase=2

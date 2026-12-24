@@ -41,6 +41,7 @@ import re
 import shlex
 import shutil
 import signal
+import math
 import subprocess
 import sys
 
@@ -785,6 +786,97 @@ class Kachel(QToolButton):
             self.laut.move(self.width() - self.laut.width() - 14, 14)
 
 
+# ---------------------------------------------------------------- Fino läuft
+class FinoLauf(QWidget):
+    """Kleine Überraschung: Fino oben links antippen – er läuft unten über den
+    Bildschirm, stolpert, fällt hin, steht auf, winkt und läuft weiter.
+    Liegt über allem, fängt aber keine Fingertipper ab."""
+    # (Phase, Dauer in ms)
+    ABLAUF = [("laufen", 2300), ("fallen", 450), ("liegen", 700), ("aufstehen", 550),
+              ("winken", 1700), ("weiter", 2300)]
+
+    def __init__(self, parent, fertig):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.fertig = fertig
+        self.setGeometry(parent.rect())
+        h = max(120, int(parent.height() * 0.24))
+        self.bild = QPixmap(LOGO).scaledToHeight(h, Qt.TransformationMode.SmoothTransformation)
+        self.t = 0
+        self.gesagt = set()
+        self.uhr = QTimer(self); self.uhr.timeout.connect(self.tick); self.uhr.start(30)
+        self.raise_(); self.show()
+
+    def phase(self):
+        t = self.t
+        for name, dauer in self.ABLAUF:
+            if t < dauer:
+                return name, t / dauer
+            t -= dauer
+        return None, 1.0
+
+    def tick(self):
+        self.t += 30
+        name, _ = self.phase()
+        if name is None:
+            self.uhr.stop(); self.hide(); self.deleteLater(); self.fertig()
+            return
+        if name == "fallen" and "hoppla" not in self.gesagt:
+            self.gesagt.add("hoppla"); sprich("Hoppla!")
+        if name == "winken" and "hallo" not in self.gesagt:
+            self.gesagt.add("hallo"); sprich("Hallo! Alles gut!")
+        self.update()
+
+    def paintEvent(self, e):
+        name, f = self.phase()
+        if name is None or self.bild.isNull():
+            return
+        W, H = self.width(), self.height()
+        bw, bh = self.bild.width(), self.bild.height()
+        mitte = W * 0.45
+        boden = H - 24
+        x, winkel, hopsen, blase = mitte, 0.0, 0.0, False
+        if name == "laufen":
+            x = -bw + (mitte + bw) * f
+            schritt = math.sin(self.t / 90.0)
+            winkel, hopsen = 7 * schritt, abs(schritt) * 10
+        elif name == "fallen":
+            winkel = 85 * (f * f)                      # kippt immer schneller nach vorn
+        elif name == "liegen":
+            winkel = 85 + 3 * math.sin(self.t / 60.0)  # zappelt ein bisschen
+        elif name == "aufstehen":
+            winkel = 85 * (1 - f) ** 2
+            hopsen = 18 * math.sin(math.pi * f)
+        elif name == "winken":
+            winkel = 12 * math.sin(self.t / 70.0)
+            blase = True
+        elif name == "weiter":
+            x = mitte + (W + bw - mitte) * f
+            schritt = math.sin(self.t / 90.0)
+            winkel, hopsen = 7 * schritt, abs(schritt) * 10
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        p.save()
+        # Beim Kippen anheben, damit Fino AUF dem Boden liegt und nicht darin versinkt
+        heben = (bw / 2) * abs(math.sin(math.radians(winkel)))
+        p.translate(x, boden - hopsen - heben)       # Drehpunkt: zwischen den Füßen
+        p.rotate(winkel)
+        p.drawPixmap(int(-bw / 2), -bh, self.bild)
+        p.restore()
+        if blase:
+            text = "Hallo! 👋"
+            fo = p.font(); fo.setPixelSize(max(28, bh // 6)); fo.setBold(True); p.setFont(fo)
+            tw = p.fontMetrics().horizontalAdvance(text) + 40
+            th = p.fontMetrics().height() + 24
+            r = QRectF(x + bw * 0.25, boden - bh - th * 0.6, tw, th)
+            p.setPen(QPen(QColor("#1f3557"), 3)); p.setBrush(QColor("#ffffff"))
+            p.drawRoundedRect(r, 20, 20)
+            p.drawText(r, Qt.AlignmentFlag.AlignCenter, text)
+        p.end()
+
+
 # ---------------------------------------------------------------- Startbildschirm
 class Startbildschirm(QWidget):
     def __init__(self, user):
@@ -802,6 +894,10 @@ class Startbildschirm(QWidget):
         oben = QHBoxLayout()
         if os.path.exists(LOGO):
             logo = QLabel(); logo.setPixmap(QIcon(LOGO).pixmap(92, 92)); oben.addWidget(logo)
+            # Überraschung: Fino antippen -> er läuft los (nicht in Handbuch/Release Notes)
+            self.lauf = None
+            logo.setCursor(Qt.CursorShape.PointingHandCursor)
+            logo.mousePressEvent = lambda e: self.fino_lauf()
         self.titel = QLabel()
         f = self.titel.font(); f.setPixelSize(46); f.setBold(True); self.titel.setFont(f)
         self.titel.setStyleSheet("color:#1f3557")
@@ -974,6 +1070,13 @@ class Startbildschirm(QWidget):
             self.knopf.hide()
             self.vor()
             self.zeige(None)
+
+    def fino_lauf(self):
+        if self.lauf is not None:
+            return
+        def fertig():
+            self.lauf = None
+        self.lauf = FinoLauf(self, fertig)
 
     def vor(self):
         """Startbildschirm nach vorn. Unter Wayland darf ein Programm sich nicht
