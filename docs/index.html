@@ -135,6 +135,27 @@ section.block{padding-block:72px}
 .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.95rem;margin:0}
 .spec dt{font-weight:700}
 .spec dd{margin:0;color:var(--soft)}
+
+/* Supportzeiten */
+.sup-wrap{overflow-x:auto}
+.sup{width:100%;border-collapse:collapse;font-size:.95rem}
+.sup th,.sup td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.sup th{font-family:var(--font-display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.sup tr:last-child td{border-bottom:none}
+.sup td:first-child{font-weight:700;white-space:nowrap}
+.sup .sup-note{display:block;color:var(--soft);font-size:.88rem;margin-top:4px}
+@media (max-width:640px){
+  .sup thead{display:none}
+  .sup,.sup tbody,.sup tr,.sup td{display:block;width:100%}
+  .sup tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .sup tr:last-child{border-bottom:none}
+  .sup td{border:none;padding:2px 0}
+  .sup td:first-child{font-size:1.05rem}
+  .sup td:nth-child(2){color:var(--soft);font-size:.9rem}
+  .sup td:nth-child(4){margin-top:6px}
+}
+.sup .tag{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.sup .tag.now{background:var(--halo);border-color:var(--halo);color:#1b2433}
 .dl .btn.gold{align-self:flex-start}
 .hint{font-size:.92rem;color:var(--soft);background:var(--halo-soft);border-radius:12px;padding:10px 14px}
 
@@ -198,6 +219,7 @@ footer .muted{opacity:.65}
       <a href="#einblicke">Einblicke</a>
       <a href="#datenschutz-kurz">Datenschutz</a>
       <a href="#download">Download</a>
+      <a href="#support">Supportzeiten</a>
       <a href="#fragen">Fragen</a>
     </nav>
   </div>
@@ -445,6 +467,29 @@ footer .muted{opacity:.65}
           </dl>
           <a href="https://github.com/Bigbear4501/Serafino">Quellcode auf GitHub ansehen</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Supportzeiten</p>
+        <h2>Wie lange Serafino Updates bekommt.</h2>
+        <p>Serafino holt sich Updates automatisch. Neue Funktionen gibt es nur mit neuen Versionen, dazwischen nur Fehlerkorrekturen.</p>
+      </div>
+      <div class="card sup-wrap">
+        <table class="sup">
+          <thead><tr><th>Version</th><th>Grundlage</th><th>Updates</th><th>Stand</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Serafino 1</td>
+              <td>Debian 13 „Trixie“</td>
+              <td>Bis ein halbes Jahr nach dem Erscheinen von Serafino 2.<span class="sup-note">1.1, 1.2 … sind keine eigenen Versionen zum Herunterladen, sondern kommen als Update zu allen.</span></td>
+              <td><span class="tag now">aktuell</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
