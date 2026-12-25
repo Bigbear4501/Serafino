@@ -146,15 +146,17 @@ Bitte öffne ein [Issue](../../issues) (bei Unsicherheit gern erst in den [Disku
 
 Serafino wird mit [live-build](https://wiki.debian.org/DebianLive) unter Debian 13 gebaut. Dieses Repository enthält die Konfiguration (`config/`) und das Bau-Skript (`rebuild.sh`).
 
+**Du brauchst:** Debian 13 (auch in einer virtuellen Maschine), **mindestens 30 GB freien Speicherplatz** – der Bau legt zwischendurch Pakete, das ganze System und die ISO gleichzeitig ab – und Internet für rund 3 GB Download. Dein Benutzer muss `sudo` benutzen dürfen.
+
 ```bash
-sudo apt install live-build
+sudo apt install git live-build
 git clone https://github.com/Bigbear4501/Serafino.git ~/kids-distro
 cd ~/kids-distro
 sudo lb clean
 ./rebuild.sh
 ```
 
-Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft GitHub die Skripte automatisch auf Fehler (`.github/workflows/pruefung.yml`).
+`rebuild.sh` startest du ohne `sudo`, es fragt selbst nach dem Passwort. Der Bau dauert je nach Rechner und Internet 30 bis 90 Minuten. Die fertige ISO heißt `live-image-amd64.hybrid.iso` und liegt danach im Ordner `~/kids-distro`. Bricht ein Bau ab, vor dem nächsten Versuch wieder `sudo lb clean` ausführen. Bei jedem Push prüft GitHub die Skripte automatisch auf Fehler (`.github/workflows/pruefung.yml`).
 
 ## Roadmap
 
