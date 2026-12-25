@@ -1,7 +1,7 @@
 name: 💡 Wunsch oder Idee
 description: Etwas fehlt dir in Serafino, oder du hast eine Idee.
 title: "Wunsch: "
-labels: ["enhancement"]
+labels: ["Wunsch"]
 body:
   - type: markdown
     attributes:
