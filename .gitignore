@@ -44,3 +44,4 @@ serafino-branding/
 __pycache__/
 *.pyc
 docs/repo-sicherung-*
+release/

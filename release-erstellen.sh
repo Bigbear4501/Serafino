@@ -3,17 +3,17 @@
 # release-erstellen.sh – Serafino-Release vorbereiten (v1g)
 #
 # Macht aus der frisch gebauten ISO ein fertiges Release:
-#   1. ISO umbenennen (serafino-beta3-amd64.iso) und in release/beta3/ legen
+#   1. ISO umbenennen (serafino-1.0-amd64.hybrid.iso) und in release/1.0/ legen
 #   2. Prüfsumme SHA256SUMS erzeugen
 #   3. Prüfsumme mit dem Serafino-Schlüssel unterschreiben (SHA256SUMS.asc)
 #      und den öffentlichen Schlüssel dazulegen (serafino-archiv.asc)
-#   4. CHANGELOG.md um einen Abschnitt mit allen Änderungen seit dem letzten
-#      Release ergänzen (aus den Git-Commits – danach von Hand glätten)
+#   4. Dateiname, Größe und Prüfsumme in release-notes/<version>.md eintragen
+#      (CHANGELOG.md und Release Notes werden von Hand geschrieben)
 #   5. Die nächsten Schritte anzeigen (Hochladen, README, Tag)
 #
 # Aufruf im Projektordner (~/kids-distro):
-#   bash release-erstellen.sh "Beta 3"
-#   bash release-erstellen.sh "Beta 3" pfad/zur.iso
+#   bash release-erstellen.sh "1.0"
+#   bash release-erstellen.sh "1.0" pfad/zur.iso
 #
 # Der private Schlüssel bleibt auf diesem Rechner – unterschrieben wird hier.
 
@@ -24,7 +24,7 @@ ISO="${2:-live-image-amd64.hybrid.iso}"
 KURZ=$(echo "$NAME" | tr 'A-Z' 'a-z' | tr -d ' ')          # "Beta 3" → beta3
 ORDNER=$(echo "$NAME" | tr ' ' '-')                         # "Beta 3" → Beta-3
 ZIEL="release/$KURZ"
-DATEI="serafino-$KURZ-amd64.iso"
+DATEI="serafino-$KURZ.iso"
 
 ok()   { echo "  ✓ $1"; }
 warn() { echo "  ⚠ $1"; }
@@ -67,29 +67,15 @@ else
     warn "Kein Serafino-Schlüssel gefunden – Release ist NICHT unterschrieben"
 fi
 
-# 4. Changelog
-DATUM=$(date +%d.%m.%Y)
-if grep -q "^## Serafino $NAME " CHANGELOG.md 2>/dev/null; then
-    ok "CHANGELOG.md hat schon einen Abschnitt „$NAME“ – nicht geändert"
+# 4. Release Notes: Dateiname, Größe und Prüfsumme eintragen
+NOTES="release-notes/$KURZ.md"
+GROESSE="ca. $(du -B1 "$ZIEL/$DATEI" | awk '{printf "%.1f GB", $1/1e9}' | tr . ,)"
+if [ -f "$NOTES" ]; then
+    sed -i -e "s|DATEINAME|$DATEI|g" -e "s|GROESSE|$GROESSE|g" -e "s|PRUEFSUMME|$SUMME|g" "$NOTES"
+    grep -q "$SUMME" "$NOTES" && ok "$NOTES: Dateiname, Größe und Prüfsumme eingetragen" \
+        || warn "$NOTES: Prüfsumme nicht eingetragen (Platzhalter PRUEFSUMME fehlt?)"
 else
-    VORHER=$(git describe --tags --abbrev=0 2>/dev/null || true)
-    BEREICH="${VORHER:+$VORHER..}HEAD"
-    AENDERUNGEN=$(git log "$BEREICH" --no-merges --format='%s' 2>/dev/null \
-        | grep -vE '^(Add files via upload|Delete |Update |Create |Rename |Merge )' \
-        | sed 's/^/- /' | awk '!seen[$0]++')
-    [ -n "$AENDERUNGEN" ] || AENDERUNGEN="- (keine Commits gefunden)"
-    {
-        echo "# Serafino – Änderungen"
-        echo
-        echo "## Serafino $NAME ($DATUM)"
-        echo
-        if [ -n "$VORHER" ]; then echo "Seit ${VORHER}:"; echo; fi
-        echo "$AENDERUNGEN"
-        echo
-        if [ -f CHANGELOG.md ]; then sed '1{/^# Serafino – Änderungen$/d}' CHANGELOG.md | sed '1{/^$/d}'; fi
-    } > CHANGELOG.md.neu
-    mv CHANGELOG.md.neu CHANGELOG.md
-    ok "CHANGELOG.md: Abschnitt „$NAME“ ergänzt ($(echo "$AENDERUNGEN" | wc -l) Einträge seit ${VORHER:-Anfang}) – bitte durchlesen und glätten"
+    warn "$NOTES fehlt – Release Notes bitte schreiben"
 fi
 grep -q '^release/' .gitignore 2>/dev/null || { echo 'release/' >> .gitignore; ok "release/ in .gitignore (die ISO kommt nicht zu GitHub)"; }
 
@@ -98,17 +84,16 @@ cat <<EOF
 
 == Fertig vorbereitet. Nächste Schritte ==
 
-1) CHANGELOG.md durchlesen (Commit-Texte glätten, Überraschungen nicht erwähnen)
-   und die Release Notes RELEASE-NOTES-${KURZ^^}.md schreiben.
+1) Hochladen zu SourceForge (Ordner $ORDNER):
+   rsync -avP $ZIEL/ bigbear450@frs.sourceforge.net:/home/frs/project/serafino/$ORDNER/
 
-2) Hochladen zu SourceForge (Ordner $ORDNER, dein SourceForge-Benutzername statt BENUTZER):
-   rsync -avP $ZIEL/ BENUTZER@frs.sourceforge.net:/home/frs/project/serafino/$ORDNER/
-
-3) README: Download-Link und Prüfsumme eintragen
+2) README: Download-Link und Prüfsumme eintragen
    https://sourceforge.net/projects/serafino/files/$ORDNER/$DATEI/download
    SHA256: $SUMME
 
-4) Hochladen zu GitHub und markieren:
-   git add -A && git commit -m "Serafino $NAME" && git push
-   git tag $KURZ && git push --tags
+3) Hochladen zu GitHub und markieren (nur die Release-Dateien, nichts vom ISO-Bau):
+   git add $NOTES README.md CHANGELOG.md .gitignore && git commit -m "Serafino $NAME" && git push
+   git tag v$KURZ && git push origin v$KURZ
+
+4) GitHub-Release v$KURZ anlegen: Text aus $NOTES, dazu SHA256SUMS, SHA256SUMS.asc und serafino-archiv.asc aus $ZIEL/
 EOF

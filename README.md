@@ -5,7 +5,7 @@ Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 
 🌐 **Webseite:** [serafino-os.github.io](https://serafino-os.github.io)
 
-> ⚠️ **Status: 1.0 RC1 – Release-Kandidat.** Bitte zum Ausprobieren nutzen, zum Beispiel in einer virtuellen Maschine oder auf einem Zweitgerät, **noch nicht als Alltags-PC für Kinder.**
+> ✅ **Status: Serafino 1.0** – die erste fertige Version für den Alltag in der Familie.
 
 ## Was ist drin?
 
@@ -35,37 +35,37 @@ Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 - **Tablets:** Bildschirmdrehung, Touch und Bildschirmtastatur (nur Deutsch, ohne Autokorrektur).
 - **Firmware** für gängige WLAN- und Grafikchips ist dabei, auch für ältere MacBooks (Broadcom).
 
-## Neu in 1.0 RC1
+## Neu in 1.0
 
-Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](release-notes/1.0-rc1.md). Das Wichtigste:
+Alle Neuerungen stehen in den [Release Notes zu 1.0](release-notes/1.0.md). Das Wichtigste:
 
-- **Neuer Name:** Serafino mit dem Maskottchen Fino, überall im System – Startbild, Boot-Menü, Anmeldung, Startmenü, Installer
-- **Installation:** richtige Swap-Partition ohne Wartezeit beim Start; Hinweis bei Windows mit BitLocker; Hinweis, wie du dich ohne Internet verbindest
-- **Einrichtungs-Assistent:** Vorname und Profilbild pro Kind, Namen beginnen mit Großbuchstaben
-- **Aufgeräumtes Startmenü:** keine Doppelten, Eltern-Werkzeuge nur im Kontrollzentrum, deutsche Beschreibungen
-- **Mehr deutsche Texte** in Firewall, Drucker und Energieverwaltung
-- **Schnelleres Abmelden:** hängende Programme werden nach 10 Sekunden beendet
+- **Bildschirmzeit und Spielzeit:** zwei Zeiten pro Kind – Bildschirmzeit für alles, die kleinere Spielzeit für Spiele, YouTube Kids und Firefox
+- **Startbildschirm der Kleinen:** der Schreibtisch dahinter ist gesperrt, verschwindet der Startbildschirm, kommt er von selbst zurück
+- **App Store:** 55 neue Spiele und mehr Büro-Programme, jedes mit Altersgrenze
+- **Update-Verlauf** im Kontrollzentrum und Fino auf dem Sperrbildschirm
+- **Schneller:** Anmeldebildschirm nach dem Abmelden in Sekunden zurück, Anmelden am Surface in etwa 6 statt 30 Sekunden
+- **Neue Webseite:** [serafino-os.github.io](https://serafino-os.github.io)
 
 Was in früheren Versionen neu war, steht im [Changelog](CHANGELOG.md).
 
 ## Download
 
-> Die ISO ist rund 2,7 GB groß und liegt deshalb auf **SourceForge**, nicht in diesem Repository.
+> Die ISO ist ca. 2,6 GB groß und liegt deshalb auf **SourceForge**, nicht in diesem Repository.
 
-- **ISO-Download (1.0 RC1):** [serafino-1.0-rc1-amd64.hybrid.iso](https://sourceforge.net/projects/serafino/files/1.0-RC1/serafino-1.0-rc1-amd64.hybrid.iso/download) (SourceForge)
+- **ISO-Download (1.0):** [serafino-1.0.iso](https://sourceforge.net/projects/serafino/files/1.0/serafino-1.0.iso/download) (SourceForge)
 - **SHA256-Prüfsumme:**
 
 ```
-73c8b7ed3d47cd9518a309b3ce462bbdc5b5420131711790ec6cd54a86a3b769
+3bce6d9457421ba28bdda11a57f34c01cbcea8e31b6afc00cc08aad8fb3de117
 ```
 
 Prüfsumme nach dem Download prüfen (im Ordner mit der ISO):
 
 ```bash
-sha256sum serafino-1.0-rc1-amd64.hybrid.iso
+sha256sum serafino-1.0.iso
 ```
 
-Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows: `certutil -hashfile serafino-1.0-rc1-amd64.hybrid.iso SHA256`.
+Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows: `certutil -hashfile serafino-1.0.iso SHA256`. Neben der ISO liegen auch die unterschriebene Prüfsummen-Datei und der Schlüssel – wie du damit prüfst, steht in der [Installationsanleitung](INSTALLATION.md).
 
 Ältere Versionen findest du auf [SourceForge](https://sourceforge.net/projects/serafino/files/).
 
@@ -73,7 +73,7 @@ Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows:
 
 **Läuft es auf meinem Gerät?** Siehe [getestete Geräte](HARDWARE.md).
 
-**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Es gibt sie auch [als PDF zum Ausdrucken](Serafino-Installationsanleitung.pdf). Läuft auf dem Computer Windows mit BitLocker? Dann steht in Abschnitt 1 der Anleitung, was zu tun ist.
+**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Läuft auf dem Computer Windows mit BitLocker? Dann steht in Abschnitt 1 der Anleitung, was zu tun ist.
 
 Kurzfassung:
 
@@ -160,16 +160,16 @@ Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft Gi
 
 Was bisher geschah, steht im [Changelog](CHANGELOG.md).
 
-### 1.0 (als Nächstes)
+### ✅ 1.0
 - ✅ Rechtliches: Impressum, Datenschutz, Lizenzen
 - ✅ [Webseite](https://serafino-os.github.io) mit Screenshots und Pressemappe
 - ✅ Schlankere ISO
 - ✅ Bildschirmzeit und eigene Spielzeit
 - ✅ Startbildschirm für die Kleinen, aus dem sie nicht herausfallen
-- Release mit Prüfsummen und Signatur auf GitHub
-- Download zusätzlich per Torrent
+- ✅ Release mit Prüfsummen und Signatur
 
 ### Nach 1.0
+- **Bald:** Download zusätzlich per Torrent
 - **1.1:** Altersangabe im App Store gut sichtbar, mehr Spiele und Office-Programme
 - **Debian 14 „Forky“:** testen, sobald es erscheint, danach **Serafino 2.0** mit Wechsel-Hilfe von 1.x
 - Eigene Domain
