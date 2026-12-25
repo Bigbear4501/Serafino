@@ -3,7 +3,7 @@
 # Aufruf im Projektordner: ./release-check.sh
 # Optional mit fertiger ISO: ./release-check.sh serafino-amd64.hybrid.iso
 
-VERSION="1.0 RC1"
+VERSION="1.0"
 FEHLER=0
 ok()   { echo "  OK      $1"; }
 fail() { echo "  FEHLT   $1"; FEHLER=1; }
