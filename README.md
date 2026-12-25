@@ -73,7 +73,7 @@ Die angezeigte Zahl muss mit der Prüfsumme oben übereinstimmen. Unter Windows:
 
 **Läuft es auf meinem Gerät?** Siehe [getestete Geräte](HARDWARE.md).
 
-**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Läuft auf dem Computer Windows mit BitLocker? Dann steht in Abschnitt 1 der Anleitung, was zu tun ist.
+**Neu bei Linux?** Die **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)** erklärt alles: ISO herunterladen, USB-Stick erstellen, vom Stick starten, Live-Modus und Installation. Es gibt sie auch [als PDF zum Ausdrucken](Serafino-Installationsanleitung.pdf). Läuft auf dem Computer Windows mit BitLocker? Dann steht in Abschnitt 1 der Anleitung, was zu tun ist.
 
 Kurzfassung:
 

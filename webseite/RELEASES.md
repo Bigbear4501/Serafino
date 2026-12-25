@@ -1,26 +1,28 @@
 # Veröffentlichungen von Serafino
 
-Serafino bekommt zwei Arten von Änderungen:
+Serafino bekommt Änderungen auf zwei Wegen, beide ohne Neuinstallation:
 
-- **Laufend über das Paket-Archiv:** Fehlerbehebungen, Verbesserungen am Kinderschutz und am Kontrollzentrum sowie neue Programme im App Store. Das passiert ohne neue ISO. Die Rechner holen das automatisch.
-- **Neue ISO etwa alle sechs Monate:** Dann kommt eine neue Version mit aktuellem Debian-Stand, neuen Funktionen und einem Changelog. Versionen heißen dann 1.0, 1.1, 1.2 und so weiter.
+- **Laufend über das Paketarchiv:** Fehlerbehebungen, Verbesserungen am Kinderschutz und am Kontrollzentrum sowie Programme im App Store. Die Rechner holen das jeden Tag von selbst, zusammen mit den Sicherheitsupdates von Debian.
+- **Neue Funktionen mit der nächsten Version:** Größere Neuerungen kommen gesammelt als 1.1, 1.2 und so weiter, ebenfalls als Update an alle. Die ISO zum Herunterladen wird ab und zu erneuert, damit eine Neuinstallation gleich auf dem aktuellen Stand startet.
 
-## Debian-Basis
+## Debian-Basis und Serafino 2
 
-Serafino basiert auf Debian 13 „Trixie“. Wenn Debian 14 „Forky“ erscheint, wird Serafino zunächst darauf getestet. Eine Umstellung bestehender Installationen von 13 auf 14 ist für später geplant, mit einer eigenen Serafino-Version.
+Serafino 1 basiert auf Debian 13 „Trixie“. Sobald Debian 14 „Forky“ erscheint, wird Serafino darauf getestet. Daraus wird Serafino 2. Bestehende Rechner sollen ohne Neuinstallation wechseln können.
+
+Serafino 1 bekommt Updates bis ein halbes Jahr nach dem Erscheinen von Serafino 2.
 
 ## Was steht in einer Version?
 
 Jede Version hat Release Notes mit:
 - den Neuerungen
 - bekannten Einschränkungen
-- der SHA256-Prüfsumme der ISO
+- der SHA256-Prüfsumme der ISO und einer unterschriebenen Prüfsummen-Datei
 
 ## Vorab-Versionen
 
-Vor einer größeren Version gibt es Beta-Versionen (zum Beispiel Beta 2 und Beta 3). Die sind zum Ausprobieren gedacht und nicht als Alltags-System für Kinder.
+Vor einer großen Version kann es Release-Kandidaten geben (zum Beispiel 1.0 RC1). Sie sind zum Ausprobieren gedacht. Wer neue Funktionen früher testen möchte, kann den Test-Bereich einschalten – wie, steht im Eltern-Handbuch unter „Mittesten“.
 
 ## Wo gibt es die Downloads?
 
 - Die ISO liegt auf SourceForge, weil sie größer ist als das GitHub-Limit.
-- Die Prüfsumme steht immer in der README und in den Release Notes.
+- Die Prüfsumme steht im README, in den Release Notes und auf der Release-Seite bei GitHub.

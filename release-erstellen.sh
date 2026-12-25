@@ -19,10 +19,10 @@
 
 set -u
 NAME="${1:-}"
-[ -n "$NAME" ] || { echo "Aufruf: bash release-erstellen.sh \"Beta 3\" [ISO]"; exit 2; }
+[ -n "$NAME" ] || { echo "Aufruf: bash release-erstellen.sh \"1.1\" [ISO]"; exit 2; }
 ISO="${2:-live-image-amd64.hybrid.iso}"
-KURZ=$(echo "$NAME" | tr 'A-Z' 'a-z' | tr -d ' ')          # "Beta 3" → beta3
-ORDNER=$(echo "$NAME" | tr ' ' '-')                         # "Beta 3" → Beta-3
+KURZ=$(echo "$NAME" | tr 'A-Z' 'a-z' | tr -d ' ')          # "1.0 RC2" → 1.0rc2
+ORDNER=$(echo "$NAME" | tr ' ' '-')                         # "1.0 RC2" → 1.0-RC2
 ZIEL="release/$KURZ"
 DATEI="serafino-$KURZ.iso"
 

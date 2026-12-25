@@ -11,7 +11,7 @@ Diese Anleitung führt dich vom Herunterladen bis zum ersten Anmelden. Du brauch
 - **Einen Computer oder Laptop**, auf dem Serafino laufen soll:
     - 64-Bit-Prozessor (Intel oder AMD, fast alle Geräte ab etwa 2010)
     - mindestens **4 GB Arbeitsspeicher**, besser 8 GB
-    - mindestens **32 GB Festplatte**
+    - mindestens **64 GB Festplatte**
 - **Einen USB-Stick mit mindestens 8 GB.** Alles, was darauf liegt, wird gelöscht.
 - **Einen zweiten Computer** mit Internet, um den Stick vorzubereiten (Windows, Mac oder Linux). Das kann auch derselbe sein, solange dort noch das alte System läuft.
 - **Internet** (WLAN oder Kabel) – für Updates und den App Store.
@@ -57,7 +57,7 @@ Am einfachsten geht das mit dem kostenlosen Programm **balenaEtcher** – es lä
 1. **balenaEtcher** von [etcher.balena.io](https://etcher.balena.io) herunterladen und installieren.
 2. USB-Stick einstecken.
 3. Etcher öffnen:
-    - **„Flash from file“** → die heruntergeladene `serafino-…-amd64.iso` auswählen.
+    - **„Flash from file“** → die heruntergeladene `serafino-1.0.iso` auswählen.
     - **„Select target“** → den USB-Stick auswählen. **Genau hinschauen**, dass es wirklich der Stick ist und nicht eine externe Festplatte!
     - **„Flash!“** klicken. Windows und Mac fragen eventuell nach deinem Passwort.
 4. Nach ein paar Minuten meldet Etcher **„Flash Complete!“**. Fertig.

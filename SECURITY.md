@@ -31,8 +31,8 @@ Serafino ist ein Hobby-Projekt. Wir melden uns so schnell wie möglich, meist in
 | Version | Sicherheitskorrekturen |
 |---|---|
 | Serafino 1 (1.0 und neuer) | ✅ ja |
-| 1.0 RC1 | ✅ ja, über Updates, bis 1.0 erscheint |
-| Beta- und Alpha-Versionen | ❌ nein, bitte neu installieren |
+| 1.0 RC1 und Beta 2 | ✅ ja – sie bekommen über die Updates denselben Stand wie 1.0 |
+| Beta 1 und Alpha-Versionen | ❌ nein, bitte neu installieren |
 
 Updates von Debian selbst (zum Beispiel für Firefox oder den Kernel) kommen direkt von Debian und werden jeden Tag von selbst installiert.
 

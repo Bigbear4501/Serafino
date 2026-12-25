@@ -2,7 +2,7 @@
 
 Auf diesen Geräten läuft Serafino nachweislich. Die Liste wächst – **melde gern dein Gerät** (siehe unten).
 
-Serafino basiert auf Debian 13. Was dort läuft, läuft meist auch hier: Die meisten Laptops und PCs mit 64-Bit-Prozessor ab etwa 2010, mindestens 4 GB Arbeitsspeicher und 32 GB Festplatte.
+Serafino basiert auf Debian 13. Was dort läuft, läuft meist auch hier: Die meisten Laptops und PCs mit 64-Bit-Prozessor ab etwa 2010, mindestens 4 GB Arbeitsspeicher und 64 GB Festplatte.
 
 **Getestet** heißt: Jemand hat Serafino darauf gestartet und die wichtigsten Dinge ausprobiert – WLAN, Ton, Bildschirm, Tastatur und Maus bzw. Touch, Kinderkonten und Bildschirmzeit.
 
