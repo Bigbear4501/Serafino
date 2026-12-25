@@ -17,9 +17,9 @@ body:
     attributes:
       label: Welche Serafino-Version?
       options:
-        - Beta 3
-        - Beta 2
-        - Beta 1
+        - "1.0"
+        - 1.0 RC1
+        - Beta 2 oder älter
         - weiß ich nicht
     validations:
       required: false

@@ -1,0 +1,36 @@
+name: 💡 Wunsch oder Idee
+description: Etwas fehlt dir in Serafino, oder du hast eine Idee.
+title: "Wunsch: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Schön, dass du eine Idee hast! Neue Funktionen kommen jeweils mit der nächsten Version, zum Beispiel 1.1.
+        **Bitte keine Namen oder Fotos von Kindern hochladen.**
+  - type: textarea
+    id: wunsch
+    attributes:
+      label: Was wünschst du dir?
+      placeholder: "Zum Beispiel: Ein Programm zum Musik machen im App Store."
+    validations:
+      required: true
+  - type: dropdown
+    id: alter
+    attributes:
+      label: Für welches Alter?
+      multiple: true
+      options:
+        - 2 bis 6 Jahre
+        - 7 bis 10 Jahre
+        - 11 bis 14 Jahre
+        - Für die Eltern
+    validations:
+      required: false
+  - type: textarea
+    id: wofuer
+    attributes:
+      label: Wofür brauchst du das?
+      description: Erzähl kurz, in welcher Situation es dir fehlt. Das hilft uns, die beste Lösung zu finden.
+    validations:
+      required: false

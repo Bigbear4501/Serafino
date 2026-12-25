@@ -1,0 +1,86 @@
+name: 🐞 Fehler melden
+description: Etwas funktioniert nicht so, wie es soll.
+title: "Fehler: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du hilfst, Serafino besser zu machen!
+        **Bitte keine Namen, Fotos oder Bildschirmfotos mit Gesichtern von Kindern hochladen.** Hier kann jeder mitlesen.
+        Hast du einen Weg gefunden, den Kinderschutz zu umgehen? Dann bitte nicht hier, sondern privat über „Sicherheitsproblem melden“.
+  - type: textarea
+    id: passiert
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, und was ist dann passiert?
+      placeholder: "Zum Beispiel: Ich habe im App Store Tux Paint installiert, dann kam eine Fehlermeldung …"
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet?
+      placeholder: "Zum Beispiel: Tux Paint sollte danach im Startmenü sein."
+    validations:
+      required: false
+  - type: dropdown
+    id: version
+    attributes:
+      label: Welche Serafino-Version?
+      description: Das ist die Version, die du heruntergeladen hast. Weißt du es nicht mehr, wähle „weiß ich nicht“.
+      options:
+        - "1.0"
+        - 1.0 RC1
+        - Beta 2 oder älter
+        - weiß ich nicht
+    validations:
+      required: true
+  - type: dropdown
+    id: modus
+    attributes:
+      label: Live-Modus oder installiert?
+      options:
+        - Installiert
+        - Live-Modus (vom USB-Stick)
+    validations:
+      required: true
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Auf welchem Gerät?
+      options:
+        - Microsoft Surface
+        - Apple MacBook
+        - Anderer Laptop
+        - Stand-PC
+        - Virtuelle Maschine
+        - Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: modell
+    attributes:
+      label: Genaues Modell (optional)
+      placeholder: "z. B. Surface Go 2, Lenovo ThinkPad T480, GNOME Boxes"
+    validations:
+      required: false
+  - type: dropdown
+    id: konto
+    attributes:
+      label: In welchem Konto passiert es?
+      options:
+        - Kinderkonto
+        - Eltern-Konto
+        - In beiden
+        - Beim Anmelden oder Installieren
+        - weiß ich nicht
+    validations:
+      required: false
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Bericht der Fehlerdiagnose (optional)
+      description: Im Kontrollzentrum auf „Fehlerdiagnose“ tippen. Danach liegt die Datei **Serafino-Diagnose.txt** in deinem Ordner. Sie enthält keine Passwörter. Einfach hier hineinziehen oder den Inhalt einfügen.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ❓ Frage stellen
+    url: https://github.com/Bigbear4501/Serafino/discussions
+    about: Fragen zur Einrichtung oder Bedienung bitte in den Diskussionen stellen. Dort helfen auch andere Eltern.
+  - name: 🔒 Sicherheitsproblem melden
+    url: https://github.com/Bigbear4501/Serafino/security/advisories/new
+    about: Hast du einen Weg gefunden, den Kinderschutz zu umgehen, oder eine andere Sicherheitslücke? Bitte nicht öffentlich, sondern hier privat melden.
