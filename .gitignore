@@ -21,6 +21,7 @@ config/build
 *.packages
 *.zsync
 SHA256SUMS
+SHA256SUMS.asc
 build.log
 *.log
 

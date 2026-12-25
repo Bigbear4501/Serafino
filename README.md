@@ -35,7 +35,7 @@ Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 
 ## Neu in 1.0 RC1
 
-Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](RELEASE-NOTES-1.0-RC1.md). Das Wichtigste:
+Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](release-notes/1.0-rc1.md). Das Wichtigste:
 
 - **Neuer Name:** Serafino mit dem Maskottchen Fino, überall im System – Startbild, Boot-Menü, Anmeldung, Startmenü, Installer
 - **Installation:** richtige Swap-Partition ohne Wartezeit beim Start; Hinweis bei Windows mit BitLocker; Hinweis, wie du dich ohne Internet verbindest
@@ -45,7 +45,7 @@ Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](RELEASE-NOTES-1.0-RC1.m
 - **Schnelleres Abmelden:** hängende Programme werden nach 10 Sekunden beendet
 - **Updates für Beta-2-Rechner** kommen wie immer über das Paketarchiv (`sudo apt update && sudo apt upgrade`), ohne Neuinstallation
 
-Die Neuerungen von Beta 2 stehen in den [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md).
+Die Neuerungen von Beta 2 stehen in den [Release Notes zu Beta 2](release-notes/beta2.md).
 
 ## Download
 
@@ -160,7 +160,7 @@ Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft Gi
 Nur noch KDE, neue Eltern-Fenster, Sicherung, automatische Updates, kleinere ISO.
 
 ### ✅ Beta 2
-Siehe die [Release Notes zu Beta 2](RELEASE-NOTES-BETA2.md).
+Siehe die [Release Notes zu Beta 2](release-notes/beta2.md).
 
 ### 1.0 RC1 (aktuell)
 Der Release Candidate vor 1.0. Fertig:
