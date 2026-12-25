@@ -3,6 +3,8 @@
 Ein kinderfreundliches Linux-System für Kinder von 2 bis 14 Jahren, basierend auf **Debian 13 („trixie“)** und **KDE Plasma**.
 Maskottchen ist **Fino**, ein kleiner Pinguin mit Heiligenschein und Flügeln.
 
+🌐 **Webseite:** [serafino-os.github.io](https://serafino-os.github.io)
+
 > ⚠️ **Status: 1.0 RC1 – Release-Kandidat.** Bitte zum Ausprobieren nutzen, zum Beispiel in einer virtuellen Maschine oder auf einem Zweitgerät, **noch nicht als Alltags-PC für Kinder.**
 
 ## Was ist drin?
@@ -43,9 +45,8 @@ Alle Neuerungen stehen in den [Release Notes zu 1.0 RC1](release-notes/1.0-rc1.m
 - **Aufgeräumtes Startmenü:** keine Doppelten, Eltern-Werkzeuge nur im Kontrollzentrum, deutsche Beschreibungen
 - **Mehr deutsche Texte** in Firewall, Drucker und Energieverwaltung
 - **Schnelleres Abmelden:** hängende Programme werden nach 10 Sekunden beendet
-- **Updates für Beta-2-Rechner** kommen wie immer über das Paketarchiv (`sudo apt update && sudo apt upgrade`), ohne Neuinstallation
 
-Die Neuerungen von Beta 2 stehen in den [Release Notes zu Beta 2](release-notes/beta2.md).
+Was in früheren Versionen neu war, steht im [Changelog](CHANGELOG.md).
 
 ## Download
 
@@ -83,7 +84,7 @@ Kurzfassung:
 
 **Windows mit BitLocker?** Viele neuere Laptops verschlüsseln die Festplatte von Haus aus, der Installer weist darauf hin. Wer Windows behalten will, schreibt vorher den Wiederherstellungsschlüssel auf: im Browser **aka.ms/myrecoverykey** öffnen und mit dem Microsoft-Konto anmelden. In Windows zeigt `manage-bde -status` in einer Eingabeaufforderung (als Administrator), ob BitLocker an ist. Die ganze Anleitung steht in der [Installationsanleitung](INSTALLATION.md).
 
-**Getestet auf:** virtuellen Maschinen (GNOME Boxes), Microsoft Surface Go 2 (Touch, Secure Boot) und MacBook Air 2011/2012 (Live-Modus).
+**Getestet auf:** virtuellen Maschinen (GNOME Boxes), Microsoft Surface Go 2 (Touch, Secure Boot), MacBook Air 2011, einem Gaming-Laptop HP Victus mit Nvidia-Grafik (Secure Boot) und einem Stand-PC mit AMD-Grafik. Die ganze Liste: [getestete Geräte](HARDWARE.md).
 
 ## Datenschutz: Serafino sammelt keine Daten
 
@@ -120,7 +121,8 @@ Wer eine Verbindung findet, die hier fehlt: bitte als [Issue](../../issues) meld
 - **Firefox-Erweiterungen und Entwicklerwerkzeuge (F12)** sind für alle Konten gesperrt, auch für Eltern – sonst könnten Kinder den Kinderschutz mit einer Erweiterung umgehen. Erlaubt sind nur uBlock Origin und der Fino-Wächter.
 - **Flatpaks** lassen sich nur im installierten System installieren, nicht im Live-Modus.
 - **WLAN im Installer:** Der Installer verbindet kein WLAN selbst. Ist beim Start kein Internet da, zeigt er einen Hinweis mit dem Weg, das WLAN zu verbinden.
-- **Nvidia- und Broadcom-Treiber** (Kachel „Hardware & Treiber“) sind **experimentell**. Sie sind bisher nicht auf echter Hardware mit solchen Chips getestet. Die Firmware für gängige WLAN- und Grafikchips ist dabei.
+- **Nvidia-Treiber** (Kachel „Hardware & Treiber“): getestet auf einem HP Victus, auch mit Secure Boot. Auf anderen Nvidia-Geräten ist er noch nicht ausprobiert.
+- **Broadcom-Treiber** (ebenfalls „Hardware & Treiber“) sind noch **experimentell** und nicht auf echter Hardware getestet. Die Firmware für gängige WLAN- und Grafikchips ist dabei.
 - **Nur Deutsch:** Serafino gibt es nur auf Deutsch – Installer, Handbuch, Oberfläche und Bildschirmtastatur (ohne Autokorrektur).
 - **Einzelne englische Texte:** Debian liefert bei manchen KDE-Programmen unvollständige deutsche Übersetzungen mit. Firewall, Drucker und Energieverwaltung haben wir ergänzt. Falls dir irgendwo noch Englisch auffällt, melde es gern als [Issue](../../issues).
 - **Windows daneben (Dual Boot):** Der Installer kann es, wir testen es aber nicht selbst. Vorher alles sichern. Die Kinderschutz-Sperren gelten nur in Serafino, nicht in Windows.
@@ -156,36 +158,21 @@ Die fertige ISO liegt danach im Ordner `~/kids-distro`. Bei jedem Push prüft Gi
 
 ## Roadmap
 
-### ✅ Beta 1
-Nur noch KDE, neue Eltern-Fenster, Sicherung, automatische Updates, kleinere ISO.
+Was bisher geschah, steht im [Changelog](CHANGELOG.md).
 
-### ✅ Beta 2
-Siehe die [Release Notes zu Beta 2](release-notes/beta2.md).
-
-### 1.0 RC1 (aktuell)
-Der Release Candidate vor 1.0. Fertig:
-- ✅ Umbenennung in **Serafino** mit Maskottchen **Fino** überall im System – Startbild, Boot-Menü, Anmeldung, Startmenü, Installer
-- ✅ Ladebildschirm mit Fino beim Anmelden, nach dem Anmelden ist nichts mehr offen
-- ✅ Einheitliche Passwort-Fenster („Bitte Mama oder Papa …“)
-- ✅ Firefox: Lesezeichen „Schule“, eigene Erweiterungen gesperrt
-- ✅ Wöchentliches Aufräumen mit Sicherheitsbremse
-- ✅ Swap-Partition bei der Installation, kein Warten mehr beim Start
-- ✅ Aufgeräumtes Startmenü: Eltern-Werkzeuge nur im Kontrollzentrum
-- ✅ Mehr deutsche Texte (Firewall, Drucker, Energieverwaltung, Programm-Beschreibungen)
-- ✅ Profilbild und Vorname schon im Einrichtungs-Assistenten
-- ✅ Fragen-Bereich für Eltern ([Diskussionen](../../discussions))
-
-Noch offen:
-- Test mit echten Familien
-- Nvidia- und Broadcom-Treiber auf echter Hardware testen
-- WLAN schon im Installer verbinden
-
-### 1.0
+### 1.0 (als Nächstes)
 - ✅ Rechtliches: Impressum, Datenschutz, Lizenzen
-- ✅ Webseite mit Screenshots und Pressemappe
+- ✅ [Webseite](https://serafino-os.github.io) mit Screenshots und Pressemappe
 - ✅ Schlankere ISO
-- Release-Prozess mit Prüfsummen, Signatur und Changelog
-- Eigene Domain serafino.eu.org
+- ✅ Bildschirmzeit und eigene Spielzeit
+- ✅ Startbildschirm für die Kleinen, aus dem sie nicht herausfallen
+- Release mit Prüfsummen und Signatur auf GitHub
+- Download zusätzlich per Torrent
+
+### Nach 1.0
+- **1.1:** Altersangabe im App Store gut sichtbar, mehr Spiele und Office-Programme
+- **Debian 14 „Forky“:** testen, sobald es erscheint, danach **Serafino 2.0** mit Wechsel-Hilfe von 1.x
+- Eigene Domain
 
 ## Lizenz
 
