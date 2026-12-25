@@ -1,16 +1,16 @@
-Date: Fri, 25 Dec 2026 06:18:31 +0000
+Date: Fri, 25 Dec 2026 07:26:14 +0000
 Description: Serafino-Paketarchiv
 Label: Serafino
 Origin: Serafino
 MD5Sum:
- 1d9539cc7bd338c11d0ef29dc2bc1230             1832 Packages
- 12060333a82ca3c041067b0c9a59c6f2             1070 Packages.gz
+ 953f6d33f6584ccae92258df207a15da             1832 Packages
+ bb84496a5d1cc42b8a11ec1bd2cdef99             1071 Packages.gz
 SHA1:
- ce4298d10d73daa04554d332f836d91052665d34             1832 Packages
- 3b01ee5dad265f984f62e3616caadcf1580fbf62             1070 Packages.gz
+ f958e08f362a24cff2b5e1508569c05a3b06a0a1             1832 Packages
+ 3816f7a9a2b9790ddc3b19977769b83681fd8edb             1071 Packages.gz
 SHA256:
- 9d21a88bbd330f6bfa98f3d1f08e1a9641aacfdaed88a1cf19269c6b2c3aea0b             1832 Packages
- 9e04a123ef78ba30f313035e715587f1bc56a342e3ae7679b31a4231a59fa158             1070 Packages.gz
+ 3cef29793b86bda0e7e63bd503676b0ea9863ddc54e044cca1f15ccd22b08a6b             1832 Packages
+ 6a247395dcec2f01cd760a4f072d404d2a987115af80d6917c80c625d7d332a1             1071 Packages.gz
 SHA512:
- 32ace31a5379d25f0700a45ce9fb28af5ad93afbc52acee7268997dcf148e84d974c2c00f605d3239e3a6be1f577ff4d4f137a6387b046c77475ee90ee1de0a8             1832 Packages
- ec130a16521bc70dc57b3a0f1d112e40e2588ad5342818ad71640f8e5c5be842dbb92be0746564f01f17f5074392d29c54cd444a0e8d11517dcacf3d34275a0f             1070 Packages.gz
+ 9f80f00534ac498a5cad805e206de14b9e1fa530ac6a6087ee2b2ed7ee101f555dcadc5c769e802976c6ecfb3dbfd08f20677ff3a4a940a5bae1d61788d58da5             1832 Packages
+ 4709e33006de798d5f92f25ba896c732028fe789302b6f660dcd4d51599dff4332e1366793a575ed081cef4c1372ed597f50e84e80b47b650930daeabc66bcc6             1071 Packages.gz
