@@ -1,0 +1,137 @@
+Package: pingulinux-system
+Version: 0.3.202612110400
+Architecture: all
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: serafino-tools (>= 0.3.202612110400)
+Filename: ./pingulinux-system_0.3.202612110400_all.deb
+Size: 836
+MD5sum: 835681e8f3a433c76e8d7f8fde0b18ee
+SHA1: a96adffeff95271027e0d2098bfab7cb2ed05044
+SHA256: 4d66ab8bc985fd2946c83243aba2204335923bfab2e47adce26f3f77363fac42
+Section: oldlibs
+Priority: optional
+Description: Übergangspaket – heißt jetzt serafino-tools
+ Dieses leere Paket sorgt nur dafür, dass ältere Rechner beim Update
+ serafino-tools bekommen. Es kann danach entfernt werden.
+
+Package: pingulinux-system
+Version: 0.3.202612120220
+Architecture: all
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: serafino-tools (>= 0.3.202612120220)
+Filename: ./pingulinux-system_0.3.202612120220_all.deb
+Size: 836
+MD5sum: c77f0666754ef19777ace96bcfdfc37e
+SHA1: c432474686bd262e68d8d43f05062374485e4f92
+SHA256: 29ac614376c05614d061fbc7a40a97fe2e008c3284430266479d808988e86134
+Section: oldlibs
+Priority: optional
+Description: Übergangspaket – heißt jetzt serafino-tools
+ Dieses leere Paket sorgt nur dafür, dass ältere Rechner beim Update
+ serafino-tools bekommen. Es kann danach entfernt werden.
+
+Package: serafino-tools
+Version: 0.3.202612110400
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612110400_all.deb
+Size: 1808260
+MD5sum: d34a2021cbedc1224296631d9cf2c320
+SHA1: 5b2e313339667eac3b80faa2b60b706a9aca7b7b
+SHA256: 47c0978330c6a2335abe592691005b24d39aa69afbbcec3418685afa8c9a7a95
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+
+Package: serafino-tools
+Version: 0.3.202612120146
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612120146_all.deb
+Size: 1808408
+MD5sum: 3cf97502975351c8297163121fb39882
+SHA1: 669402894b09f245cde8a214ac7e4c72aed6d150
+SHA256: 701b3b49273c082f93aa747261e80c9f4f95ebba480cd0d9ac800a3a01f78c08
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+
+Package: serafino-tools
+Version: 0.3.202612120220
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612120220_all.deb
+Size: 1808544
+MD5sum: 432792899f252c80548674cf631967d3
+SHA1: 9e9714e02a92916c6fc7753d9b4ec5f9ea533ce8
+SHA256: 48248553f3d00aca0296e2e9d9013d57abdf43ac323f04bc9343a472e48a9602
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+
+Package: serafino-tools
+Version: 0.3.202612131442
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612131442_all.deb
+Size: 1811656
+MD5sum: 2692e7bbddb562f155212fa3994ef4ff
+SHA1: 38f94b6652bae105fc6a156c0c883198ec637b95
+SHA256: 708be08fba5627d9ad95f0f6df1695e6d55ffb8389c0c4bd157099a9fb94e23f
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+
+Package: serafino-tools
+Version: 0.3.202612140030
+Architecture: all
+Protected: yes
+Maintainer: Serafino <noreply@serafino.invalid>
+Depends: python3, python3-pyqt6, systemd-timesyncd | time-daemon, fonts-noto-color-emoji, plymouth,
+ sddm, network-manager, firefox-esr, timekpr-next, timeshift, ufw, flatpak, unattended-upgrades, qt6-translations-l10n
+Breaks: pingulinux-system (<< 0.3~)
+Replaces: pingulinux-system (<< 0.3~)
+Filename: ./serafino-tools_0.3.202612140030_all.deb
+Size: 1811564
+MD5sum: 2bf23f3d69625a1b005e6759daaad334
+SHA1: 09329656f9b2a6f99dbe42763dd184caf039d1fa
+SHA256: a020f08958758a5b82e61d00b27a835fdb26adf8c06d364883eb32352546c98c
+Section: admin
+Priority: optional
+Description: Serafino – Kinderschutz, Kontrollzentrum, Fino und Co.
+ Alle eigenen Dateien von Serafino: Eltern-Kontrollzentrum,
+ Startbildschirm der Kleinen, Fino, Handbuch, Sperren und Einstellungen.
+ Wird über das Serafino-Paketarchiv aktualisiert.
+

@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Sun, 13 Dec 2026 23:31:22 +0000
+Description: Serafino-Paketarchiv
+Label: Serafino
+Origin: Serafino
+MD5Sum:
+ 7d91db61be0578deb70fb5003802be34             5936 Packages
+ 11a208dfd805a691a7fd852f5986cb2b             1484 Packages.gz
+ 62436fbc82668d1b4d27f024a266f459             1271 Release
+SHA1:
+ 6c7d12936a258dcdfe454df3ff7274d7b0743fd0             5936 Packages
+ 9a82f8b1292121936c4a6782d76d690f36c5ce35             1484 Packages.gz
+ 05edf6476a52971fdb3a44baadc1da30070f389e             1271 Release
+SHA256:
+ cb51161b904b99ec32bd013b5f896e11e0259f3145228f8c0bf47ef8f1315678             5936 Packages
+ f1b2ffdcbe9cc6864b33e2d0d347e6c77309982d4e2c762ea211d80d2cf881c6             1484 Packages.gz
+ f5b51c2d0e0389e2d531f881ca6f5aa010a42089f7238bd56a32595198cd3784             1271 Release
+SHA512:
+ 7bb9af96a8ce6891fd7f517bfdfad9f61f68d7362fefbfbb6b1bf4db95e7b39032ba921892c0685257980c7264bf44049e901986b0e8ff594a8d97cb83220e6f             5936 Packages
+ 9fcf16bf9fa6cbc00cdcc106abac8366abd9088ea0df704eeaceaa5567aea6cfc1864c2dab79bbdcb5cd938fac92239f21e531debde53a6c258288785472be5e             1484 Packages.gz
+ cc4629c69ba3aaa69d729b1ead0be1e7b5074f5e309594438d87451867095d745a2de702ec136e67553a1b66cfc206fae7f613ab929e5a98b981c63ad71bdde3             1271 Release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCax8qygAKCRATyIM5NWnL
+KSD+AQDoj5qqpfM3F3vZPEXpN/iC1KfU6dzSDVyLHcatS+6GlQD9GG9ZvYG7ZLu+
+JL0QN98GyZCzOHgPlDy+m8BcfMORwA0=
+=v7YR
+-----END PGP SIGNATURE-----

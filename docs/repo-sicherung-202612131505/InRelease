@@ -1,0 +1,54 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+<<<<<<< HEAD
+Date: Sat, 12 Dec 2026 01:20:54 +0000
+=======
+Date: Sun, 13 Dec 2026 14:01:59 +0000
+>>>>>>> f2b3bb1 (Serafino 0.3.202612131442: Kinder-Desktop-Symbol, Fino-Abschied, Viewer mit X)
+Description: Serafino-Paketarchiv
+Label: Serafino
+Origin: Serafino
+MD5Sum:
+<<<<<<< HEAD
+ 5912ec537a25b54bdbbf6af95c7d08e1             1832 Packages
+ a1692d8db5a3f63d4b937433cfb6c0ae             1070 Packages.gz
+SHA1:
+ 1ce0aa4272caf2381174feb8224a11958c4b43e7             1832 Packages
+ 359722a8b571b49e02777e1c1b6a3c999d7471a3             1070 Packages.gz
+SHA256:
+ 138f56da8808adbd636014a0340f994f20b1a65345f365d9fa5f6031615f4839             1832 Packages
+ 2d69422aaa0ff61aaaa7e591d93a16626416e21f7b2524efd191a0b4c51da9a6             1070 Packages.gz
+SHA512:
+ 38e0087a6d5d3e469c99ac2b9d67bee42cf9613aba20e8bb811b187bb891334f51f50f04ca2f2853c0f796d19e31c9741aae5338fbcfe0c0dd320a5b2d211565             1832 Packages
+ 50db2b672b55f4bd27f67f87f503a517c802c5c8a42440b386f7ca0758e218f963439ba381f0a7d2604157cb08e3f6bc4470acab7003180867caffcef64b1bb1             1070 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCaxyhdgAKCRATyIM5NWnL
+KW3LAP45/ybberl325DmqOmjNVipxzUoFhxJMkByfe+vj5xVvwD/daNuzJkgBwB1
+tPW5OSPw2jaK+5J7EbqetHM2ZBpAoA4=
+=r0aA
+=======
+ 0fc89ca672a6eb14a7d672bd7e913ca6             3438 Packages
+ 04a07358e8bc8ba41b7a6f206f992be9             1134 Packages.gz
+ d8e8c917a904f17807f8d0bb8e64d1c4             1271 Release
+SHA1:
+ 1b5e09817450acaf0eebfa47716bc40781a2aa91             3438 Packages
+ a3609666660224ae16fa2efdbc0056268c58a6af             1134 Packages.gz
+ 15a8f83805154728240c0e1b95423a1b5cf59ec1             1271 Release
+SHA256:
+ 2cf66491f20a4728d9ae22b11def6526f1e37fbd2d13a2b6bb8ed4cdde0bfd35             3438 Packages
+ 104d106c708efaf3566769ca4465ec73fdfb805828b34ec36e37a885af9e606f             1134 Packages.gz
+ 4365088fb7330caa6074ee5d07710a92fb76a4ab0e1742ffd169e282be3b6af6             1271 Release
+SHA512:
+ 217ffaa47aaa3e489eff88f54a2da020e472758846986ac95a141faffedbca346cd2c049d272089cbc64ff978854d71588702b1fe9fcacad9b5bd71cc5e3ee81             3438 Packages
+ 005121eabb7dd8e2d37ee03adf5241566bba38afbbe3746a71c3d7ffa969292d67a59b656036df2e62b1ca8dd49fd7a8de8d7012fe1da532e456557f392df317             1134 Packages.gz
+ f3ef30c0cfc2dbb95c35c755e1cb2b33b6499bdf422bfb59e899a862851b4813c99d967d230b2a72393a0efe30f07cc6c3adc0697ae13aa0cf5db6f39c4dcf4a             1271 Release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTCBxiVk2Ky+KPx49UTyIM5NWnLKQUCax6lVwAKCRATyIM5NWnL
+KRIfAQDmVvLndqNldLxRPuyV4Hh1kxab1a/v2t70oUrkrmJU/QD9Gb4oU8uWFGKD
+S89ok2lNE7FxAHJ18Sw2BhSxHGyVJwM=
+=xXzY
+>>>>>>> f2b3bb1 (Serafino 0.3.202612131442: Kinder-Desktop-Symbol, Fino-Abschied, Viewer mit X)
+-----END PGP SIGNATURE-----
