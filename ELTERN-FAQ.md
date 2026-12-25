@@ -52,9 +52,9 @@ Wie man ins BIOS kommt, hängt vom Gerät ab. Meist hilft beim Einschalten eine 
 
 Serafino sichert das **System** einmal am Tag von selbst (mit Timeshift) und behält die letzten 5 Stände. Diese Sicherung liegt auf derselben Festplatte. Sie hilft, wenn nach einem Update oder einer Einstellung etwas nicht mehr läuft – nicht aber, wenn die Festplatte kaputtgeht.
 
-**Nicht** automatisch gesichert werden die **eigenen Dateien** (Fotos, Dokumente, Spielstände). Dafür gibt es die Sicherung auf einen USB-Stick.
+Die **eigenen Dateien** (Fotos, Dokumente, Spielstände) gehören auf einen USB-Stick oder eine USB-Platte. Das richtet ihr einmal von Hand ein, danach geht es von selbst.
 
-### Von Hand: auf einen USB-Stick oder eine USB-Platte
+### Einmal einrichten: Sicherung auf einen USB-Stick
 
 1. Stick oder USB-Platte einstecken.
 2. **Eltern-Kontrollzentrum → Sicherung und Wiederherstellung → Auf USB-Stick sichern**.
@@ -64,7 +64,8 @@ Serafino sichert das **System** einmal am Tag von selbst (mit Timeshift) und beh
 **Gut zu wissen:**
 - Eigene Dateien gehen auf jeden Stick. Auf dem Stick wird nie etwas gelöscht: Was zu Hause gelöscht wurde, bleibt auf dem Stick erhalten.
 - Für die **System-Sicherung** braucht der Stick das Linux-Format (ext4). Serafino bietet an, den Stick dafür zu formatieren – **dabei wird alles auf dem Stick gelöscht**, und Windows kann ihn danach nicht mehr lesen. Am besten einen eigenen Stick nur für die Sicherung nehmen.
-- Wer es regelmäßig macht (z. B. einmal im Monat), ist auch bei einer kaputten Festplatte auf der sicheren Seite.
+- **Danach sichert dieser Stick von selbst:** Jedes Mal, wenn ihr ihn einsteckt, und alle paar Stunden, solange er steckt, landen die eigenen Dateien darauf. Andere Sticks lösen nichts aus. Abschalten geht im Kontrollzentrum unter „Sicherung und Wiederherstellung“.
+- Steckt den Stick ab und zu ein (z. B. einmal in der Woche), dann seid ihr auch bei einer kaputten Festplatte auf der sicheren Seite.
 
 ### Zurückholen
 
@@ -81,15 +82,28 @@ Auch dann lässt sich eine Sicherung zurückspielen:
 4. Einen Stand auswählen, auf **„Wiederherstellen“** klicken und den Anweisungen folgen. Als Ziel die eingebaute Festplatte nehmen.
 5. Stick abziehen, neu starten.
 
-Die eigenen Dateien (Fotos, Dokumente) bleiben dabei unverändert. Ist die Festplatte selbst kaputt, hilft nur noch die Sicherung auf dem USB-Stick – deshalb ab und zu „Auf USB-Stick sichern“.
+Die eigenen Dateien (Fotos, Dokumente) bleiben dabei unverändert. Ist die Festplatte selbst kaputt, hilft nur noch die Sicherung auf dem USB-Stick – deshalb den Sicherungs-Stick ab und zu einstecken.
+
+---
+
+## Warum gibt es Bildschirmzeit und Spielzeit?
+
+Damit ein Kind nicht den ganzen Tag am Computer sitzt, auch wenn es „nur“ lernt oder malt.
+
+- Die **Bildschirmzeit** gilt für alles am Computer.
+- Die **Spielzeit** ist ein Teil davon und gilt für Spiele, YouTube Kids und Firefox. Ist sie um, schließen sich diese Programme. Lernprogramme und Malen gehen weiter, bis die Bildschirmzeit um ist.
+
+Beide Zeiten stellt ihr im Kontrollzentrum unter **Bildschirmzeit** für jedes Kind ein, getrennt für Montag bis Freitag und das Wochenende. Ab Werk passen sie zum Alter. Bittet das Kind mit „🙋 Mehr Zeit bitte“ um mehr, gebt ihr mit eurem Passwort 15 Minuten frei.
+
+Ob ein Programm zur Spielzeit zählt, entscheidet Serafino selbst: Was im Startmenü als Spiel einsortiert ist, zählt mit, auch neue Spiele aus dem App Store.
 
 ## Braucht Serafino einen Virenscanner?
 
 Für den Alltag nicht: Kinder können keine heruntergeladenen Programme starten, und der Filter sperrt gefährliche Seiten. Wer aber USB-Sticks oder Dateien für Windows-Rechner prüfen will, kann im **App Store** unter *Dienstprogramme* den **Virenscanner (ClamUI)** installieren.
 
 - Er ist **nur für Eltern** sichtbar – in Kinderkonten taucht er weder im App Store noch im Startmenü auf.
-- Er läuft **nicht im Hintergrund**. Geprüft wird nur, wenn Sie ClamUI öffnen und einen Ordner oder Stick auswählen.
-- Die Installation dauert einige Minuten, weil beim ersten Mal die Virendaten (etwa 200 MB) geladen werden. Danach holt Serafino nichts von selbst: Neue Virendaten gibt es, wenn Sie ClamUI öffnen und dort die Virendaten aktualisieren – am besten jedes Mal vor dem Prüfen.
+- Er läuft **nicht im Hintergrund**. Geprüft wird nur, wenn ihr ClamUI öffnet und einen Ordner oder Stick auswählt.
+- Die Installation dauert einige Minuten, weil beim ersten Mal die Virendaten (etwa 200 MB) geladen werden. Danach holt Serafino nichts von selbst: Neue Virendaten gibt es, wenn ihr ClamUI öffnet und dort die Virendaten aktualisiert – am besten jedes Mal vor dem Prüfen.
 - Entfernen geht wie bei jedem Programm im App Store; dabei werden auch ClamAV und die Virendaten gelöscht.
 
 ---
