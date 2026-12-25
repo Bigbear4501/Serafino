@@ -42,3 +42,4 @@ serafino-branding/
 # Python-Zwischenspeicher
 __pycache__/
 *.pyc
+docs/repo-sicherung-*
