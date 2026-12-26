@@ -53,6 +53,7 @@ Was in früheren Versionen neu war, steht im [Changelog](CHANGELOG.md).
 > Die ISO ist ca. 2,6 GB groß und liegt deshalb auf **SourceForge**, nicht in diesem Repository.
 
 - **ISO-Download (1.0):** [serafino-1.0.iso](https://sourceforge.net/projects/serafino/files/1.0/serafino-1.0.iso/download) (SourceForge)
+- **Oder per Torrent:** [serafino-1.0.iso.torrent](https://github.com/Bigbear4501/Serafino/releases/download/v1.0/serafino-1.0.iso.torrent) – lädt dieselbe ISO und holt sich die Teile notfalls direkt von SourceForge
 - **SHA256-Prüfsumme:**
 
 ```
